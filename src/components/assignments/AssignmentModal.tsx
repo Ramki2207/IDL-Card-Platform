@@ -1,0 +1,491 @@
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { X, Save, Download, CheckCircle, FileText, Target, PenTool, Lightbulb, Calendar, Users, Brain, Award, Handshake, Eye } from 'lucide-react';
+
+interface Assignment {
+  id: string;
+  title: string;
+  description: string;
+  type: string;
+}
+
+interface AssignmentModalProps {
+  assignment: Assignment | null;
+  isOpen: boolean;
+  onClose: () => void;
+  onComplete: (assignmentId: string, data: any) => void;
+  isCompleted: boolean;
+}
+
+const AssignmentModal: React.FC<AssignmentModalProps> = ({
+  assignment,
+  isOpen,
+  onClose,
+  onComplete,
+  isCompleted
+}) => {
+  const [assignmentData, setAssignmentData] = useState<any>({});
+  const [isSaving, setIsSaving] = useState(false);
+
+  // Reset data when assignment changes
+  useEffect(() => {
+    if (assignment) {
+      setAssignmentData({});
+    }
+  }, [assignment]);
+
+  if (!assignment) return null;
+
+  const handleSave = async () => {
+    setIsSaving(true);
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    onComplete(assignment.id, assignmentData);
+    setIsSaving(false);
+  };
+
+  // Check if assignment has enough content to be considered complete
+  const hasContent = () => {
+    const values = Object.values(assignmentData);
+    return values.some(value => value && String(value).trim().length > 0);
+  };
+
+  const getAssignmentIcon = (type: string) => {
+    switch (type) {
+      case 'worksheet': return <FileText className="w-5 h-5" />;
+      case 'assessment': return <Target className="w-5 h-5" />;
+      case 'journal': return <PenTool className="w-5 h-5" />;
+      case 'creative': return <Lightbulb className="w-5 h-5" />;
+      case 'planning': return <Calendar className="w-5 h-5" />;
+      case 'simulation': return <Users className="w-5 h-5" />;
+      case 'challenge': return <Award className="w-5 h-5" />;
+      case 'strategy': return <Brain className="w-5 h-5" />;
+      case 'framework': return <Target className="w-5 h-5" />;
+      case 'contract': return <Handshake className="w-5 h-5" />;
+      case 'vision': return <Eye className="w-5 h-5" />;
+      default: return <FileText className="w-5 h-5" />;
+    }
+  };
+
+  const renderAssignmentContent = () => {
+    switch (assignment.type) {
+      case 'worksheet':
+        return (
+          <div className="space-y-6">
+            <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+              <h4 className="font-semibold text-blue-400 mb-2">Instructions</h4>
+              <p className="text-white/80 text-sm">
+                Complete the following sections to create your athletic identity map. Be honest and specific in your responses.
+              </p>
+            </div>
+            
+            <div className="space-y-4">
+              <div>
+                <label className="block text-white font-medium mb-2">1. Your Athletic Identity</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                  placeholder="Describe yourself as an athlete (skills, achievements, reputation)..."
+                  value={assignmentData.athleticIdentity || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, athleticIdentity: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">2. Your Personal Identity</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                  placeholder="Describe yourself as a person beyond sports (values, interests, relationships)..."
+                  value={assignmentData.personalIdentity || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, personalIdentity: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">3. Areas of Overlap</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
+                  placeholder="What aspects of your athletic and personal identity align?"
+                  value={assignmentData.overlap || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, overlap: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">4. Key Differences</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
+                  placeholder="How do these two identities differ?"
+                  value={assignmentData.differences || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, differences: e.target.value})}
+                />
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'assessment':
+        return (
+          <div className="space-y-6">
+            <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4">
+              <h4 className="font-semibold text-purple-400 mb-2">Core Values Assessment</h4>
+              <p className="text-white/80 text-sm">
+                Rate each value from 1-10 based on how important it is to your athletic performance and life decisions.
+              </p>
+            </div>
+            
+            {[
+              'Excellence', 'Integrity', 'Perseverance', 'Teamwork', 'Discipline',
+              'Respect', 'Courage', 'Leadership', 'Humility', 'Dedication'
+            ].map((value, index) => (
+              <div key={value} className="p-3 bg-white/5 rounded-lg">
+                <div className="flex flex-col space-y-3">
+                  <span className="text-white font-medium">{value}</span>
+                  <div className="flex flex-wrap gap-2">
+                    {[1,2,3,4,5,6,7,8,9,10].map(num => (
+                      <button
+                        key={num}
+                        onClick={() => setAssignmentData({
+                          ...assignmentData,
+                          [`value_${value.toLowerCase()}`]: num
+                        })}
+                        className={`w-8 h-8 rounded-full text-sm font-medium transition-colors ${
+                          assignmentData[`value_${value.toLowerCase()}`] === num
+                            ? 'bg-purple-500 text-white'
+                            : 'bg-white/10 text-white/60 hover:bg-white/20'
+                        }`}
+                      >
+                        {num}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+            
+            <div>
+              <label className="block text-white font-medium mb-2">Top 5 Values Reflection</label>
+              <textarea
+                className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-purple-500 h-24 resize-none"
+                placeholder="Based on your ratings, identify your top 5 values and explain how they guide your athletic decisions..."
+                value={assignmentData.reflection || ''}
+                onChange={(e) => setAssignmentData({...assignmentData, reflection: e.target.value})}
+              />
+            </div>
+          </div>
+        );
+
+      case 'journal':
+        return (
+          <div className="space-y-6">
+            <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
+              <h4 className="font-semibold text-green-400 mb-2">Reflection Journal</h4>
+              <p className="text-white/80 text-sm">
+                Take time to deeply reflect on who you are beyond your athletic achievements. Be authentic and honest.
+              </p>
+            </div>
+            
+            <div className="space-y-4">
+              <div>
+                <label className="block text-white font-medium mb-2">When I'm not training or competing, I am...</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-32 resize-none"
+                  placeholder="Describe your identity outside of sports..."
+                  value={assignmentData.outsideSports || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, outsideSports: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">My relationships and connections are important because...</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-24 resize-none"
+                  placeholder="Reflect on your relationships beyond your sport..."
+                  value={assignmentData.relationships || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, relationships: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">If I could no longer compete, I would still be valuable because...</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-24 resize-none"
+                  placeholder="Consider your worth beyond athletic performance..."
+                  value={assignmentData.worthBeyondSports || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, worthBeyondSports: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">Three words that describe me as a person (not as an athlete):</label>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {[1,2,3].map(num => (
+                    <input
+                      key={num}
+                      type="text"
+                      className="bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 text-center"
+                      placeholder={`Word ${num}`}
+                      value={assignmentData[`word${num}`] || ''}
+                      onChange={(e) => setAssignmentData({...assignmentData, [`word${num}`]: e.target.value})}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'creative':
+        return (
+          <div className="space-y-6">
+            <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-4">
+              <h4 className="font-semibold text-yellow-400 mb-2">Vision Board Creation</h4>
+              <p className="text-white/80 text-sm">
+                Create a comprehensive vision that includes both your athletic goals and your life aspirations.
+              </p>
+            </div>
+            
+            <div className="space-y-4">
+              <div>
+                <label className="block text-white font-medium mb-2">Athletic Goals (Next 1-5 Years)</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-yellow-500 h-24 resize-none"
+                  placeholder="List your specific athletic achievements and milestones..."
+                  value={assignmentData.athleticGoals || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, athleticGoals: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">Life Goals Beyond Sports</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-yellow-500 h-24 resize-none"
+                  placeholder="Education, career, relationships, personal growth..."
+                  value={assignmentData.lifeGoals || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, lifeGoals: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">Values That Will Guide This Vision</label>
+                <input
+                  type="text"
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-yellow-500"
+                  placeholder="List 3-5 core values that will guide your decisions..."
+                  value={assignmentData.guidingValues || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, guidingValues: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">Visual Elements for Your Board</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-yellow-500 h-20 resize-none"
+                  placeholder="Describe images, symbols, or words you would include on your vision board..."
+                  value={assignmentData.visualElements || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, visualElements: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">Daily Actions to Achieve This Vision</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-yellow-500 h-20 resize-none"
+                  placeholder="What specific actions will you take daily to move toward this vision?"
+                  value={assignmentData.dailyActions || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, dailyActions: e.target.value})}
+                />
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'planning':
+        return (
+          <div className="space-y-6">
+            <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+              <h4 className="font-semibold text-blue-400 mb-2">Strategic Planning</h4>
+              <p className="text-white/80 text-sm">
+                Create a detailed roadmap for your athletic and personal development.
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-white font-medium mb-2">Short-term Goals (3-6 months)</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                  placeholder="List 3-5 specific goals..."
+                  value={assignmentData.shortTermGoals || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, shortTermGoals: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">Long-term Goals (1-3 years)</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                  placeholder="List 3-5 major objectives..."
+                  value={assignmentData.longTermGoals || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, longTermGoals: e.target.value})}
+                />
+              </div>
+            </div>
+            
+            <div>
+              <label className="block text-white font-medium mb-2">Weekly Schedule Template</label>
+              <div className="overflow-x-auto">
+                <div className="min-w-full">
+                  <div className="grid grid-cols-7 gap-2 mb-2">
+                    {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => (
+                      <div key={day} className="text-center text-white/60 font-medium text-sm">{day}</div>
+                    ))}
+                  </div>
+                  <div className="grid grid-cols-7 gap-2">
+                    {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => (
+                      <textarea
+                        key={day}
+                        className="bg-white/5 border border-white/10 rounded p-2 text-white text-xs placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none min-w-0"
+                        placeholder="Training, study, rest..."
+                        value={assignmentData[`schedule_${day.toLowerCase()}`] || ''}
+                        onChange={(e) => setAssignmentData({...assignmentData, [`schedule_${day.toLowerCase()}`]: e.target.value})}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div>
+              <label className="block text-white font-medium mb-2">Potential Obstacles & Solutions</label>
+              <textarea
+                className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                placeholder="What challenges might you face and how will you overcome them?"
+                value={assignmentData.obstacles || ''}
+                onChange={(e) => setAssignmentData({...assignmentData, obstacles: e.target.value})}
+              />
+            </div>
+          </div>
+        );
+
+      default:
+        return (
+          <div className="space-y-4">
+            <div className="bg-white/5 border border-white/10 rounded-lg p-4">
+              <h4 className="font-semibold text-white mb-2">Complete Your Assignment</h4>
+              <p className="text-white/60 text-sm mb-4">{assignment.description}</p>
+              <textarea
+                className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-32 resize-none"
+                placeholder="Enter your response here..."
+                value={assignmentData.response || ''}
+                onChange={(e) => setAssignmentData({...assignmentData, response: e.target.value})}
+              />
+            </div>
+          </div>
+        );
+    }
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            className="bg-[#000033] border border-white/20 rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="bg-gradient-to-r from-blue-500/10 to-purple-500/10 border-b border-white/10 p-4 sm:p-6 flex-shrink-0">
+              <div className="flex items-start justify-between">
+                <div className="flex items-start flex-1 mr-4">
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0 ${
+                    isCompleted ? 'bg-green-500/20 text-green-400' : 'bg-purple-500/20 text-purple-400'
+                  }`}>
+                    {isCompleted ? <CheckCircle size={20} /> : getAssignmentIcon(assignment.type)}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="text-lg sm:text-xl font-semibold text-white break-words">{assignment.title}</h2>
+                    <p className="text-white/60 text-sm mt-1 break-words">{assignment.description}</p>
+                  </div>
+                </div>
+                <button
+                  onClick={onClose}
+                  className="text-white/60 hover:text-white transition-colors p-2 flex-shrink-0"
+                >
+                  <X size={24} />
+                </button>
+              </div>
+            </div>
+
+            {/* Content */}
+            <div className="p-4 sm:p-6 overflow-y-auto flex-1">
+              {renderAssignmentContent()}
+            </div>
+
+            {/* Footer - Fixed at bottom */}
+            <div className="bg-white/5 border-t border-white/10 p-4 sm:p-6 flex-shrink-0">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className={`px-3 py-1 rounded-full text-xs font-medium capitalize ${
+                    isCompleted 
+                      ? 'bg-green-500/20 text-green-300'
+                      : 'bg-purple-500/20 text-purple-300'
+                  }`}>
+                    {assignment.type}
+                  </span>
+                  {isCompleted && (
+                    <span className="text-green-400 text-sm flex items-center">
+                      <CheckCircle size={16} className="mr-1" />
+                      Completed
+                    </span>
+                  )}
+                </div>
+                
+                <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                  <button
+                    onClick={onClose}
+                    className="px-4 py-2 text-white/60 hover:text-white transition-colors text-center order-last sm:order-first"
+                  >
+                    Cancel
+                  </button>
+                  {isCompleted && (
+                    <button className="bg-green-500/20 hover:bg-green-500/30 text-green-400 px-4 py-2 rounded-lg transition-colors flex items-center justify-center">
+                      <Download size={16} className="mr-2" />
+                      Export
+                    </button>
+                  )}
+                  <button
+                    onClick={handleSave}
+                    disabled={isSaving || !hasContent()}
+                    className="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-6 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+                  >
+                    {isSaving ? (
+                      <>
+                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                        Saving...
+                      </>
+                    ) : (
+                      <>
+                        <Save size={16} className="mr-2" />
+                        {isCompleted ? 'Update' : 'Complete Assignment'}
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+export default AssignmentModal;
