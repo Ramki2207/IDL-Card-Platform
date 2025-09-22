@@ -104,91 +104,84 @@ export class PDFGenerator {
     return yPosition + height + 10;
   }
 
-  generateAthleticIdentityWorksheet(): void {
-    this.addHeader('Identity Foundation Map', 1);
+  generateLoveListWorksheet(): void {
+    this.addHeader('IDL Love List Exercise', 1);
     
     let yPos = 60;
     
     yPos = this.addText(
-      'This worksheet will help you create a visual map of your authentic identity versus the roles you play in life. Understanding this distinction is crucial for developing a strong, authentic sense of self.',
+      'The most used word in the English language is love. This exercise will help you discover what you truly love and understand your authentic self through self-love and appreciation.',
       yPos,
       { fontSize: 11, color: [60, 60, 60] }
     );
     
     yPos = this.addSection('Instructions', yPos + 5);
     yPos = this.addText(
-      '• Be honest and specific in your responses\n• Think beyond your roles - consider who you truly are\n• Use this as a foundation for your personal development journey',
+      '• Set a timer for 1 minute for Part 1\n• Write quickly without overthinking\n• Include everything you love: people, activities, experiences, values\n• Be authentic and honest in your responses',
       yPos,
       { fontSize: 10 }
     );
     
-    yPos = this.addSection('Part 1: Your External Identity (Roles & Labels)', yPos + 10);
-    yPos = this.addWorksheetField('Describe the roles you play and labels others give you:', yPos, 25);
+    yPos = this.addSection('Part 1: Love List (1 Minute Timer)', yPos + 10);
+    yPos = this.addWorksheetField('Write down ALL the things you love in this world:', yPos, 40);
     
-    yPos = this.addWorksheetField('What do others expect from you in these roles?', yPos, 20);
-    
-    yPos = this.addWorksheetField('How do others see you based on these external factors?', yPos, 20);
-    
-    // Check if we need a new page
-    if (yPos > 220) {
+    if (yPos > 200) {
       this.doc.addPage();
       yPos = 20;
     }
     
-    yPos = this.addSection('Part 2: Your Authentic Identity', yPos + 10);
-    yPos = this.addWorksheetField('Describe who you truly are beyond roles and expectations (values, character, essence):', yPos, 25);
+    yPos = this.addSection('Part 2: Reflect on the Things You Love', yPos + 10);
+    yPos = this.addWorksheetField('1. Select the top 3 words/things that mean the most to you:', yPos, 20);
     
-    yPos = this.addWorksheetField('What are your core values and beliefs?', yPos, 20);
+    yPos = this.addWorksheetField('2. Group them into categories and explain why:', yPos, 25);
     
-    yPos = this.addWorksheetField('What brings you joy and fulfillment regardless of external circumstances?', yPos, 20);
+    yPos = this.addWorksheetField('3. Prioritize categories in order of importance:', yPos, 20);
     
-    if (yPos > 220) {
+    if (yPos > 200) {
       this.doc.addPage();
       yPos = 20;
     }
     
-    yPos = this.addSection('Part 3: Integration & Reflection', yPos + 10);
-    yPos = this.addWorksheetField('What aspects of your external roles and authentic identity align?', yPos, 20);
+    yPos = this.addSection('Reflection Questions', yPos + 10);
+    yPos = this.addWorksheetField('What did you learn about yourself from this exercise?', yPos, 20);
     
-    yPos = this.addWorksheetField('Where do you feel pressure to be someone you\'re not?', yPos, 20);
-    
-    yPos = this.addWorksheetField('How can you live more authentically while fulfilling your responsibilities?', yPos, 20);
+    yPos = this.addWorksheetField('How do the things you love reflect your talents and strengths?', yPos, 20);
     
     this.addFooter();
   }
 
-  generateCoreValuesAssessment(): void {
-    this.addHeader('Core Values Assessment Tool', 1);
+  generateLovingStrengthsAssessment(): void {
+    this.addHeader('Loving Your Strengths Assessment', 1);
     
     let yPos = 60;
     
     yPos = this.addText(
-      'This assessment will help you identify your core values and understand how they influence your decisions and shape your character.',
+      'Leaders express that the value you give yourself is directly related to the value the world provides you. The world sees you as you see yourself. This assessment helps you recognize and value your talents, strengths, and gifts.',
       yPos,
       { fontSize: 11, color: [60, 60, 60] }
     );
     
     yPos = this.addSection('Instructions', yPos + 5);
     yPos = this.addText(
-      'Rate each value from 1-10 based on how important it is to who you are and how you want to live:\n1 = Not important at all | 10 = Extremely important',
+      'Rate your belief in each strength from 1-10. Remember: everyone has talents. A talent is what you do well and enjoy doing.\n1 = Don\'t believe in this strength | 10 = Completely believe in this strength',
       yPos,
       { fontSize: 10 }
     );
     
-    yPos = this.addSection('Values Assessment', yPos + 10);
+    yPos = this.addSection('Strengths & Talents Assessment', yPos + 10);
     
-    const values = [
-      'Excellence', 'Integrity', 'Perseverance', 'Teamwork', 'Discipline',
-      'Respect', 'Courage', 'Leadership', 'Humility', 'Dedication',
-      'Innovation', 'Compassion', 'Authenticity', 'Growth', 'Balance'
+    const strengths = [
+      'My Talents', 'My Creativity', 'My Problem-Solving', 'My Communication', 'My Empathy',
+      'My Resilience', 'My Vision', 'My Leadership', 'My Authenticity', 'My Potential',
+      'My Intuition', 'My Compassion', 'My Determination', 'My Adaptability', 'My Wisdom'
     ];
     
     // Create assessment grid
     this.doc.setFontSize(10);
     this.doc.setFont('helvetica', 'bold');
-    this.doc.text('Value', 25, yPos);
+    this.doc.text('Strength/Talent', 25, yPos);
     this.doc.text('Rating (1-10)', 120, yPos);
-    this.doc.text('Why is this important to you?', 150, yPos);
+    this.doc.text('Evidence/Examples', 150, yPos);
     
     yPos += 5;
     this.doc.setDrawColor(0, 0, 0);
@@ -196,19 +189,19 @@ export class PDFGenerator {
     this.doc.line(20, yPos, 190, yPos);
     yPos += 5;
     
-    values.forEach((value, index) => {
+    strengths.forEach((strength, index) => {
       if (yPos > 250) {
         this.doc.addPage();
         yPos = 20;
       }
       
       this.doc.setFont('helvetica', 'normal');
-      this.doc.text(value, 25, yPos);
+      this.doc.text(strength, 25, yPos);
       
       // Rating box
       this.doc.rect(120, yPos - 3, 15, 6);
       
-      // Notes line
+      // Evidence line
       this.doc.setDrawColor(200, 200, 200);
       this.doc.setLineWidth(0.3);
       this.doc.line(150, yPos, 185, yPos);
@@ -216,15 +209,15 @@ export class PDFGenerator {
       yPos += 8;
     });
     
-    if (yPos > 220) {
+    if (yPos > 200) {
       this.doc.addPage();
       yPos = 20;
     }
     
     yPos = this.addSection('Reflection', yPos + 10);
-    yPos = this.addWorksheetField('Based on your ratings, what are your top 5 values?', yPos, 15);
-    yPos = this.addWorksheetField('How do these values guide your daily decisions?', yPos, 20);
-    yPos = this.addWorksheetField('How can you better align your actions with these values?', yPos, 20);
+    yPos = this.addWorksheetField('What are your top 5 strengths based on your ratings?', yPos, 15);
+    yPos = this.addWorksheetField('How can you believe in these strengths more?', yPos, 20);
+    yPos = this.addWorksheetField('What proof does life provide when you value yourself and your talents?', yPos, 20);
     
     this.addFooter();
   }

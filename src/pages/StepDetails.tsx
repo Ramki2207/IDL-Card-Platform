@@ -140,51 +140,51 @@ const StepDetails: React.FC = () => {
 
   const stepContent = {
     '1': {
-      title: 'Check Your Identity',
-      subtitle: 'Discover Your Authentic Self',
-      description: 'Understanding who you are beyond external labels and expectations is the foundation of creating the life you want.',
+      title: 'Check Your ID',
+      subtitle: 'Loving Yourself is the Cornerstone of Self-Actualization',
+      description: 'When you cultivate self-love, you develop a deep understanding of your strengths, passions, and values, allowing you to set authentic goals and pursue them with confidence that leads to success.',
       duration: '15 minutes',
       videos: [
         {
           id: 'v1-1',
-          title: 'Understanding Your True Identity',
-          duration: '45 sec',
-          description: 'Stedman Graham explains the difference between who you really are and the roles you play in life.',
+          title: 'What is Success? The Foundation of Self-Love',
+          duration: '2 min',
+          description: 'Stedman Graham explains how loving yourself becomes the catalyst for personal growth and leadership development.',
           src: '/videos/stedman-identity-foundation.mp4'
         }
       ],
       assignments: [
         {
           id: 'a1-1',
-          title: 'Identity Foundation Map',
-          description: 'Create a visual map showing your authentic identity vs. the roles you play in life.',
-          type: 'worksheet'
+          title: 'Love List Exercise',
+          description: 'Set a timer for 1 minute and write down all the things you love in this world. Then reflect on your top 3 and group them into categories.',
+          type: 'creative'
         },
         {
           id: 'a1-2',
-          title: 'Core Values Assessment',
-          description: 'Identify the 5 core values that drive your decisions and shape your character.',
+          title: 'Loving Your Strengths Assessment',
+          description: 'Identify your talents, strengths, beliefs, and passions. Understand how valuing yourself is the key to success.',
           type: 'assessment'
         },
         {
           id: 'a1-3',
-          title: 'Authentic Self Reflection',
-          description: 'Write about who you are beyond the roles and expectations others have for you.',
+          title: 'Self-Actualization Journey Reflection',
+          description: 'Reflect on your journey to self-actualization, meaningful relationships, and how you make a positive impact.',
           type: 'journal'
         }
       ],
       resources: [
         {
           id: 'r1-1',
-          title: 'Identity Foundation Worksheet',
+          title: 'IDL Love List Planner Pages',
           type: 'pdf', 
-          description: 'Comprehensive worksheet to map your authentic identity vs. external roles'
+          description: 'Official IDL planner pages for the Love List exercise and reflection questions'
         },
         {
           id: 'r1-2',
-          title: 'Core Values Assessment Tool',
+          title: 'Loving Your Strengths Workbook',
           type: 'pdf',
-          description: 'Professional assessment tool to identify your core values'
+          description: 'Complete workbook for identifying and developing your talents, strengths, and gifts'
         }
       ]
     },

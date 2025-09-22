@@ -74,48 +74,48 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
             <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
               <h4 className="font-semibold text-blue-400 mb-2">Instructions</h4>
               <p className="text-white/80 text-sm">
-                Complete the following sections to create your identity foundation map. Be honest and specific in your responses.
+                Complete the Love List exercise and reflection. This will help you understand what truly matters to you and discover your authentic self.
               </p>
             </div>
             
             <div className="space-y-4">
               <div>
-                <label className="block text-white font-medium mb-2">1. Your External Identity (Roles & Labels)</label>
+                <label className="block text-white font-medium mb-2">1. Love List (Set timer for 1 minute)</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
-                  placeholder="Describe the roles you play and labels others give you..."
-                  value={assignmentData.externalIdentity || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, externalIdentity: e.target.value})}
+                  placeholder="Write down ALL the things you love in this world (people, activities, experiences, values, etc.)..."
+                  value={assignmentData.loveList || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, loveList: e.target.value})}
                 />
               </div>
               
               <div>
-                <label className="block text-white font-medium mb-2">2. Your Authentic Identity</label>
+                <label className="block text-white font-medium mb-2">2. Top 3 Things You Love Most</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
-                  placeholder="Describe who you truly are beyond roles and expectations (values, character, essence)..."
-                  value={assignmentData.authenticIdentity || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, authenticIdentity: e.target.value})}
+                  placeholder="Select the top 3 words/things that mean the most to you from your list..."
+                  value={assignmentData.topThree || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, topThree: e.target.value})}
                 />
               </div>
               
               <div>
-                <label className="block text-white font-medium mb-2">3. Areas of Alignment</label>
+                <label className="block text-white font-medium mb-2">3. Group Into Categories</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
-                  placeholder="What aspects of your external roles and authentic identity align?"
-                  value={assignmentData.alignment || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, alignment: e.target.value})}
+                  placeholder="Group your top 3 into categories (relationships, activities, values, etc.) and explain why..."
+                  value={assignmentData.categories || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, categories: e.target.value})}
                 />
               </div>
               
               <div>
-                <label className="block text-white font-medium mb-2">4. Areas of Tension</label>
+                <label className="block text-white font-medium mb-2">4. Prioritize Categories</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
-                  placeholder="Where do you feel pressure to be someone you're not?"
-                  value={assignmentData.tension || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, tension: e.target.value})}
+                  placeholder="Rank your categories in order of importance and explain your reasoning..."
+                  value={assignmentData.priorities || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, priorities: e.target.value})}
                 />
               </div>
             </div>
@@ -126,15 +126,15 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
         return (
           <div className="space-y-6">
             <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4">
-              <h4 className="font-semibold text-purple-400 mb-2">Core Values Assessment</h4>
+              <h4 className="font-semibold text-purple-400 mb-2">Loving Your Strengths Assessment</h4>
               <p className="text-white/80 text-sm">
-                Rate each value from 1-10 based on how important it is to who you are and how you want to live.
+                The value you give yourself is directly related to the value the world provides you. Rate your belief in these strengths from 1-10.
               </p>
             </div>
             
             {[
-              'Excellence', 'Integrity', 'Perseverance', 'Teamwork', 'Discipline',
-              'Respect', 'Courage', 'Leadership', 'Humility', 'Dedication'
+              'My Talents', 'My Creativity', 'My Problem-Solving', 'My Communication', 'My Empathy',
+              'My Resilience', 'My Vision', 'My Leadership', 'My Authenticity', 'My Potential'
             ].map((value, index) => (
               <div key={value} className="p-3 bg-white/5 rounded-lg">
                 <div className="flex flex-col space-y-3">
@@ -148,7 +148,7 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
                           [`value_${value.toLowerCase()}`]: num
                         })}
                         className={`w-8 h-8 rounded-full text-sm font-medium transition-colors ${
-                          assignmentData[`value_${value.toLowerCase()}`] === num
+                          assignmentData[`strength_${value.toLowerCase().replace(/\s+/g, '_')}`] === num
                             ? 'bg-purple-500 text-white'
                             : 'bg-white/10 text-white/60 hover:bg-white/20'
                         }`}
@@ -162,10 +162,10 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
             ))}
             
             <div>
-              <label className="block text-white font-medium mb-2">Top 5 Values Reflection</label>
+              <label className="block text-white font-medium mb-2">Strengths & Talents Reflection</label>
               <textarea
                 className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-purple-500 h-24 resize-none"
-                placeholder="Based on your ratings, identify your top 5 values and explain how they guide your daily decisions..."
+                placeholder="Based on your ratings, identify your top strengths and talents. How can you believe in these more? What proof does life provide when you value yourself?"
                 value={assignmentData.reflection || ''}
                 onChange={(e) => setAssignmentData({...assignmentData, reflection: e.target.value})}
               />
@@ -177,57 +177,51 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
         return (
           <div className="space-y-6">
             <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
-              <h4 className="font-semibold text-green-400 mb-2">Reflection Journal</h4>
+              <h4 className="font-semibold text-green-400 mb-2">Self-Actualization Journey Reflection</h4>
               <p className="text-white/80 text-sm">
-                Take time to deeply reflect on who you are beyond external expectations and roles. Be authentic and honest.
+                Reflect on your journey to self-actualization, meaningful relationships, and making a positive impact. Remember that self-actualization is a journey, not a destination.
               </p>
             </div>
             
             <div className="space-y-4">
               <div>
-                <label className="block text-white font-medium mb-2">When I'm not fulfilling others' expectations, I am...</label>
+                <label className="block text-white font-medium mb-2">My journey to self-actualization means...</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-32 resize-none"
-                  placeholder="Describe your authentic self beyond roles and expectations..."
-                  value={assignmentData.authenticSelf || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, authenticSelf: e.target.value})}
+                  placeholder="Understanding who you are and acting according to your values, ethics, and beliefs. What does this journey look like for you?"
+                  value={assignmentData.selfActualization || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, selfActualization: e.target.value})}
                 />
               </div>
               
               <div>
-                <label className="block text-white font-medium mb-2">The relationships that matter most to me are important because...</label>
+                <label className="block text-white font-medium mb-2">My meaningful, positive, and authentic relationships (5-10 people)...</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-24 resize-none"
-                  placeholder="Reflect on your most meaningful relationships..."
+                  placeholder="Who are the 5-10 people who matter most? What makes these relationships meaningful and authentic?"
                   value={assignmentData.relationships || ''}
                   onChange={(e) => setAssignmentData({...assignmentData, relationships: e.target.value})}
                 />
               </div>
               
               <div>
-                <label className="block text-white font-medium mb-2">If I lost all my current roles and titles, I would still be valuable because...</label>
+                <label className="block text-white font-medium mb-2">How I make a positive impact in people's lives...</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-24 resize-none"
-                  placeholder="Consider your inherent worth beyond external achievements..."
-                  value={assignmentData.inherentWorth || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, inherentWorth: e.target.value})}
+                  placeholder="How do you help others achieve their potential? What positive impact do you have on those around you?"
+                  value={assignmentData.positiveImpact || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, positiveImpact: e.target.value})}
                 />
               </div>
               
               <div>
-                <label className="block text-white font-medium mb-2">Three words that describe my authentic self:</label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {[1,2,3].map(num => (
-                    <input
-                      key={num}
-                      type="text"
-                      className="bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 text-center"
-                      placeholder={`Word ${num}`}
-                      value={assignmentData[`word${num}`] || ''}
-                      onChange={(e) => setAssignmentData({...assignmentData, [`word${num}`]: e.target.value})}
-                    />
-                  ))}
-                </div>
+                <label className="block text-white font-medium mb-2">Living with appreciation and gratitude...</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-24 resize-none"
+                  placeholder="How do you live with appreciation and gratitude for life itself? What are you grateful for? How do you remind yourself that life is a gift?"
+                  value={assignmentData.gratitude || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, gratitude: e.target.value})}
+                />
               </div>
             </div>
           </div>

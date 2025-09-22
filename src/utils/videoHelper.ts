@@ -12,9 +12,9 @@ export interface VideoMetadata {
 export const courseVideos: VideoMetadata[] = [
   {
     id: 'v1-1',
-    title: 'Understanding Your True Identity',
-    description: 'Stedman Graham explains the difference between who you really are and the roles you play in life.',
-    duration: '45 sec',
+    title: 'What is Success? The Foundation of Self-Love',
+    description: 'Stedman Graham explains how loving yourself becomes the catalyst for personal growth and leadership development.',
+    duration: '2 min',
     filename: 'stedman-identity-foundation.mp4',
     stepId: 1
   },

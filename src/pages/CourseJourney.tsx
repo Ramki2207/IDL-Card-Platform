@@ -11,8 +11,8 @@ const CourseJourney: React.FC = () => {
   const [steps, setSteps] = useState([
     {
       id: 1,
-      title: 'Check Your Identity',
-      description: 'Understand who you are beyond external labels and expectations',
+      title: 'Check Your ID',
+      description: 'Loving yourself is the cornerstone of self-actualization and authentic leadership',
       isCompleted: false,
       isUnlocked: true,
       progress: 0
