@@ -865,12 +865,12 @@ export const generatePDF = (resourceId: string): void => {
       downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024_pages_27-32.pdf', 'Identity_Leadership_Planner_2024_pages_27-32.pdf');
       break;
     case 'r5-1':
-      generator.generatePeakPerformanceChecklist();
-      generator.download('Breakthrough_Success_Checklist.pdf');
+      // Download the actual PDF file with proper handling
+      downloadPDFFile('/pdfs/Identity_Leadership_-_Chapters_13.pdf', 'Identity_Leadership_Chapter_13.pdf');
       break;
     case 'r5-2':
-      generator.generateBreakthroughTrainingGuide();
-      generator.download('Comfort_Zone_Expansion_Guide.pdf');
+      // Download the actual PDF file with proper handling
+      downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024_pages_33-38.pdf', 'Identity_Leadership_Planner_2024_pages_33-38.pdf');
       break;
     case 'r6-1':
       generator.generateTransitionPlanningWorkbook();

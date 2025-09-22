@@ -560,6 +560,177 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
           );
         }
         
+        if (assignment.id === 'a5-1') {
+          return (
+            <div className="space-y-6">
+              <h3 className="text-xl font-semibold text-white mb-4">Pushing Into Your New Comfort Zone</h3>
+              <p className="text-white/60 mb-6">
+                Find something that will push you out of the safety zone and into a new comfort zone. The Yerkes-Dodson Law shows that performance increases with optimal stress levels.
+              </p>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">My Current Safety Zone (What feels comfortable and familiar):</label>
+                  <textarea
+                    name="currentSafetyZone"
+                    placeholder="Describe what feels safe and comfortable in your current life..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={assignmentData.currentSafetyZone || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, currentSafetyZone: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">New Comfort Zone Challenge (What will push me to grow):</label>
+                  <textarea
+                    name="newComfortZone"
+                    placeholder="Describe something specific that will push you out of your safety zone..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={assignmentData.newComfortZone || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, newComfortZone: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Specific Actions I Will Take:</label>
+                  <textarea
+                    name="specificActions"
+                    placeholder="List the specific steps you will take to push into this new comfort zone..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={assignmentData.specificActions || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, specificActions: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">How I Will Know I've Succeeded:</label>
+                  <textarea
+                    name="successMetrics"
+                    placeholder="What will indicate that you've successfully expanded your comfort zone..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={assignmentData.successMetrics || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, successMetrics: e.target.value})}
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
+        if (assignment.id === 'a5-2') {
+          return (
+            <div className="space-y-6">
+              <h3 className="text-xl font-semibold text-white mb-4">Confronting Your Fears</h3>
+              <p className="text-white/60 mb-6">
+                One method for gaining the faith and confidence necessary to take on your fears is to purposely confront them. Name a fear and develop a plan to overcome it.
+              </p>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">The fear that is holding me back from pursuing a better life is:</label>
+                  <textarea
+                    name="fearHoldingBack"
+                    placeholder="Be specific about the fear that is limiting your progress..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={assignmentData.fearHoldingBack || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, fearHoldingBack: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">To overcome this fear, I will take these actions:</label>
+                  <textarea
+                    name="actionsToOvercome"
+                    placeholder="List specific, actionable steps you will take to confront and overcome this fear..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={assignmentData.actionsToOvercome || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, actionsToOvercome: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Timeline for Taking Action:</label>
+                  <textarea
+                    name="actionTimeline"
+                    placeholder="When will you start? What's your timeline for confronting this fear..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={assignmentData.actionTimeline || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, actionTimeline: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Support I Will Need:</label>
+                  <textarea
+                    name="supportNeeded"
+                    placeholder="What support, resources, or encouragement will help you face this fear..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={assignmentData.supportNeeded || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, supportNeeded: e.target.value})}
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
+        if (assignment.id === 'a5-3') {
+          return (
+            <div className="space-y-6">
+              <h3 className="text-xl font-semibold text-white mb-4">Risk-Taking Reflection</h3>
+              <p className="text-white/60 mb-6">
+                After taking a risk or confronting a fear, record your answers and reflect on the following questions about your experience.
+              </p>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">The people who supported you in taking this risk were:</label>
+                  <textarea
+                    name="supportPeople"
+                    placeholder="Who encouraged, helped, or believed in you during this risk-taking experience..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={assignmentData.supportPeople || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, supportPeople: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Taking this risk resulted in:</label>
+                  <textarea
+                    name="riskResults"
+                    placeholder="What were the outcomes, lessons learned, or changes that resulted from taking this risk..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={assignmentData.riskResults || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, riskResults: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">I had the courage to face my fears in taking this risk because:</label>
+                  <textarea
+                    name="courageSource"
+                    placeholder="What gave you the strength and courage to move forward despite your fears..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={assignmentData.courageSource || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, courageSource: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">I believed in my ability to overcome obstacles and solve problems in taking this risk because:</label>
+                  <textarea
+                    name="beliefSource"
+                    placeholder="What experiences, skills, or inner resources gave you confidence in your problem-solving abilities..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={assignmentData.beliefSource || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, beliefSource: e.target.value})}
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
         return (
           <div className="space-y-6">
             <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-4">
