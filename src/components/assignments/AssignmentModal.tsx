@@ -1360,7 +1360,7 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
                   <textarea
                     value={assignmentData.upcomingDecision || ''}
                     onChange={(e) => setAssignmentData({...assignmentData, upcomingDecision: e.target.value})}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 resize-none"
                     rows={3}
                     placeholder="Describe an important decision you need to make soon..."
                   />
@@ -1371,7 +1371,7 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
                   <textarea
                     value={assignmentData.opportunities || ''}
                     onChange={(e) => setAssignmentData({...assignmentData, opportunities: e.target.value})}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 resize-none"
                     rows={3}
                     placeholder="What opportunities could this decision create for you?"
                   />
@@ -1382,7 +1382,7 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
                   <textarea
                     value={assignmentData.goals || ''}
                     onChange={(e) => setAssignmentData({...assignmentData, goals: e.target.value})}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 resize-none"
                     rows={3}
                     placeholder="How does this decision align with and advance your goals?"
                   />
@@ -1393,7 +1393,7 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
                   <textarea
                     value={assignmentData.talents || ''}
                     onChange={(e) => setAssignmentData({...assignmentData, talents: e.target.value})}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 resize-none"
                     rows={3}
                     placeholder="How will this decision let you use your skills, talents, and knowledge?"
                   />
@@ -1404,7 +1404,7 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
                   <textarea
                     value={assignmentData.actionPlan || ''}
                     onChange={(e) => setAssignmentData({...assignmentData, actionPlan: e.target.value})}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 resize-none"
                     rows={4}
                     placeholder="What steps will you take to ensure this is a good decision that increases your potential?"
                   />
