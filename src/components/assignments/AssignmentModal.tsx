@@ -731,6 +731,210 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
           );
         }
         
+        if (assignment.id === 'a6-1') {
+          return (
+            <div className="space-y-6">
+              <h3 className="text-xl font-semibold text-white mb-4">Learning to Be Flexible</h3>
+              <p className="text-white/60 mb-6">
+                Think about your vision for your life and identify one change you need to make to achieve that vision. Reflect on what has stopped you and how to overcome fears and emotions.
+              </p>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">The change I would like to make is:</label>
+                  <textarea
+                    name="changeToMake"
+                    placeholder="Identify one specific change you need to make to achieve your vision..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    value={assignmentData.changeToMake || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, changeToMake: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">What has stopped you from making this change in the past?</label>
+                  <textarea
+                    name="pastObstacles"
+                    placeholder="Reflect on barriers, fears, or circumstances that have prevented this change..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    value={assignmentData.pastObstacles || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, pastObstacles: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">What fears and emotions can you anticipate when making this change?</label>
+                  <textarea
+                    name="fearsEmotions"
+                    placeholder="Identify emotional reactions you might experience during this change..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    value={assignmentData.fearsEmotions || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, fearsEmotions: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">What criticisms from within yourself and from others will accompany this change?</label>
+                  <textarea
+                    name="anticipatedCriticisms"
+                    placeholder="Consider internal self-doubt and external criticism you might face..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    value={assignmentData.anticipatedCriticisms || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, anticipatedCriticisms: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">How will making this change make your life better?</label>
+                  <textarea
+                    name="lifeBenefits"
+                    placeholder="Describe the positive impact this change will have on your life..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    value={assignmentData.lifeBenefits || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, lifeBenefits: e.target.value})}
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
+        if (assignment.id === 'a6-2') {
+          return (
+            <div className="space-y-6">
+              <h3 className="text-xl font-semibold text-white mb-4">Letting Go Reflection</h3>
+              <p className="text-white/60 mb-6">
+                Explore what you need to give up to make positive changes, how to handle loss, and strategies for managing stress and emotions.
+              </p>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">What will you give up to make the change you want?</label>
+                  <textarea
+                    name="thingsToGiveUp"
+                    placeholder="Identify habits, relationships, or situations you need to let go of..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    value={assignmentData.thingsToGiveUp || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, thingsToGiveUp: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Will these things be hard to give up? If so, why?</label>
+                  <textarea
+                    name="difficultyLettingGo"
+                    placeholder="Reflect on the emotional attachment and difficulty of letting go..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    value={assignmentData.difficultyLettingGo || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, difficultyLettingGo: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">How would you feel if you let go of them?</label>
+                  <textarea
+                    name="feelingsAfterLettingGo"
+                    placeholder="Imagine and describe how you would feel after letting go..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    value={assignmentData.feelingsAfterLettingGo || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, feelingsAfterLettingGo: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">What would help you let go of them?</label>
+                  <textarea
+                    name="helpLettingGo"
+                    placeholder="Identify support, strategies, or mindset shifts that would help..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    value={assignmentData.helpLettingGo || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, helpLettingGo: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Has anger ever negatively affected how you adapted to what was a positive change?</label>
+                  <textarea
+                    name="angerImpactOnChange"
+                    placeholder="Reflect on times when anger hindered your adaptation to positive changes..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
+                    value={assignmentData.angerImpactOnChange || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, angerImpactOnChange: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">What are ways to unload stress and relax?</label>
+                  <textarea
+                    name="stressReliefMethods"
+                    placeholder="List your personal strategies for managing stress and finding relaxation..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
+                    value={assignmentData.stressReliefMethods || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, stressReliefMethods: e.target.value})}
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
+        if (assignment.id === 'a6-3') {
+          return (
+            <div className="space-y-6">
+              <h3 className="text-xl font-semibold text-white mb-4">Community Reflection on Change</h3>
+              <p className="text-white/60 mb-6">
+                Reflect on Gandhi's quote "Be the change you want to see in the world" and consider your individual impact.
+              </p>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">What do you think is the possible meaning of Gandhi's statement?</label>
+                  <textarea
+                    name="gandhiQuoteMeaning"
+                    placeholder="Reflect on what 'Be the change you want to see in the world' means to you..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    value={assignmentData.gandhiQuoteMeaning || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, gandhiQuoteMeaning: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Do you think you can make an impact at your individual level?</label>
+                  <textarea
+                    name="individualImpact"
+                    placeholder="Reflect on your ability to create meaningful change as an individual..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    value={assignmentData.individualImpact || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, individualImpact: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">If there is only one thing you could change about yourself, what would that be?</label>
+                  <textarea
+                    name="oneThingToChange"
+                    placeholder="Identify the most important personal change you would make..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    value={assignmentData.oneThingToChange || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, oneThingToChange: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">How can you focus your energy on your 24 hours (the equalizer)?</label>
+                  <textarea
+                    name="focusEnergy24Hours"
+                    placeholder="Reflect on how to better utilize your time and avoid comparison traps..."
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    value={assignmentData.focusEnergy24Hours || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, focusEnergy24Hours: e.target.value})}
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
         return (
           <div className="space-y-6">
             <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-4">

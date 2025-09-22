@@ -873,12 +873,12 @@ export const generatePDF = (resourceId: string): void => {
       downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024_pages_33-38.pdf', 'Identity_Leadership_Planner_2024_pages_33-38.pdf');
       break;
     case 'r6-1':
-      generator.generateTransitionPlanningWorkbook();
-      generator.download('Life_Transition_Planning_Workbook.pdf');
+      // Download the actual PDF file with proper handling
+      downloadPDFFile('/pdfs/Identity_Leadership_-_Chapters_14.pdf', 'Identity_Leadership_Chapter_14.pdf');
       break;
     case 'r6-2':
-      generator.generateResilienceAssessmentTool();
-      generator.download('Resilience_Assessment_Tool.pdf');
+      // Download the actual PDF file with proper handling
+      downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024_39-44.pdf', 'Identity_Leadership_Planner_2024_pages_39-44.pdf');
       break;
     case 'r7-1':
       generator.generateTeamBuildingTemplate();
