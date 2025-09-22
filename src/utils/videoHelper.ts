@@ -28,9 +28,9 @@ export const courseVideos: VideoMetadata[] = [
   },
   {
     id: 'v3-1',
-    title: 'Strategic Planning for Success',
-    description: 'Stedman Graham reveals the essentials of creating a strategic plan to achieve your vision.',
-    duration: '50 sec',
+    title: 'Goals and How to Set Proper Goals',
+    description: 'Mr. Graham explains goals and how to set proper goals that will propel you forward.',
+    duration: '1 min',
     filename: 'stedman-strategic-planning.mp4',
     stepId: 3
   },

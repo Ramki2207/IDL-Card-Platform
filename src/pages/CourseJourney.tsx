@@ -28,7 +28,7 @@ const CourseJourney: React.FC = () => {
     {
       id: 3,
       title: 'Develop Your Travel Plan',
-      description: 'Create a strategic plan to turn your vision into reality',
+      description: 'Assert power over your life with a plan of action steps. Know who you are, where you\'re going, and how to get there',
       isCompleted: false,
       isUnlocked: true,
       progress: 0

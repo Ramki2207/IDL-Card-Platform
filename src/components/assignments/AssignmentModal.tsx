@@ -476,6 +476,96 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
         );
 
       case 'planning':
+        if (assignment.id === 'a3-1') {
+          // Step 3 Assignment 1: Goal Setting Framework
+          return (
+            <div className="space-y-6">
+              <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+                <h4 className="font-semibold text-blue-400 mb-2">Goal Setting Framework</h4>
+                <p className="text-white/80 text-sm">
+                  Set goals that will propel you forward. Remember: Goals must be realistic, meaningful, well-defined, exciting, and follow natural progression.
+                </p>
+              </div>
+              
+              <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
+                <h5 className="font-semibold text-green-400 mb-2">Goal Setting Criteria ✅</h5>
+                <div className="text-white/80 text-sm space-y-1">
+                  <p>✅ Realistic and attainable</p>
+                  <p>✅ Meaningful, both short- and long-term</p>
+                  <p>✅ Well-defined with specific accomplishments and clear timing</p>
+                  <p>✅ Excite and motivate YOU</p>
+                  <p>✅ Follow natural progression (logical step-by-step)</p>
+                  <p>✅ May need fine-tuning - evaluate along your journey</p>
+                  <p>✅ Require and challenge you to take positive action</p>
+                  <p>✅ Do not isolate you - strive for balance</p>
+                </div>
+              </div>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">Short-term Goals (3-6 months)</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    placeholder="List 3-5 specific, realistic goals for the next 3-6 months that excite and motivate you..."
+                    value={assignmentData.shortTermGoals || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, shortTermGoals: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Long-term Goals (1-3 years)</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    placeholder="List your major long-term objectives that align with your vision..."
+                    value={assignmentData.longTermGoals || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, longTermGoals: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Goal Progression Plan</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    placeholder="How do your short-term goals lead naturally to your long-term goals? Describe the logical progression..."
+                    value={assignmentData.goalProgression || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, goalProgression: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Action Steps for Each Goal</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-32 resize-none"
+                    placeholder="For each goal above, list specific action steps you need to take..."
+                    value={assignmentData.actionSteps || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, actionSteps: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Timeline and Milestones</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    placeholder="Create a timeline with key milestones for achieving your goals..."
+                    value={assignmentData.timeline || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, timeline: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">How These Goals Excite and Motivate You</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
+                    placeholder="Explain why these goals excite you and how they will motivate you to take action..."
+                    value={assignmentData.motivation || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, motivation: e.target.value})}
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
         if (assignment.id === 'a2-2') {
           // Step 2 Assignment 2: Vision Goal Setting
           return (

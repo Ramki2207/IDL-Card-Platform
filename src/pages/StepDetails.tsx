@@ -239,50 +239,50 @@ const StepDetails: React.FC = () => {
     },
     '3': {
       title: 'Develop Your Travel Plan',
-      subtitle: 'Strategic Planning for Success',
-      description: 'Create a comprehensive roadmap that outlines the specific steps you need to take to achieve your vision.',
-      duration: '18 minutes',
+      subtitle: 'Planning Your Path to Success',
+      description: 'When you begin to work toward a goal with a plan of action steps, you assert a power and influence over your life. You know who you are, you know where you are going and you know how to get there.',
+      duration: '20 minutes',
       videos: [
         {
           id: 'v3-1',
-          title: 'Strategic Planning for Success',
-          duration: '50 sec',
-          description: 'Stedman Graham reveals the essentials of creating a strategic plan to achieve your vision.',
+          title: 'Goals and How to Set Proper Goals',
+          duration: '1 min',
+          description: 'Mr. Graham explains goals and how to set proper goals that will propel you forward.',
           src: '/videos/stedman-strategic-planning.mp4'
         }
       ],
       assignments: [
         {
           id: 'a3-1',
-          title: 'Success Timeline',
-          description: 'Create a detailed timeline for achieving your vision with key milestones.',
+          title: 'Goal Setting Framework',
+          description: 'Set realistic, meaningful, well-defined goals that excite and motivate you. Goals must follow natural progression and require positive action.',
           type: 'planning'
         },
         {
           id: 'a3-2',
-          title: 'Life Balance Plan',
-          description: 'Design a weekly schedule that balances work, personal development, and relationships.',
+          title: '7-Day Time Audit',
+          description: 'Track how you spend your 24 hours over 7 days. Audit at least 3 days (2 working days and 1 weekend day) to understand your time patterns.',
           type: 'worksheet'
         },
         {
           id: 'a3-3',
-          title: 'Personal Development Goals',
-          description: 'Set specific personal development goals to enhance your growth and success.',
-          type: 'assessment'
+          title: 'Weekly Schedule Planning',
+          description: 'Create a specific weekly schedule that reflects your action plan and relates directly to your vision. Plan your days to meet your goals.',
+          type: 'planning'
         }
       ],
       resources: [
         {
           id: 'r3-1',
-          title: 'Strategic Planning Template',
+          title: 'IDL Planner Pages 19-25 - Time Audit',
           type: 'pdf',
-          description: 'Comprehensive template for strategic life planning'
+          description: 'Official IDL planner pages for tracking your time and planning your days to meet your goals'
         },
         {
           id: 'r3-2',
-          title: 'Goal Achievement Strategies',
+          title: 'Chapter 11: Develop Your Travel Plan',
           type: 'pdf',
-          description: 'Collection of proven strategies for achieving your goals'
+          description: 'Reading material from Identity Leadership book on goal setting and strategic planning'
         }
       ]
     },
