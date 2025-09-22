@@ -1319,3 +1319,247 @@ Evening: Personal time..."
                 <p className="text-white/80 text-sm">
                   Once you have developed your vision, set specific goals that will serve as stepping stones toward fulfillment of your vision.
                 </p>
+              </div>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">3-Year Goals</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    placeholder="What specific goals will you achieve in the next 3 years to move toward your vision?"
+                    value={assignmentData.threeYearGoals || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, threeYearGoals: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">5-Year Goals</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    placeholder="What major milestones will you reach in 5 years?"
+                    value={assignmentData.fiveYearGoals || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, fiveYearGoals: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">10-Year Goals</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    placeholder="What long-term achievements will define your success in 10 years?"
+                    value={assignmentData.tenYearGoals || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, tenYearGoals: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Action Steps for Each Timeline</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-32 resize-none"
+                    placeholder="For each timeline above, list the specific actions you need to take to achieve these goals..."
+                    value={assignmentData.actionSteps || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, actionSteps: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">How These Goals Connect to Your Vision</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
+                    placeholder="Explain how achieving these goals will fulfill your overall vision for your life..."
+                    value={assignmentData.visionConnection || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, visionConnection: e.target.value})}
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
+        return (
+          <div className="space-y-6">
+            <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+              <h4 className="font-semibold text-blue-400 mb-2">Planning Assignment</h4>
+              <p className="text-white/80 text-sm">
+                Create a structured plan to achieve your goals and vision.
+              </p>
+            </div>
+            
+            <div className="space-y-4">
+              <div>
+                <label className="block text-white font-medium mb-2">Current Situation Analysis</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                  placeholder="Assess where you are now in relation to your goals..."
+                  value={assignmentData.currentSituation || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, currentSituation: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">Specific Action Plan</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-32 resize-none"
+                  placeholder="Detail the specific steps you will take to move forward..."
+                  value={assignmentData.actionPlan || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, actionPlan: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">Timeline and Milestones</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                  placeholder="Set realistic timelines and key milestones for your plan..."
+                  value={assignmentData.timeline || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, timeline: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">Resources and Support Needed</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
+                  placeholder="What resources, skills, or support will you need to succeed?"
+                  value={assignmentData.resources || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, resources: e.target.value})}
+                />
+              </div>
+            </div>
+          </div>
+        );
+
+      default:
+        return (
+          <div className="space-y-6">
+            <div className="bg-gray-500/10 border border-gray-500/20 rounded-lg p-4">
+              <h4 className="font-semibold text-gray-400 mb-2">Assignment Content</h4>
+              <p className="text-white/80 text-sm">
+                Complete this assignment to continue your personal development journey.
+              </p>
+            </div>
+            
+            <div className="space-y-4">
+              <div>
+                <label className="block text-white font-medium mb-2">Your Response</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-gray-500 h-32 resize-none"
+                  placeholder="Share your thoughts and reflections..."
+                  value={assignmentData.response || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, response: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">Key Insights</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-gray-500 h-24 resize-none"
+                  placeholder="What key insights did you gain from this exercise?"
+                  value={assignmentData.insights || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, insights: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">Action Steps</label>
+                <textarea
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-gray-500 h-20 resize-none"
+                  placeholder="What actions will you take based on this assignment?"
+                  value={assignmentData.actionSteps || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, actionSteps: e.target.value})}
+                />
+              </div>
+            </div>
+          </div>
+        );
+    }
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ scale: 0.95, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.95, opacity: 0 }}
+            className="bg-gray-900 rounded-xl border border-white/10 w-full max-w-4xl max-h-[90vh] overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between p-6 border-b border-white/10">
+              <div className="flex items-center space-x-3">
+                <div className="p-2 bg-white/10 rounded-lg">
+                  {getAssignmentIcon(assignment.type)}
+                </div>
+                <div>
+                  <h2 className="text-xl font-semibold text-white">{assignment.title}</h2>
+                  <p className="text-white/60 text-sm">{assignment.description}</p>
+                </div>
+              </div>
+              <div className="flex items-center space-x-2">
+                {isCompleted && (
+                  <div className="flex items-center space-x-2 px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-sm">
+                    <CheckCircle className="w-4 h-4" />
+                    <span>Completed</span>
+                  </div>
+                )}
+                <button
+                  onClick={onClose}
+                  className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+                >
+                  <X className="w-5 h-5 text-white/60" />
+                </button>
+              </div>
+            </div>
+
+            {/* Content */}
+            <div className="p-6 overflow-y-auto max-h-[calc(90vh-200px)]">
+              {renderAssignmentContent()}
+            </div>
+
+            {/* Footer */}
+            <div className="flex items-center justify-between p-6 border-t border-white/10 bg-gray-900/50">
+              <div className="text-sm text-white/60">
+                {hasContent() ? 'Ready to save your progress' : 'Start working on this assignment'}
+              </div>
+              <div className="flex items-center space-x-3">
+                <button
+                  onClick={onClose}
+                  className="px-4 py-2 text-white/60 hover:text-white transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleSave}
+                  disabled={!hasContent() || isSaving}
+                  className="flex items-center space-x-2 px-6 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white rounded-lg transition-colors"
+                >
+                  {isSaving ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <span>Saving...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Save className="w-4 h-4" />
+                      <span>Save Progress</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+export default AssignmentModal;
