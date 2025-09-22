@@ -533,50 +533,50 @@ const StepDetails: React.FC = () => {
     },
     '9': {
       title: 'Commit to Your Vision',
-      subtitle: 'Sustaining Long-Term Success',
-      description: 'Develop the commitment and systems needed to achieve and maintain your vision.',
+      subtitle: 'Create the Highest Grandest Vision Possible',
+      description: 'Make a total commitment to your vision for a better life and the all-out pursuit of it. Commitment is giving all that you have to get all that you want.',
       duration: '30 minutes',
       videos: [
         {
           id: 'v9-1',
-          title: 'The Commitment to Excellence',
+          title: 'Building Lifelong Commitment to Your Vision',
           duration: '1 min',
-          description: 'Stedman Graham shares the mindset needed for long-term success and fulfillment.',
+          description: 'Mr. Graham teaches how to build lifelong commitment to your vision and pursue excellence.',
           src: '/videos/stedman-commitment.mp4'
         }
       ],
       assignments: [
         {
           id: 'a9-1',
-          title: 'Commitment Contract',
-          description: 'Create a formal commitment to your vision with specific actions and accountability.',
-          type: 'contract'
+          title: 'Staying Focused on the Commitment',
+          description: 'Write down commitments you have made, analyze positive results, and make new small commitments to build your power to keep commitments.',
+          type: 'worksheet'
         },
         {
           id: 'a9-2',
-          title: 'Accountability Partnership Plan',
-          description: 'Establish accountability systems to support your long-term success.',
+          title: 'Committing to Excellence',
+          description: 'Answer questions about how you can commit to helping others pursue a better life and make a commitment to excellence.',
           type: 'planning'
         },
         {
           id: 'a9-3',
-          title: 'Legacy Vision Statement',
-          description: 'Define the legacy you want to leave and the impact you want to make.',
-          type: 'vision'
+          title: 'The Five Essential Commitments',
+          description: 'Commit to: celebrating successes, continuous learning, helping others, growth as lifelong process, and implementing the Success Process.',
+          type: 'contract'
         }
       ],
       resources: [
         {
           id: 'r9-1',
-          title: 'Commitment Planning Guide',
+          title: 'Identity Leadership - Chapter 17',
           type: 'pdf',
-          description: 'Guide for creating and maintaining long-term commitments'
+          description: 'Chapter 17: Commit to Your Vision - Reading material on making total commitment to your vision'
         },
         {
           id: 'r9-2',
-          title: 'Legacy Building Workbook',
+          title: 'Identity Leadership Planner 2024 - Pages 53-59',
           type: 'pdf',
-          description: 'Workbook for defining and building your legacy'
+          description: 'Planner pages for Staying Focused on the Commitment and Committing to Excellence exercises'
         }
       ]
     }

@@ -76,8 +76,8 @@ export const courseVideos: VideoMetadata[] = [
   },
   {
     id: 'v9-1',
-    title: 'The Commitment to Excellence',
-    description: 'Stedman Graham shares the mindset needed for long-term success and fulfillment.',
+    title: 'Building Lifelong Commitment to Your Vision',
+    description: 'Mr. Graham teaches how to build lifelong commitment to your vision and pursue excellence.',
     duration: '1 min',
     filename: 'stedman-commitment.mp4',
     stepId: 9
