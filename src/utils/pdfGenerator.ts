@@ -788,18 +788,28 @@ export class PDFGenerator {
 
 // Resource generation functions
 export const generatePDF = (resourceId: string): void => {
-  const generator = new PDFGenerator();
   
   switch (resourceId) {
     case 'r1-1':
-      generator.generateLoveListWorksheet();
-      generator.download('IDL_Love_List_Exercise.pdf');
+      // Download the actual PDF file
+      const link1 = document.createElement('a');
+      link1.href = '/pdfs/IDL_Planner_pages_7-10 (1).pdf';
+      link1.download = 'IDL_Planner_pages_7-10.pdf';
+      document.body.appendChild(link1);
+      link1.click();
+      document.body.removeChild(link1);
       break;
     case 'r1-2':
-      generator.generateLovingStrengthsAssessment();
-      generator.download('Loving_Your_Strengths_Assessment.pdf');
+      // Download the actual PDF file
+      const link2 = document.createElement('a');
+      link2.href = '/pdfs/Identity_Leadership_Plan_10-11 (1).pdf';
+      link2.download = 'Identity_Leadership_Plan_10-11.pdf';
+      document.body.appendChild(link2);
+      link2.click();
+      document.body.removeChild(link2);
       break;
     case 'r2-1':
+      const generator = new PDFGenerator();
       generator.generateVisionPlanningTemplate();
       generator.download('Life_Vision_Planning_Template.pdf');
       break;

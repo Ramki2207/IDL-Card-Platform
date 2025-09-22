@@ -176,15 +176,15 @@ const StepDetails: React.FC = () => {
       resources: [
         {
           id: 'r1-1',
-          title: 'IDL Love List Planner Pages',
+          title: 'IDL Planner Pages 7-10',
           type: 'pdf', 
-          description: 'Official IDL planner pages for the Love List exercise and reflection questions'
+          description: 'Official IDL planner pages for the Love List exercise and self-reflection activities'
         },
         {
           id: 'r1-2',
-          title: 'Loving Your Strengths Workbook',
+          title: 'Identity Leadership Plan Pages 10-11',
           type: 'pdf',
-          description: 'Complete workbook for identifying and developing your talents, strengths, and gifts'
+          description: 'Identity Leadership planning pages for strengths assessment and goal setting'
         }
       ]
     },
