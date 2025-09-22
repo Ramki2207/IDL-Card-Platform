@@ -60,7 +60,7 @@ const CourseJourney: React.FC = () => {
     {
       id: 7,
       title: 'Build Your Dream Team',
-      description: 'Assemble the support network you need to achieve your goals',
+      description: 'Build relationships with people who care about you and believe in your goals as you grow and expand possibilities',
       isCompleted: false,
       isUnlocked: false,
       progress: 0

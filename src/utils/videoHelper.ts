@@ -60,8 +60,8 @@ export const courseVideos: VideoMetadata[] = [
   },
   {
     id: 'v7-1',
-    title: 'The Power of Mentorship',
-    description: 'Stedman Graham explains how to find and work with mentors who can accelerate your success.',
+    title: 'Building Your Dream Team',
+    description: 'Mr. Graham shares what it takes to build a dream team of supportive relationships.',
     duration: '45 sec',
     filename: 'stedman-mentorship.mp4',
     stepId: 7

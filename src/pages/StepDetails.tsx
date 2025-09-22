@@ -435,50 +435,50 @@ const StepDetails: React.FC = () => {
     },
     '7': {
       title: 'Build Your Dream Team',
-      subtitle: 'Creating Your Support Network',
-      description: 'Assemble the right team of mentors, advisors, and supporters to help you achieve your goals.',
+      subtitle: 'Finding Your Dream Team',
+      description: 'Build relationships with people who care about you and believe in your goals as you grow and expand the possibilities for your life. Having relationships that strengthen you is vital.',
       duration: '20 minutes',
       videos: [
         {
           id: 'v7-1',
-          title: 'The Power of Mentorship',
+          title: 'Building Your Dream Team',
           duration: '45 sec',
-          description: 'Stedman Graham explains how to find and work with mentors who can accelerate your success.',
+          description: 'Mr. Graham shares what it takes to build a dream team of supportive relationships.',
           src: '/videos/stedman-mentorship.mp4'
         }
       ],
       assignments: [
         {
           id: 'a7-1',
-          title: 'Dream Team Blueprint',
-          description: 'Design your ideal support team including mentors, advisors, and supporters.',
+          title: 'Name Your Team',
+          description: 'Make a list of the people on your team who care about you and believe in your goals.',
           type: 'planning'
         },
         {
           id: 'a7-2',
-          title: 'Mentor Outreach Strategy',
-          description: 'Create a plan for connecting with potential mentors in your field and beyond.',
-          type: 'strategy'
+          title: '10 Trust-Building Behaviors',
+          description: 'Practice the 10 traits and behaviors that build trust and strengthen relationships with your team.',
+          type: 'worksheet'
         },
         {
           id: 'a7-3',
-          title: 'Relationship Investment Plan',
-          description: 'Develop strategies for building and maintaining meaningful relationships.',
+          title: 'Supportive Relationship Assessment',
+          description: 'Evaluate your current relationships and identify areas for strengthening your support network.',
           type: 'worksheet'
         }
       ],
       resources: [
         {
           id: 'r7-1',
-          title: 'Team Building Template',
+          title: 'Identity Leadership - Chapter 15',
           type: 'pdf',
-          description: 'Template for building your ideal support team'
+          description: 'Chapter 15: Build Your Dream Team - Reading material on forming supportive relationships'
         },
         {
           id: 'r7-2',
-          title: 'Mentorship Guide',
+          title: 'Identity Leadership Planner 2024 - Pages 45-47',
           type: 'pdf',
-          description: 'Complete guide to finding and working with mentors'
+          description: 'Building Your Team - Planner pages for identifying your support network and trust-building exercises'
         }
       ]
     },
