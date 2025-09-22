@@ -44,8 +44,8 @@ export const courseVideos: VideoMetadata[] = [
   },
   {
     id: 'v5-1',
-    title: 'Breaking Through Your Limits',
-    description: 'Stedman Graham explores how to break through the mental barriers that limit your potential.',
+    title: 'Overcoming Fear and Taking Risks',
+    description: 'Stedman Graham explains how to overcome fear of the unknown and take well-calculated risks for great progress.',
     duration: '1 min',
     filename: 'stedman-breakthrough.mp4',
     stepId: 5

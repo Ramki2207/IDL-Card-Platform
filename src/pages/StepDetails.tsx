@@ -337,50 +337,50 @@ const StepDetails: React.FC = () => {
     },
     '5': {
       title: 'Step Into The Outer Limits',
-      subtitle: 'Breaking Through Your Barriers',
-      description: 'Push beyond your comfort zone to achieve breakthrough results in all areas of your life.',
+      subtitle: 'Stop Fearing the Unknown',
+      description: 'Fear of the unknown is one of the greatest challenges when pursuing success. Learn to overcome your natural fear and step outside what has become comfortable or familiar.',
       duration: '25 minutes',
       videos: [
         {
           id: 'v5-1',
-          title: 'Breaking Through Your Limits',
+          title: 'Overcoming Fear and Taking Risks',
           duration: '1 min',
-          description: 'Stedman Graham explores how to break through the mental barriers that limit your potential.',
+          description: 'Stedman Graham explains how to overcome fear of the unknown and take well-calculated risks for great progress.',
           src: '/videos/stedman-breakthrough.mp4'
         }
       ],
       assignments: [
         {
           id: 'a5-1',
-          title: 'Comfort Zone Challenge Map',
-          description: 'Identify areas where you need to push beyond comfort zones to achieve your goals.',
-          type: 'assessment'
+          title: 'Pushing Into Your New Comfort Zone',
+          description: 'Find something that will push you out of the safety zone and into a new comfort zone. Identify specific actions to expand your boundaries.',
+          type: 'planning'
         },
         {
           id: 'a5-2',
-          title: '30-Day Breakthrough Challenge',
-          description: 'Design and commit to a 30-day challenge that pushes your personal limits.',
-          type: 'challenge'
+          title: 'Confronting Your Fears',
+          description: 'Name a fear that is holding you back and develop a specific plan to confront and overcome it through purposeful action.',
+          type: 'worksheet'
         },
         {
           id: 'a5-3',
-          title: 'Fear Transformation Worksheet',
-          description: 'Convert your biggest fears into actionable strategies for growth.',
+          title: 'Risk-Taking Reflection',
+          description: 'Record and reflect on your risk-taking experience: support received, results achieved, courage sources, and problem-solving abilities.',
           type: 'worksheet'
         }
       ],
       resources: [
         {
           id: 'r5-1',
-          title: 'Breakthrough Success Checklist',
+          title: 'Identity Leadership - Chapter 13',
           type: 'pdf',
-          description: 'Comprehensive checklist for achieving breakthrough results'
+          description: 'Chapter 13: Step Into The Outer Limits - Reading material on overcoming fear and taking calculated risks'
         },
         {
           id: 'r5-2',
-          title: 'Comfort Zone Expansion Guide',
+          title: 'Identity Leadership Planner 2024 - Pages 33-38',
           type: 'pdf',
-          description: 'Guide for systematically expanding your comfort zone'
+          description: 'Planner pages for comfort zone expansion exercises and fear confrontation activities'
         }
       ]
     },

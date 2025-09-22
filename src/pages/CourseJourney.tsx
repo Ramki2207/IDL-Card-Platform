@@ -44,7 +44,7 @@ const CourseJourney: React.FC = () => {
     {
       id: 5,
       title: 'Step Into The Outer Limits',
-      description: 'Move beyond your comfort zone to achieve breakthrough results',
+      description: 'Stop fearing the unknown and push your talents to the outer limits through well-calculated risks',
       isCompleted: false,
       isUnlocked: false,
       progress: 0
