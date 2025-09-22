@@ -1,18 +1,18 @@
-# Video Files for Stedman Graham Identity Leadership
+# Video Files for Stedman Graham's 9-Step Success Process
 
-This folder contains the video files for the Identity Leadership course.
+This folder contains the video files for the 9-Step Success Process.
 
 ## Required Video Files:
 
-1. `stedman-athletic-identity.mp4` - Step 1: Athletic Identity vs. Personal Identity
-2. `stedman-athletic-vision.mp4` - Step 2: Visioning for Athletic Success  
-3. `stedman-goal-setting.mp4` - Step 3: Goal Setting for Peak Performance
-4. `stedman-athlete-code.mp4` - Step 4: The Athlete's Code
-5. `stedman-peak-performance.mp4` - Step 5: Psychology of Peak Performance
-6. `stedman-career-lifecycle.mp4` - Step 6: Athletic Career Lifecycle
+1. `stedman-identity-foundation.mp4` - Step 1: Understanding Your True Identity
+2. `stedman-vision-creation.mp4` - Step 2: The Power of Vision  
+3. `stedman-strategic-planning.mp4` - Step 3: Strategic Planning for Success
+4. `stedman-personal-code.mp4` - Step 4: Your Personal Code
+5. `stedman-breakthrough.mp4` - Step 5: Breaking Through Your Limits
+6. `stedman-life-transitions.mp4` - Step 6: Mastering Life Transitions
 7. `stedman-mentorship.mp4` - Step 7: Power of Athletic Mentorship
 8. `stedman-decision-making.mp4` - Step 8: Identity-Based Decision Making
-9. `stedman-championship-mindset.mp4` - Step 9: Championship Mindset
+9. `stedman-commitment.mp4` - Step 9: The Commitment to Excellence
 
 ## Video Specifications:
 - Format: MP4 (H.264 codec recommended)

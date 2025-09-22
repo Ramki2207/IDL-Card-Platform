@@ -74,48 +74,48 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
             <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
               <h4 className="font-semibold text-blue-400 mb-2">Instructions</h4>
               <p className="text-white/80 text-sm">
-                Complete the following sections to create your athletic identity map. Be honest and specific in your responses.
+                Complete the following sections to create your identity foundation map. Be honest and specific in your responses.
               </p>
             </div>
             
             <div className="space-y-4">
               <div>
-                <label className="block text-white font-medium mb-2">1. Your Athletic Identity</label>
+                <label className="block text-white font-medium mb-2">1. Your External Identity (Roles & Labels)</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
-                  placeholder="Describe yourself as an athlete (skills, achievements, reputation)..."
-                  value={assignmentData.athleticIdentity || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, athleticIdentity: e.target.value})}
+                  placeholder="Describe the roles you play and labels others give you..."
+                  value={assignmentData.externalIdentity || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, externalIdentity: e.target.value})}
                 />
               </div>
               
               <div>
-                <label className="block text-white font-medium mb-2">2. Your Personal Identity</label>
+                <label className="block text-white font-medium mb-2">2. Your Authentic Identity</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
-                  placeholder="Describe yourself as a person beyond sports (values, interests, relationships)..."
-                  value={assignmentData.personalIdentity || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, personalIdentity: e.target.value})}
+                  placeholder="Describe who you truly are beyond roles and expectations (values, character, essence)..."
+                  value={assignmentData.authenticIdentity || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, authenticIdentity: e.target.value})}
                 />
               </div>
               
               <div>
-                <label className="block text-white font-medium mb-2">3. Areas of Overlap</label>
+                <label className="block text-white font-medium mb-2">3. Areas of Alignment</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
-                  placeholder="What aspects of your athletic and personal identity align?"
-                  value={assignmentData.overlap || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, overlap: e.target.value})}
+                  placeholder="What aspects of your external roles and authentic identity align?"
+                  value={assignmentData.alignment || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, alignment: e.target.value})}
                 />
               </div>
               
               <div>
-                <label className="block text-white font-medium mb-2">4. Key Differences</label>
+                <label className="block text-white font-medium mb-2">4. Areas of Tension</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
-                  placeholder="How do these two identities differ?"
-                  value={assignmentData.differences || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, differences: e.target.value})}
+                  placeholder="Where do you feel pressure to be someone you're not?"
+                  value={assignmentData.tension || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, tension: e.target.value})}
                 />
               </div>
             </div>
@@ -128,7 +128,7 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
             <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4">
               <h4 className="font-semibold text-purple-400 mb-2">Core Values Assessment</h4>
               <p className="text-white/80 text-sm">
-                Rate each value from 1-10 based on how important it is to your athletic performance and life decisions.
+                Rate each value from 1-10 based on how important it is to who you are and how you want to live.
               </p>
             </div>
             
@@ -165,7 +165,7 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
               <label className="block text-white font-medium mb-2">Top 5 Values Reflection</label>
               <textarea
                 className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-purple-500 h-24 resize-none"
-                placeholder="Based on your ratings, identify your top 5 values and explain how they guide your athletic decisions..."
+                placeholder="Based on your ratings, identify your top 5 values and explain how they guide your daily decisions..."
                 value={assignmentData.reflection || ''}
                 onChange={(e) => setAssignmentData({...assignmentData, reflection: e.target.value})}
               />
@@ -179,43 +179,43 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
             <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
               <h4 className="font-semibold text-green-400 mb-2">Reflection Journal</h4>
               <p className="text-white/80 text-sm">
-                Take time to deeply reflect on who you are beyond your athletic achievements. Be authentic and honest.
+                Take time to deeply reflect on who you are beyond external expectations and roles. Be authentic and honest.
               </p>
             </div>
             
             <div className="space-y-4">
               <div>
-                <label className="block text-white font-medium mb-2">When I'm not training or competing, I am...</label>
+                <label className="block text-white font-medium mb-2">When I'm not fulfilling others' expectations, I am...</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-32 resize-none"
-                  placeholder="Describe your identity outside of sports..."
-                  value={assignmentData.outsideSports || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, outsideSports: e.target.value})}
+                  placeholder="Describe your authentic self beyond roles and expectations..."
+                  value={assignmentData.authenticSelf || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, authenticSelf: e.target.value})}
                 />
               </div>
               
               <div>
-                <label className="block text-white font-medium mb-2">My relationships and connections are important because...</label>
+                <label className="block text-white font-medium mb-2">The relationships that matter most to me are important because...</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-24 resize-none"
-                  placeholder="Reflect on your relationships beyond your sport..."
+                  placeholder="Reflect on your most meaningful relationships..."
                   value={assignmentData.relationships || ''}
                   onChange={(e) => setAssignmentData({...assignmentData, relationships: e.target.value})}
                 />
               </div>
               
               <div>
-                <label className="block text-white font-medium mb-2">If I could no longer compete, I would still be valuable because...</label>
+                <label className="block text-white font-medium mb-2">If I lost all my current roles and titles, I would still be valuable because...</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-24 resize-none"
-                  placeholder="Consider your worth beyond athletic performance..."
-                  value={assignmentData.worthBeyondSports || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, worthBeyondSports: e.target.value})}
+                  placeholder="Consider your inherent worth beyond external achievements..."
+                  value={assignmentData.inherentWorth || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, inherentWorth: e.target.value})}
                 />
               </div>
               
               <div>
-                <label className="block text-white font-medium mb-2">Three words that describe me as a person (not as an athlete):</label>
+                <label className="block text-white font-medium mb-2">Three words that describe my authentic self:</label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {[1,2,3].map(num => (
                     <input
@@ -239,23 +239,23 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
             <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-4">
               <h4 className="font-semibold text-yellow-400 mb-2">Vision Board Creation</h4>
               <p className="text-white/80 text-sm">
-                Create a comprehensive vision that includes both your athletic goals and your life aspirations.
+                Create a comprehensive vision that encompasses all areas of your life and what you want to achieve.
               </p>
             </div>
             
             <div className="space-y-4">
               <div>
-                <label className="block text-white font-medium mb-2">Athletic Goals (Next 1-5 Years)</label>
+                <label className="block text-white font-medium mb-2">Career & Professional Goals (Next 1-5 Years)</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-yellow-500 h-24 resize-none"
-                  placeholder="List your specific athletic achievements and milestones..."
-                  value={assignmentData.athleticGoals || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, athleticGoals: e.target.value})}
+                  placeholder="List your specific career achievements and professional milestones..."
+                  value={assignmentData.careerGoals || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, careerGoals: e.target.value})}
                 />
               </div>
               
               <div>
-                <label className="block text-white font-medium mb-2">Life Goals Beyond Sports</label>
+                <label className="block text-white font-medium mb-2">Personal & Life Goals</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-yellow-500 h-24 resize-none"
                   placeholder="Education, career, relationships, personal growth..."
@@ -304,13 +304,13 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
             <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
               <h4 className="font-semibold text-blue-400 mb-2">Strategic Planning</h4>
               <p className="text-white/80 text-sm">
-                Create a detailed roadmap for your athletic and personal development.
+                Create a detailed roadmap for achieving your vision and goals.
               </p>
             </div>
             
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <div>
-                <label className="block text-white font-medium mb-2">Short-term Goals (3-6 months)</label>
+                <label className="block text-white font-medium mb-2">Short-term Goals (Next 3-6 months)</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
                   placeholder="List 3-5 specific goals..."
@@ -320,7 +320,7 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
               </div>
               
               <div>
-                <label className="block text-white font-medium mb-2">Long-term Goals (1-3 years)</label>
+                <label className="block text-white font-medium mb-2">Long-term Goals (Next 1-3 years)</label>
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
                   placeholder="List 3-5 major objectives..."
@@ -331,7 +331,7 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
             </div>
             
             <div>
-              <label className="block text-white font-medium mb-2">Weekly Schedule Template</label>
+              <label className="block text-white font-medium mb-2">Ideal Weekly Schedule</label>
               <div className="overflow-x-auto">
                 <div className="min-w-full">
                   <div className="grid grid-cols-7 gap-2 mb-2">
@@ -344,7 +344,7 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
                       <textarea
                         key={day}
                         className="bg-white/5 border border-white/10 rounded p-2 text-white text-xs placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none min-w-0"
-                        placeholder="Training, study, rest..."
+                        placeholder="Work, study, personal time..."
                         value={assignmentData[`schedule_${day.toLowerCase()}`] || ''}
                         onChange={(e) => setAssignmentData({...assignmentData, [`schedule_${day.toLowerCase()}`]: e.target.value})}
                       />
@@ -358,7 +358,7 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
               <label className="block text-white font-medium mb-2">Potential Obstacles & Solutions</label>
               <textarea
                 className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
-                placeholder="What challenges might you face and how will you overcome them?"
+                placeholder="What challenges might you face in achieving your goals and how will you overcome them?"
                 value={assignmentData.obstacles || ''}
                 onChange={(e) => setAssignmentData({...assignmentData, obstacles: e.target.value})}
               />
