@@ -386,50 +386,50 @@ const StepDetails: React.FC = () => {
     },
     '6': {
       title: 'Pilot the Seasons of Change',
-      subtitle: 'Navigating Life Transitions',
-      description: 'Master the art of adapting to and thriving through the inevitable changes in life.',
+      subtitle: 'Be the Change You Want to See in the World',
+      description: 'Learn to welcome, accept, and bring about change as a natural part of bettering your life. Develop resilience and flexibility to make change work for you.',
       duration: '28 minutes',
       videos: [
         {
           id: 'v6-1',
-          title: 'Mastering Life Transitions',
+          title: 'Piloting the Seasons of Change',
           duration: '1 min',
-          description: 'Stedman Graham guides you through how to navigate and thrive through life\'s transitions.',
+          description: 'Stedman Graham explains how to navigate change as a natural part of the Nine Step Success Process and make it work for you.',
           src: '/videos/stedman-life-transitions.mp4'
         }
       ],
       assignments: [
         {
           id: 'a6-1',
-          title: 'Life Transition Timeline',
-          description: 'Map out potential transitions in your life and preparation strategies.',
+          title: 'Learning to Be Flexible',
+          description: 'Reflect on one change you need to make to achieve your vision. Identify what has stopped you and how to overcome fears and emotions.',
           type: 'planning'
         },
         {
           id: 'a6-2',
-          title: 'Resilience Building Plan',
-          description: 'Create a comprehensive plan for building resilience to handle life\'s challenges.',
+          title: 'Letting Go Reflection',
+          description: 'Explore what you need to give up to make positive changes, how to handle loss, and strategies for managing stress and emotions.',
           type: 'worksheet'
         },
         {
           id: 'a6-3',
-          title: 'Change Adaptation Strategies',
-          description: 'Develop specific strategies for adapting to and thriving through change.',
-          type: 'strategy'
+          title: 'Community Reflection on Change',
+          description: 'Reflect on Gandhi\'s quote "Be the change you want to see in the world" and share insights about making individual impact.',
+          type: 'planning'
         }
       ],
       resources: [
         {
           id: 'r6-1',
-          title: 'Transition Planning Workbook',
+          title: 'Identity Leadership - Chapter 14',
           type: 'pdf', 
-          description: 'Comprehensive workbook for planning life transitions'
+          description: 'Chapter 14: Pilot the Seasons of Change - Reading material on navigating change and building resilience'
         },
         {
           id: 'r6-2',
-          title: 'Resilience Assessment Tool',
+          title: 'Identity Leadership Planner 2024 - Pages 39-44',
           type: 'pdf',
-          description: 'Tool for assessing and building resilience'
+          description: 'Planner pages for Learning to Be Flexible and Letting Go exercises'
         }
       ]
     },

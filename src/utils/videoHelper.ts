@@ -52,8 +52,8 @@ export const courseVideos: VideoMetadata[] = [
   },
   {
     id: 'v6-1',
-    title: 'Mastering Life Transitions',
-    description: 'Stedman Graham guides you through how to navigate and thrive through life\'s transitions.',
+    title: 'Piloting the Seasons of Change',
+    description: 'Stedman Graham explains how to navigate change as a natural part of the Nine Step Success Process and make it work for you.',
     duration: '1 min',
     filename: 'stedman-life-transitions.mp4',
     stepId: 6

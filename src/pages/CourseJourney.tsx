@@ -52,7 +52,7 @@ const CourseJourney: React.FC = () => {
     {
       id: 6,
       title: 'Pilot the Seasons of Change',
-      description: 'Learn to adapt and thrive through life\'s inevitable changes',
+      description: 'Be the change you want to see in the world. Learn to welcome, accept, and bring about positive change in your life',
       isCompleted: false,
       isUnlocked: false,
       progress: 0
