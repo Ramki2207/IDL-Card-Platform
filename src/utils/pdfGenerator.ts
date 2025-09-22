@@ -1,5 +1,47 @@
 import jsPDF from 'jspdf';
 
+// Helper function to properly download PDF files
+const downloadPDFFile = async (url: string, filename: string): Promise<void> => {
+  try {
+    // Fetch the PDF file as a blob
+    const response = await fetch(url);
+    
+    if (!response.ok) {
+      throw new Error(`Failed to fetch PDF: ${response.status} ${response.statusText}`);
+    }
+    
+    // Get the PDF as a blob with correct MIME type
+    const blob = await response.blob();
+    const pdfBlob = new Blob([blob], { type: 'application/pdf' });
+    
+    // Create download link
+    const downloadUrl = URL.createObjectURL(pdfBlob);
+    const link = document.createElement('a');
+    link.href = downloadUrl;
+    link.download = filename;
+    
+    // Trigger download
+    document.body.appendChild(link);
+    link.click();
+    
+    // Cleanup
+    document.body.removeChild(link);
+    URL.revokeObjectURL(downloadUrl);
+    
+  } catch (error) {
+    console.error('PDF download failed:', error);
+    
+    // Fallback to direct link method
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.target = '_blank';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+};
+
 interface PDFResource {
   id: string;
   title: string;
@@ -791,22 +833,12 @@ export const generatePDF = (resourceId: string): void => {
   
   switch (resourceId) {
     case 'r1-1':
-      // Download the actual PDF file
-      const link1 = document.createElement('a');
-      link1.href = '/pdfs/IDL_Planner_pages_7-10 (1).pdf';
-      link1.download = 'IDL_Planner_pages_7-10.pdf';
-      document.body.appendChild(link1);
-      link1.click();
-      document.body.removeChild(link1);
+      // Download the actual PDF file with proper handling
+      downloadPDFFile('/pdfs/IDL_Planner_pages_7-10 (1).pdf', 'IDL_Planner_pages_7-10.pdf');
       break;
     case 'r1-2':
-      // Download the actual PDF file
-      const link2 = document.createElement('a');
-      link2.href = '/pdfs/Identity_Leadership_Plan_10-11 (1).pdf';
-      link2.download = 'Identity_Leadership_Plan_10-11.pdf';
-      document.body.appendChild(link2);
-      link2.click();
-      document.body.removeChild(link2);
+      // Download the actual PDF file with proper handling
+      downloadPDFFile('/pdfs/Identity_Leadership_Plan_10-11 (1).pdf', 'Identity_Leadership_Plan_10-11.pdf');
       break;
     case 'r2-1':
       const generator = new PDFGenerator();
