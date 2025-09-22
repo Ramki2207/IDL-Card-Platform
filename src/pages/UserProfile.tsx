@@ -91,7 +91,7 @@ const UserProfile: React.FC = () => {
         <div className="max-w-xl mx-auto text-center">
           <h1 className="text-2xl font-bold text-white mb-4">Profile</h1>
           <p className="text-white/60">
-            Manage your Identity Leadership account
+            Manage your account and track your progress
           </p>
         </div>
       </div>
@@ -142,7 +142,7 @@ const UserProfile: React.FC = () => {
                 
                 <div className="flex flex-wrap justify-center md:justify-start gap-2">
                   <div className="bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full text-sm">
-                    Identity Card Member
+                    Success Process Member
                   </div>
                   <div className="bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full text-sm">
                     Premium Access

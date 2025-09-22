@@ -131,10 +131,10 @@ const Dashboard = () => {
     <div className="min-h-screen bg-[#000033] pb-24">
       <div className="bg-gradient-to-b from-blue-900/50 to-transparent pt-12 pb-6 px-4">
         <h1 className="text-2xl font-bold text-center text-white mb-2">
-          Your Athletic Identity Journey
+          Your Identity Leadership Journey
         </h1>
         <p className="text-center text-white/60 max-w-md mx-auto">
-          Track your progress through Stedman Graham's 9-step Identity Leadership process designed specifically for athletes.
+          Track your progress through Stedman Graham's proven 9-step process for discovering your authentic identity and purpose.
         </p>
       </div>
 
@@ -152,7 +152,7 @@ const Dashboard = () => {
               </div>
               <div>
                 <h2 className="text-xl font-semibold text-white">Overall Progress</h2>
-                <p className="text-white/60">Identity Leadership for Athletes</p>
+                <p className="text-white/60">Identity Leadership Process</p>
               </div>
             </div>
             <div className="text-right">
@@ -170,7 +170,7 @@ const Dashboard = () => {
           
           <div className="flex justify-between text-sm text-white/60">
             <span>Started your journey</span>
-            <span>Athletic Identity Mastery</span>
+            <span>Identity Leadership Mastery</span>
           </div>
         </motion.div>
 
@@ -375,14 +375,14 @@ const Dashboard = () => {
           <div className="bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20 rounded-2xl p-6">
             <h3 className="text-lg font-semibold text-white mb-4">Ready to Continue?</h3>
             <p className="text-white/60 mb-6 break-words">
-              Keep building your athletic identity with the next step in your journey.
+              Continue building your authentic identity with the next step in your journey.
             </p>
             {overallProgress === 0 ? (
               <Link
                 to="/course/step/1"
                 className="inline-flex items-center bg-gradient-to-r from-blue-500 to-purple-500 text-white px-4 sm:px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity text-sm sm:text-base"
               >
-                <span className="hidden sm:inline">Start Step 1: Check Your ID</span>
+                <span className="hidden sm:inline">Start Step 1: Check Your Identity</span>
                 <span className="sm:hidden">Start Step 1</span>
               </Link>
             ) : (

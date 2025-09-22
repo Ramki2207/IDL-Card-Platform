@@ -140,45 +140,45 @@ const StepDetails: React.FC = () => {
 
   const stepContent = {
     '1': {
-      title: 'Check Your ID',
-      subtitle: 'Discover Your Athletic Identity',
-      description: 'Understanding who you are as an athlete and as a person beyond sports is the foundation of identity leadership.',
+      title: 'Check Your Identity',
+      subtitle: 'Discover Your Authentic Self',
+      description: 'Understanding who you are beyond external labels and expectations is the foundation of creating the life you want.',
       duration: '15 minutes',
       videos: [
         {
           id: 'v1-1',
-          title: 'Your Athletic Identity vs. Personal Identity',
+          title: 'Understanding Your True Identity',
           duration: '45 sec',
-          description: 'Stedman Graham explains the critical difference between your worth as a person and your performance as an athlete.',
-          src: '/videos/stedman-athletic-identity.mp4'
+          description: 'Stedman Graham explains the difference between who you really are and the roles you play in life.',
+          src: '/videos/stedman-identity-foundation.mp4'
         }
       ],
       assignments: [
         {
           id: 'a1-1',
-          title: 'Athletic Identity Map',
-          description: 'Create a visual map showing your identity as an athlete vs. your identity as a person.',
+          title: 'Identity Foundation Map',
+          description: 'Create a visual map showing your authentic identity vs. the roles you play in life.',
           type: 'worksheet'
         },
         {
           id: 'a1-2',
-          title: 'Core Values Assessment for Athletes',
-          description: 'Identify the 5 core values that drive your athletic performance and life decisions.',
+          title: 'Core Values Assessment',
+          description: 'Identify the 5 core values that drive your decisions and shape your character.',
           type: 'assessment'
         },
         {
           id: 'a1-3',
-          title: 'Beyond the Game Reflection',
-          description: 'Write about who you are when you\'re not competing or training.',
+          title: 'Authentic Self Reflection',
+          description: 'Write about who you are beyond the roles and expectations others have for you.',
           type: 'journal'
         }
       ],
       resources: [
         {
           id: 'r1-1',
-          title: 'Athletic Identity Worksheet',
-          type: 'pdf',
-          description: 'Comprehensive worksheet to map your athletic vs. personal identity'
+          title: 'Identity Foundation Worksheet',
+          type: 'pdf', 
+          description: 'Comprehensive worksheet to map your authentic identity vs. external roles'
         },
         {
           id: 'r1-2',
@@ -190,142 +190,142 @@ const StepDetails: React.FC = () => {
     },
     '2': {
       title: 'Create Your Vision',
-      subtitle: 'Athletic Dreams & Life Purpose',
-      description: 'Develop a clear vision that encompasses both your athletic goals and your life beyond sports.',
+      subtitle: 'Design Your Future',
+      description: 'Develop a clear, compelling vision of what you want your life to look like and what you want to achieve.',
       duration: '20 minutes',
       videos: [
         {
           id: 'v2-1',
-          title: 'Visioning for Athletic Success',
+          title: 'The Power of Vision',
           duration: '1 min',
-          description: 'Stedman Graham shares the power of creating compelling visions that integrate athletic achievement with life purpose.',
-          src: '/videos/stedman-athletic-vision.mp4'
+          description: 'Stedman Graham shares how to create a compelling vision that drives you toward your goals.',
+          src: '/videos/stedman-vision-creation.mp4'
         }
       ],
       assignments: [
         {
           id: 'a2-1',
-          title: 'Athletic Vision Board',
-          description: 'Create a vision board that includes both athletic achievements and life goals.',
+          title: 'Life Vision Board',
+          description: 'Create a vision board that represents your ideal future across all areas of life.',
           type: 'creative'
         },
         {
           id: 'a2-2',
-          title: 'Letter from Future Champion Self',
-          description: 'Write a letter from your future self who has achieved both athletic and life success.',
+          title: 'Letter from Future Self',
+          description: 'Write a letter from your future self who has achieved the vision you\'re creating.',
           type: 'journal'
         },
         {
           id: 'a2-3',
-          title: 'Purpose Statement for Athletes',
-          description: 'Craft a personal mission statement that integrates your athletic and life purposes.',
+          title: 'Personal Purpose Statement',
+          description: 'Craft a personal mission statement that captures your purpose and direction in life.',
           type: 'worksheet'
         }
       ],
       resources: [
         {
           id: 'r2-1',
-          title: 'Athletic Vision Planning Template',
+          title: 'Vision Planning Template',
           type: 'pdf',
-          description: 'Step-by-step template for creating your comprehensive athletic vision'
+          description: 'Step-by-step template for creating your comprehensive life vision'
         },
         {
           id: 'r2-2',
-          title: 'Transition Planning Guide',
+          title: 'Goal Setting Guide',
           type: 'pdf',
-          description: 'Guide for planning transitions in your athletic career'
+          description: 'Guide for setting and achieving meaningful goals'
         }
       ]
     },
     '3': {
       title: 'Develop Your Travel Plan',
-      subtitle: 'Strategic Planning for Athletic Excellence',
-      description: 'Create a comprehensive roadmap that balances athletic training, competition, and personal development.',
+      subtitle: 'Strategic Planning for Success',
+      description: 'Create a comprehensive roadmap that outlines the specific steps you need to take to achieve your vision.',
       duration: '18 minutes',
       videos: [
         {
           id: 'v3-1',
-          title: 'Goal Setting for Peak Performance',
+          title: 'Strategic Planning for Success',
           duration: '50 sec',
-          description: 'Stedman Graham reveals the essentials of setting and achieving both short-term and long-term athletic goals.',
-          src: '/videos/stedman-goal-setting.mp4'
+          description: 'Stedman Graham reveals the essentials of creating a strategic plan to achieve your vision.',
+          src: '/videos/stedman-strategic-planning.mp4'
         }
       ],
       assignments: [
         {
           id: 'a3-1',
-          title: 'Athletic Development Timeline',
-          description: 'Create a detailed timeline for your athletic career with key milestones.',
+          title: 'Success Timeline',
+          description: 'Create a detailed timeline for achieving your vision with key milestones.',
           type: 'planning'
         },
         {
           id: 'a3-2',
-          title: 'Training & Life Balance Plan',
-          description: 'Design a weekly schedule that optimizes both athletic training and personal growth.',
+          title: 'Life Balance Plan',
+          description: 'Design a weekly schedule that balances work, personal development, and relationships.',
           type: 'worksheet'
         },
         {
           id: 'a3-3',
-          title: 'Mental Performance Goals',
-          description: 'Set specific mental training goals to enhance your competitive performance.',
+          title: 'Personal Development Goals',
+          description: 'Set specific personal development goals to enhance your growth and success.',
           type: 'assessment'
         }
       ],
       resources: [
         {
           id: 'r3-1',
-          title: 'Athletic Planning Template',
+          title: 'Strategic Planning Template',
           type: 'pdf',
-          description: 'Comprehensive template for strategic athletic planning'
+          description: 'Comprehensive template for strategic life planning'
         },
         {
           id: 'r3-2',
-          title: 'Mental Training Exercises',
+          title: 'Goal Achievement Strategies',
           type: 'pdf',
-          description: 'Collection of mental training exercises for peak performance'
+          description: 'Collection of proven strategies for achieving your goals'
         }
       ]
     },
     '4': {
       title: 'Master the Rules of the Road',
-      subtitle: 'Athletic Principles & Life Standards',
-      description: 'Establish the fundamental principles that will guide your decisions both in competition and in life.',
+      subtitle: 'Principles & Standards for Success',
+      description: 'Establish the fundamental principles and standards that will guide your decisions and actions.',
       duration: '22 minutes',
       videos: [
         {
           id: 'v4-1',
-          title: 'The Athlete\'s Code: Non-Negotiable Standards',
+          title: 'Your Personal Code: Non-Negotiable Standards',
           duration: '55 sec',
           description: 'Stedman Graham discusses developing personal standards that maintain your integrity in all situations.',
-          src: '/videos/stedman-athlete-code.mp4'
+          src: '/videos/stedman-personal-code.mp4'
         }
       ],
       assignments: [
         {
           id: 'a4-1',
-          title: 'Personal Athletic Code',
-          description: 'Create your own code of conduct that governs your behavior in training and competition.',
+          title: 'Personal Code of Conduct',
+          description: 'Create your own code of conduct that governs your behavior in all areas of life.',
           type: 'worksheet'
         },
         {
           id: 'a4-2',
-          title: 'Pressure Decision Scenarios',
-          description: 'Practice decision-making through various high-pressure athletic scenarios.',
+          title: 'Values-Based Decision Scenarios',
+          description: 'Practice decision-making through various challenging life scenarios.',
           type: 'simulation'
         },
         {
           id: 'a4-3',
           title: 'Discipline Tracking System',
-          description: 'Design a system to track and maintain discipline in your daily routines.',
+          description: 'Design a system to track and maintain discipline in pursuing your goals.',
           type: 'planning'
         }
       ],
       resources: [
         {
           id: 'r4-1',
-          title: 'Athletic Code Template',
+          title: 'Personal Code Template',
           type: 'pdf',
-          description: 'Template for creating your personal athletic code of conduct'
+          description: 'Template for creating your personal code of conduct'
         },
         {
           id: 'r4-2',
@@ -337,84 +337,84 @@ const StepDetails: React.FC = () => {
     },
     '5': {
       title: 'Step Into The Outer Limits',
-      subtitle: 'Breaking Athletic & Personal Barriers',
-      description: 'Push beyond your comfort zone to achieve breakthrough performance in sports and life.',
+      subtitle: 'Breaking Through Your Barriers',
+      description: 'Push beyond your comfort zone to achieve breakthrough results in all areas of your life.',
       duration: '25 minutes',
       videos: [
         {
           id: 'v5-1',
-          title: 'The Psychology of Peak Performance',
+          title: 'Breaking Through Your Limits',
           duration: '1 min',
-          description: 'Stedman Graham explores the mental aspects of achieving your absolute best in competition.',
-          src: '/videos/stedman-peak-performance.mp4'
+          description: 'Stedman Graham explores how to break through the mental barriers that limit your potential.',
+          src: '/videos/stedman-breakthrough.mp4'
         }
       ],
       assignments: [
         {
           id: 'a5-1',
           title: 'Comfort Zone Challenge Map',
-          description: 'Identify areas where you need to push beyond comfort zones in training and competition.',
+          description: 'Identify areas where you need to push beyond comfort zones to achieve your goals.',
           type: 'assessment'
         },
         {
           id: 'a5-2',
           title: '30-Day Breakthrough Challenge',
-          description: 'Design and commit to a 30-day challenge that pushes your athletic limits.',
+          description: 'Design and commit to a 30-day challenge that pushes your personal limits.',
           type: 'challenge'
         },
         {
           id: 'a5-3',
           title: 'Fear Transformation Worksheet',
-          description: 'Convert your biggest athletic fears into actionable performance strategies.',
+          description: 'Convert your biggest fears into actionable strategies for growth.',
           type: 'worksheet'
         }
       ],
       resources: [
         {
           id: 'r5-1',
-          title: 'Peak Performance Checklist',
+          title: 'Breakthrough Success Checklist',
           type: 'pdf',
-          description: 'Comprehensive checklist for achieving peak performance'
+          description: 'Comprehensive checklist for achieving breakthrough results'
         },
         {
           id: 'r5-2',
-          title: 'Breakthrough Training Guide',
+          title: 'Comfort Zone Expansion Guide',
           type: 'pdf',
-          description: 'Guide for pushing beyond your current limits'
+          description: 'Guide for systematically expanding your comfort zone'
         }
       ]
     },
     '6': {
       title: 'Pilot the Seasons of Change',
-      subtitle: 'Navigating Athletic Career Transitions',
-      description: 'Master the art of adapting to changes in your athletic career and personal life.',
+      subtitle: 'Navigating Life Transitions',
+      description: 'Master the art of adapting to and thriving through the inevitable changes in life.',
       duration: '28 minutes',
       videos: [
         {
           id: 'v6-1',
-          title: 'The Athletic Career Lifecycle',
+          title: 'Mastering Life Transitions',
           duration: '1 min',
-          description: 'Stedman Graham guides you through the different phases of an athletic career and how to navigate each one.',
-          src: '/videos/stedman-career-lifecycle.mp4'
+          description: 'Stedman Graham guides you through how to navigate and thrive through life\'s transitions.',
+          src: '/videos/stedman-life-transitions.mp4'
         }
       ],
       assignments: [
         {
           id: 'a6-1',
-          title: 'Career Transition Timeline',
-          description: 'Map out potential transitions in your athletic career and preparation strategies.',
+          title: 'Life Transition Timeline',
+          description: 'Map out potential transitions in your life and preparation strategies.',
           type: 'planning'
         },
         {
           id: 'a6-2',
           title: 'Resilience Building Plan',
-          description: 'Create a comprehensive plan for building mental and emotional resilience.',
+          description: 'Create a comprehensive plan for building resilience to handle life\'s challenges.',
           type: 'worksheet'
         },
         {
           id: 'a6-3',
           title: 'Change Adaptation Strategies',
-          description: 'Develop specific strategies for adapting to various types of change.',
+          description: 'Develop specific strategies for adapting to and thriving through change.',
           type: 'strategy'
         }
       ],
@@ -422,8 +422,8 @@ const StepDetails: React.FC = () => {
         {
           id: 'r6-1',
           title: 'Transition Planning Workbook',
-          type: 'pdf',
-          description: 'Comprehensive workbook for planning career transitions'
+          type: 'pdf', 
+          description: 'Comprehensive workbook for planning life transitions'
         },
         {
           id: 'r6-2',
@@ -435,15 +435,15 @@ const StepDetails: React.FC = () => {
     },
     '7': {
       title: 'Build Your Dream Team',
-      subtitle: 'Creating Your Athletic Support Network',
-      description: 'Assemble the right team of coaches, mentors, and supporters to maximize your potential.',
+      subtitle: 'Creating Your Support Network',
+      description: 'Assemble the right team of mentors, advisors, and supporters to help you achieve your goals.',
       duration: '20 minutes',
       videos: [
         {
           id: 'v7-1',
-          title: 'The Power of Athletic Mentorship',
+          title: 'The Power of Mentorship',
           duration: '45 sec',
-          description: 'Stedman Graham explains how to find and work with mentors who can accelerate your development.',
+          description: 'Stedman Graham explains how to find and work with mentors who can accelerate your success.',
           src: '/videos/stedman-mentorship.mp4'
         }
       ],
@@ -451,19 +451,19 @@ const StepDetails: React.FC = () => {
         {
           id: 'a7-1',
           title: 'Dream Team Blueprint',
-          description: 'Design your ideal support team including coaches, mentors, and advisors.',
+          description: 'Design your ideal support team including mentors, advisors, and supporters.',
           type: 'planning'
         },
         {
           id: 'a7-2',
           title: 'Mentor Outreach Strategy',
-          description: 'Create a plan for connecting with potential mentors in your sport and beyond.',
+          description: 'Create a plan for connecting with potential mentors in your field and beyond.',
           type: 'strategy'
         },
         {
           id: 'a7-3',
           title: 'Relationship Investment Plan',
-          description: 'Develop strategies for nurturing and maintaining key relationships.',
+          description: 'Develop strategies for building and maintaining meaningful relationships.',
           type: 'worksheet'
         }
       ],
@@ -484,15 +484,15 @@ const StepDetails: React.FC = () => {
     },
     '8': {
       title: 'Win by a Decision',
-      subtitle: 'Athletic Decision-Making Excellence',
-      description: 'Master the art of making decisions that align with your identity and lead to success.',
+      subtitle: 'Identity-Based Decision Making',
+      description: 'Master the art of making decisions that align with your authentic identity and values.',
       duration: '25 minutes',
       videos: [
         {
           id: 'v8-1',
           title: 'Identity-Based Decision Making',
           duration: '50 sec',
-          description: 'Stedman Graham teaches how to make decisions based on who you are, not just what you want.',
+          description: 'Stedman Graham teaches how to make decisions based on your authentic identity and values.',
           src: '/videos/stedman-decision-making.mp4'
         }
       ],
@@ -500,19 +500,19 @@ const StepDetails: React.FC = () => {
         {
           id: 'a8-1',
           title: 'Decision-Making Framework',
-          description: 'Create a personal framework for making important athletic and life decisions.',
+          description: 'Create a personal framework for making important life decisions.',
           type: 'framework'
         },
         {
           id: 'a8-2',
-          title: 'Strategic Competition Plan',
-          description: 'Develop strategic approaches for your next major competition or season.',
+          title: 'Strategic Life Plan',
+          description: 'Develop strategic approaches for your next major life goals or challenges.',
           type: 'strategy'
         },
         {
           id: 'a8-3',
           title: 'Values-Based Choice Audit',
-          description: 'Review recent decisions and assess alignment with your core values.',
+          description: 'Review recent decisions and assess how well they align with your authentic identity.',
           type: 'assessment'
         }
       ],
@@ -527,41 +527,41 @@ const StepDetails: React.FC = () => {
           id: 'r8-2',
           title: 'Strategic Planning Workbook',
           type: 'pdf',
-          description: 'Workbook for strategic planning and decision making'
+          description: 'Workbook for strategic life planning and decision making'
         }
       ]
     },
     '9': {
       title: 'Commit to Your Vision',
-      subtitle: 'Sustaining Athletic & Life Excellence',
-      description: 'Develop the commitment and systems needed to achieve your long-term vision.',
+      subtitle: 'Sustaining Long-Term Success',
+      description: 'Develop the commitment and systems needed to achieve and maintain your vision.',
       duration: '30 minutes',
       videos: [
         {
           id: 'v9-1',
-          title: 'The Championship Mindset: Sustained Excellence',
+          title: 'The Commitment to Excellence',
           duration: '1 min',
-          description: 'Stedman Graham shares the mental approach needed for long-term success in athletics and life.',
-          src: '/videos/stedman-championship-mindset.mp4'
+          description: 'Stedman Graham shares the mindset needed for long-term success and fulfillment.',
+          src: '/videos/stedman-commitment.mp4'
         }
       ],
       assignments: [
         {
           id: 'a9-1',
           title: 'Commitment Contract',
-          description: 'Create a formal commitment to your athletic and life vision with specific actions.',
+          description: 'Create a formal commitment to your vision with specific actions and accountability.',
           type: 'contract'
         },
         {
           id: 'a9-2',
           title: 'Accountability Partnership Plan',
-          description: 'Establish accountability partnerships to support your long-term goals.',
+          description: 'Establish accountability systems to support your long-term success.',
           type: 'planning'
         },
         {
           id: 'a9-3',
           title: 'Legacy Vision Statement',
-          description: 'Define the legacy you want to leave through your athletic career and beyond.',
+          description: 'Define the legacy you want to leave and the impact you want to make.',
           type: 'vision'
         }
       ],
@@ -817,7 +817,7 @@ const StepDetails: React.FC = () => {
               <div className="bg-gradient-to-r from-green-500/10 to-blue-500/10 border border-green-500/20 rounded-xl p-6">
                 <h3 className="text-xl font-semibold text-white mb-2">🎉 Congratulations!</h3>
                 <p className="text-white/60 mb-4">
-                  You've completed your Identity Leadership journey for athletes!
+                  You've completed the 9-Step Success Process!
                 </p>
                 <Link
                   to="/course"

@@ -105,29 +105,29 @@ export class PDFGenerator {
   }
 
   generateAthleticIdentityWorksheet(): void {
-    this.addHeader('Athletic Identity Map', 1);
+    this.addHeader('Identity Foundation Map', 1);
     
     let yPos = 60;
     
     yPos = this.addText(
-      'This worksheet will help you create a visual map of your identity as an athlete versus your identity as a person. Understanding this distinction is crucial for developing a strong, balanced sense of self.',
+      'This worksheet will help you create a visual map of your authentic identity versus the roles you play in life. Understanding this distinction is crucial for developing a strong, authentic sense of self.',
       yPos,
       { fontSize: 11, color: [60, 60, 60] }
     );
     
     yPos = this.addSection('Instructions', yPos + 5);
     yPos = this.addText(
-      '• Be honest and specific in your responses\n• Think beyond just your sport - consider all aspects of who you are\n• Use this as a foundation for your identity leadership journey',
+      '• Be honest and specific in your responses\n• Think beyond your roles - consider who you truly are\n• Use this as a foundation for your personal development journey',
       yPos,
       { fontSize: 10 }
     );
     
-    yPos = this.addSection('Part 1: Your Athletic Identity', yPos + 10);
-    yPos = this.addWorksheetField('Describe yourself as an athlete (skills, achievements, reputation):', yPos, 25);
+    yPos = this.addSection('Part 1: Your External Identity (Roles & Labels)', yPos + 10);
+    yPos = this.addWorksheetField('Describe the roles you play and labels others give you:', yPos, 25);
     
-    yPos = this.addWorksheetField('What does success mean to you in your sport?', yPos, 20);
+    yPos = this.addWorksheetField('What do others expect from you in these roles?', yPos, 20);
     
-    yPos = this.addWorksheetField('How do others see you as an athlete?', yPos, 20);
+    yPos = this.addWorksheetField('How do others see you based on these external factors?', yPos, 20);
     
     // Check if we need a new page
     if (yPos > 220) {
@@ -135,12 +135,12 @@ export class PDFGenerator {
       yPos = 20;
     }
     
-    yPos = this.addSection('Part 2: Your Personal Identity', yPos + 10);
-    yPos = this.addWorksheetField('Describe yourself as a person beyond sports (values, interests, relationships):', yPos, 25);
+    yPos = this.addSection('Part 2: Your Authentic Identity', yPos + 10);
+    yPos = this.addWorksheetField('Describe who you truly are beyond roles and expectations (values, character, essence):', yPos, 25);
     
     yPos = this.addWorksheetField('What are your core values and beliefs?', yPos, 20);
     
-    yPos = this.addWorksheetField('What brings you joy outside of your sport?', yPos, 20);
+    yPos = this.addWorksheetField('What brings you joy and fulfillment regardless of external circumstances?', yPos, 20);
     
     if (yPos > 220) {
       this.doc.addPage();
@@ -148,11 +148,11 @@ export class PDFGenerator {
     }
     
     yPos = this.addSection('Part 3: Integration & Reflection', yPos + 10);
-    yPos = this.addWorksheetField('What aspects of your athletic and personal identity align?', yPos, 20);
+    yPos = this.addWorksheetField('What aspects of your external roles and authentic identity align?', yPos, 20);
     
-    yPos = this.addWorksheetField('How do these two identities differ?', yPos, 20);
+    yPos = this.addWorksheetField('Where do you feel pressure to be someone you\'re not?', yPos, 20);
     
-    yPos = this.addWorksheetField('How can you better integrate these identities?', yPos, 20);
+    yPos = this.addWorksheetField('How can you live more authentically while fulfilling your responsibilities?', yPos, 20);
     
     this.addFooter();
   }
@@ -163,14 +163,14 @@ export class PDFGenerator {
     let yPos = 60;
     
     yPos = this.addText(
-      'This assessment will help you identify your core values and understand how they influence your athletic performance and life decisions.',
+      'This assessment will help you identify your core values and understand how they influence your decisions and shape your character.',
       yPos,
       { fontSize: 11, color: [60, 60, 60] }
     );
     
     yPos = this.addSection('Instructions', yPos + 5);
     yPos = this.addText(
-      'Rate each value from 1-10 based on how important it is to your athletic performance and life decisions:\n1 = Not important at all | 10 = Extremely important',
+      'Rate each value from 1-10 based on how important it is to who you are and how you want to live:\n1 = Not important at all | 10 = Extremely important',
       yPos,
       { fontSize: 10 }
     );
@@ -223,41 +223,41 @@ export class PDFGenerator {
     
     yPos = this.addSection('Reflection', yPos + 10);
     yPos = this.addWorksheetField('Based on your ratings, what are your top 5 values?', yPos, 15);
-    yPos = this.addWorksheetField('How do these values guide your athletic decisions?', yPos, 20);
+    yPos = this.addWorksheetField('How do these values guide your daily decisions?', yPos, 20);
     yPos = this.addWorksheetField('How can you better align your actions with these values?', yPos, 20);
     
     this.addFooter();
   }
 
   generateVisionPlanningTemplate(): void {
-    this.addHeader('Athletic Vision Planning Template', 2);
+    this.addHeader('Life Vision Planning Template', 2);
     
     let yPos = 60;
     
     yPos = this.addText(
-      'Use this template to create a comprehensive vision that encompasses both your athletic goals and your life aspirations.',
+      'Use this template to create a comprehensive vision for your life that encompasses all areas that matter to you.',
       yPos,
       { fontSize: 11, color: [60, 60, 60] }
     );
     
     yPos = this.addSection('Vision Statement Framework', yPos + 5);
     yPos = this.addText(
-      'A powerful vision statement should be:\n• Specific and measurable\n• Inspiring and motivating\n• Aligned with your values\n• Balanced between athletic and personal goals',
+      'A powerful vision statement should be:\n• Specific and measurable\n• Inspiring and motivating\n• Aligned with your values\n• Comprehensive across all life areas',
       yPos,
       { fontSize: 10 }
     );
     
-    yPos = this.addSection('Athletic Goals (Next 1-5 Years)', yPos + 10);
-    yPos = this.addWorksheetField('Competition Goals:', yPos, 20);
-    yPos = this.addWorksheetField('Performance Milestones:', yPos, 20);
-    yPos = this.addWorksheetField('Skill Development Targets:', yPos, 20);
+    yPos = this.addSection('Career & Professional Goals (Next 1-5 Years)', yPos + 10);
+    yPos = this.addWorksheetField('Career Aspirations:', yPos, 20);
+    yPos = this.addWorksheetField('Professional Milestones:', yPos, 20);
+    yPos = this.addWorksheetField('Skill Development Goals:', yPos, 20);
     
     if (yPos > 220) {
       this.doc.addPage();
       yPos = 20;
     }
     
-    yPos = this.addSection('Life Goals Beyond Sports', yPos + 10);
+    yPos = this.addSection('Personal & Life Goals', yPos + 10);
     yPos = this.addWorksheetField('Education & Career:', yPos, 20);
     yPos = this.addWorksheetField('Relationships & Family:', yPos, 20);
     yPos = this.addWorksheetField('Personal Growth:', yPos, 20);
@@ -268,7 +268,7 @@ export class PDFGenerator {
     }
     
     yPos = this.addSection('Your Vision Statement', yPos + 10);
-    yPos = this.addWorksheetField('Write your complete vision statement (combine athletic and life goals):', yPos, 30);
+    yPos = this.addWorksheetField('Write your complete vision statement (integrate all areas of your life):', yPos, 30);
     
     yPos = this.addSection('Action Steps', yPos + 10);
     yPos = this.addWorksheetField('Daily actions to achieve this vision:', yPos, 25);
@@ -277,12 +277,12 @@ export class PDFGenerator {
   }
 
   generateGoalSettingWorkbook(): void {
-    this.addHeader('Athletic Planning Template', 3);
+    this.addHeader('Strategic Life Planning Template', 3);
     
     let yPos = 60;
     
     yPos = this.addText(
-      'This comprehensive template will help you create a strategic plan for your athletic development and personal growth.',
+      'This comprehensive template will help you create a strategic plan for achieving your vision and goals.',
       yPos,
       { fontSize: 11, color: [60, 60, 60] }
     );
@@ -318,33 +318,33 @@ export class PDFGenerator {
   }
 
   generateMentalTrainingExercises(): void {
-    this.addHeader('Mental Training Exercises', 3);
+    this.addHeader('Goal Achievement Strategies', 3);
     
     let yPos = 60;
     
     yPos = this.addText(
-      'These exercises are designed to enhance your mental performance and competitive mindset.',
+      'These strategies are designed to help you overcome obstacles and achieve your goals.',
       yPos,
       { fontSize: 11, color: [60, 60, 60] }
     );
     
     yPos = this.addSection('Visualization Techniques', yPos + 5);
     yPos = this.addText(
-      '1. Performance Visualization\n   • Close your eyes and visualize perfect execution\n   • Include all senses (sight, sound, feel)\n   • Practice 10-15 minutes daily\n\n2. Outcome Visualization\n   • See yourself achieving your goals\n   • Feel the emotions of success\n   • Visualize overcoming challenges',
+      '1. Success Visualization\n   • Close your eyes and visualize achieving your goals\n   • Include all senses (sight, sound, feel)\n   • Practice 10-15 minutes daily\n\n2. Obstacle Visualization\n   • See yourself overcoming challenges\n   • Feel the confidence of perseverance\n   • Visualize multiple solutions to problems',
       yPos,
       { fontSize: 10 }
     );
     
     yPos = this.addSection('Confidence Building Exercises', yPos + 15);
     yPos = this.addText(
-      '1. Success Journal\n   • Write down 3 things you did well each day\n   • Include both athletic and personal achievements\n   • Review weekly to build confidence\n\n2. Positive Self-Talk\n   • Replace negative thoughts with positive ones\n   • Use present tense affirmations\n   • Practice during training and competition',
+      '1. Success Journal\n   • Write down 3 things you did well each day\n   • Include both professional and personal achievements\n   • Review weekly to build confidence\n\n2. Positive Self-Talk\n   • Replace negative thoughts with positive ones\n   • Use present tense affirmations\n   • Practice during challenging situations',
       yPos,
       { fontSize: 10 }
     );
     
     yPos = this.addSection('Focus and Concentration', yPos + 15);
     yPos = this.addText(
-      '1. Breathing Exercises\n   • 4-7-8 breathing technique\n   • Use before competition to calm nerves\n   • Practice daily for 5-10 minutes\n\n2. Mindfulness Training\n   • Focus on present moment\n   • Observe thoughts without judgment\n   • Improves concentration during performance',
+      '1. Breathing Exercises\n   • 4-7-8 breathing technique\n   • Use before important meetings or decisions\n   • Practice daily for 5-10 minutes\n\n2. Mindfulness Training\n   • Focus on present moment\n   • Observe thoughts without judgment\n   • Improves concentration and decision-making',
       yPos,
       { fontSize: 10 }
     );
@@ -353,12 +353,12 @@ export class PDFGenerator {
   }
 
   generateAthleteCodeTemplate(): void {
-    this.addHeader('Athletic Code Template', 4);
+    this.addHeader('Personal Code Template', 4);
     
     let yPos = 60;
     
     yPos = this.addText(
-      'Your Athletic Code is a set of non-negotiable standards that guide your behavior in training, competition, and life.',
+      'Your Personal Code is a set of non-negotiable standards that guide your behavior in all areas of life.',
       yPos,
       { fontSize: 11, color: [60, 60, 60] }
     );
@@ -373,14 +373,14 @@ export class PDFGenerator {
       yPos = 20;
     }
     
-    yPos = this.addSection('Training Standards', yPos + 10);
+    yPos = this.addSection('Professional Standards', yPos + 10);
     yPos = this.addWorksheetField('I will always:', yPos, 25);
     yPos = this.addWorksheetField('I will never:', yPos, 25);
     
-    yPos = this.addSection('Competition Standards', yPos + 10);
-    yPos = this.addWorksheetField('Before competition, I commit to:', yPos, 20);
-    yPos = this.addWorksheetField('During competition, I will:', yPos, 20);
-    yPos = this.addWorksheetField('After competition, I will:', yPos, 20);
+    yPos = this.addSection('Personal Standards', yPos + 10);
+    yPos = this.addWorksheetField('In challenging situations, I commit to:', yPos, 20);
+    yPos = this.addWorksheetField('In my relationships, I will:', yPos, 20);
+    yPos = this.addWorksheetField('When facing setbacks, I will:', yPos, 20);
     
     this.addFooter();
   }
@@ -414,23 +414,23 @@ export class PDFGenerator {
   }
 
   generatePeakPerformanceChecklist(): void {
-    this.addHeader('Peak Performance Checklist', 5);
+    this.addHeader('Breakthrough Success Checklist', 5);
     
     let yPos = 60;
     
     yPos = this.addText(
-      'Use this checklist to ensure you\'re prepared for peak performance in training and competition.',
+      'Use this checklist to ensure you\'re prepared for breakthrough results in pursuing your goals.',
       yPos,
       { fontSize: 11, color: [60, 60, 60] }
     );
     
-    yPos = this.addSection('Physical Preparation', yPos + 5);
+    yPos = this.addSection('Physical & Mental Preparation', yPos + 5);
     const physicalItems = [
-      'Proper nutrition and hydration',
+      'Proper nutrition and self-care',
       'Adequate sleep (7-9 hours)',
-      'Appropriate warm-up completed',
-      'Equipment checked and ready',
-      'Body feeling strong and healthy'
+      'Regular exercise and movement',
+      'Environment organized and ready',
+      'Feeling energized and healthy'
     ];
     
     physicalItems.forEach(item => {
@@ -459,7 +459,7 @@ export class PDFGenerator {
       'Stress and anxiety managed',
       'Motivation and energy high',
       'Emotions under control',
-      'Ready to compete/train',
+      'Ready to take action',
       'Enjoying the process'
     ];
     
@@ -473,25 +473,25 @@ export class PDFGenerator {
   }
 
   generateBreakthroughTrainingGuide(): void {
-    this.addHeader('Breakthrough Training Guide', 5);
+    this.addHeader('Comfort Zone Expansion Guide', 5);
     
     let yPos = 60;
     
     yPos = this.addText(
-      'This guide will help you push beyond your current limits and achieve breakthrough performance.',
+      'This guide will help you systematically expand your comfort zone and achieve breakthrough results.',
       yPos,
       { fontSize: 11, color: [60, 60, 60] }
     );
     
     yPos = this.addSection('Breakthrough Principles', yPos + 5);
     yPos = this.addText(
-      '1. Progressive Overload\n   • Gradually increase intensity, duration, or complexity\n   • Challenge yourself beyond comfort zone\n   • Track progress consistently\n\n2. Mental Barriers\n   • Identify limiting beliefs\n   • Replace with empowering thoughts\n   • Visualize breaking through barriers\n\n3. Recovery and Adaptation\n   • Allow adequate recovery time\n   • Listen to your body\n   • Adapt training based on response',
+      '1. Progressive Challenge\n   • Gradually increase difficulty and complexity\n   • Challenge yourself beyond comfort zone\n   • Track progress consistently\n\n2. Mental Barriers\n   • Identify limiting beliefs\n   • Replace with empowering thoughts\n   • Visualize breaking through barriers\n\n3. Recovery and Reflection\n   • Allow time for processing and integration\n   • Listen to your intuition\n   • Adapt approach based on results',
       yPos,
       { fontSize: 10 }
     );
     
     yPos = this.addSection('30-Day Breakthrough Challenge', yPos + 20);
-    yPos = this.addWorksheetField('Current performance level:', yPos, 10);
+    yPos = this.addWorksheetField('Current comfort zone boundaries:', yPos, 10);
     yPos = this.addWorksheetField('Breakthrough goal:', yPos, 10);
     yPos = this.addWorksheetField('Daily actions to achieve breakthrough:', yPos, 20);
     yPos = this.addWorksheetField('Weekly progress tracking method:', yPos, 15);
@@ -500,12 +500,12 @@ export class PDFGenerator {
   }
 
   generateTransitionPlanningWorkbook(): void {
-    this.addHeader('Transition Planning Workbook', 6);
+    this.addHeader('Life Transition Planning Workbook', 6);
     
     let yPos = 60;
     
     yPos = this.addText(
-      'Navigate athletic career transitions with confidence using this comprehensive planning workbook.',
+      'Navigate life transitions with confidence using this comprehensive planning workbook.',
       yPos,
       { fontSize: 11, color: [60, 60, 60] }
     );
@@ -719,12 +719,12 @@ export class PDFGenerator {
   }
 
   generateCommitmentPlanningGuide(): void {
-    this.addHeader('Commitment Planning Guide', 9);
+    this.addHeader('Vision Commitment Guide', 9);
     
     let yPos = 60;
     
     yPos = this.addText(
-      'Create a formal commitment to your athletic and life vision with specific, actionable steps.',
+      'Create a formal commitment to your vision with specific, actionable steps and accountability measures.',
       yPos,
       { fontSize: 11, color: [60, 60, 60] }
     );
@@ -760,18 +760,18 @@ export class PDFGenerator {
   }
 
   generateLegacyBuildingWorkbook(): void {
-    this.addHeader('Legacy Building Workbook', 9);
+    this.addHeader('Impact & Legacy Workbook', 9);
     
     let yPos = 60;
     
     yPos = this.addText(
-      'Define the legacy you want to leave through your athletic career and beyond.',
+      'Define the legacy you want to leave and the impact you want to make in the world.',
       yPos,
       { fontSize: 11, color: [60, 60, 60] }
     );
     
     yPos = this.addSection('Legacy Reflection', yPos + 5);
-    yPos = this.addWorksheetField('How do I want to be remembered as an athlete?', yPos, 20);
+    yPos = this.addWorksheetField('How do I want to be remembered professionally?', yPos, 20);
     yPos = this.addWorksheetField('How do I want to be remembered as a person?', yPos, 20);
     yPos = this.addWorksheetField('What impact do I want to have on others?', yPos, 20);
     
@@ -781,7 +781,7 @@ export class PDFGenerator {
     }
     
     yPos = this.addSection('Legacy Action Plan', yPos + 10);
-    yPos = this.addWorksheetField('Actions I will take to build my athletic legacy:', yPos, 25);
+    yPos = this.addWorksheetField('Actions I will take to build my professional legacy:', yPos, 25);
     yPos = this.addWorksheetField('Actions I will take to build my personal legacy:', yPos, 25);
     yPos = this.addWorksheetField('How I will mentor and inspire others:', yPos, 20);
     
@@ -800,7 +800,7 @@ export const generatePDF = (resourceId: string): void => {
   switch (resourceId) {
     case 'r1-1':
       generator.generateAthleticIdentityWorksheet();
-      generator.download('Athletic_Identity_Worksheet.pdf');
+      generator.download('Identity_Foundation_Worksheet.pdf');
       break;
     case 'r1-2':
       generator.generateCoreValuesAssessment();
@@ -808,23 +808,23 @@ export const generatePDF = (resourceId: string): void => {
       break;
     case 'r2-1':
       generator.generateVisionPlanningTemplate();
-      generator.download('Athletic_Vision_Planning_Template.pdf');
+      generator.download('Life_Vision_Planning_Template.pdf');
       break;
     case 'r2-2':
       generator.generateTransitionPlanningWorkbook();
-      generator.download('Transition_Planning_Guide.pdf');
+      generator.download('Goal_Setting_Guide.pdf');
       break;
     case 'r3-1':
       generator.generateGoalSettingWorkbook();
-      generator.download('Athletic_Planning_Template.pdf');
+      generator.download('Strategic_Life_Planning_Template.pdf');
       break;
     case 'r3-2':
       generator.generateMentalTrainingExercises();
-      generator.download('Mental_Training_Exercises.pdf');
+      generator.download('Goal_Achievement_Strategies.pdf');
       break;
     case 'r4-1':
       generator.generateAthleteCodeTemplate();
-      generator.download('Athletic_Code_Template.pdf');
+      generator.download('Personal_Code_Template.pdf');
       break;
     case 'r4-2':
       generator.generateDecisionMakingFramework();
@@ -832,15 +832,15 @@ export const generatePDF = (resourceId: string): void => {
       break;
     case 'r5-1':
       generator.generatePeakPerformanceChecklist();
-      generator.download('Peak_Performance_Checklist.pdf');
+      generator.download('Breakthrough_Success_Checklist.pdf');
       break;
     case 'r5-2':
       generator.generateBreakthroughTrainingGuide();
-      generator.download('Breakthrough_Training_Guide.pdf');
+      generator.download('Comfort_Zone_Expansion_Guide.pdf');
       break;
     case 'r6-1':
       generator.generateTransitionPlanningWorkbook();
-      generator.download('Transition_Planning_Workbook.pdf');
+      generator.download('Life_Transition_Planning_Workbook.pdf');
       break;
     case 'r6-2':
       generator.generateResilienceAssessmentTool();
@@ -864,11 +864,11 @@ export const generatePDF = (resourceId: string): void => {
       break;
     case 'r9-1':
       generator.generateCommitmentPlanningGuide();
-      generator.download('Commitment_Planning_Guide.pdf');
+      generator.download('Vision_Commitment_Guide.pdf');
       break;
     case 'r9-2':
       generator.generateLegacyBuildingWorkbook();
-      generator.download('Legacy_Building_Workbook.pdf');
+      generator.download('Impact_Legacy_Workbook.pdf');
       break;
     default:
       console.error('Unknown resource ID:', resourceId);

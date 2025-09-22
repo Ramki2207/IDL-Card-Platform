@@ -11,8 +11,8 @@ const CourseJourney: React.FC = () => {
   const [steps, setSteps] = useState([
     {
       id: 1,
-      title: 'Check Your ID',
-      description: 'Discover who you are and what makes you unique',
+      title: 'Check Your Identity',
+      description: 'Understand who you are beyond external labels and expectations',
       isCompleted: false,
       isUnlocked: true,
       progress: 0
@@ -20,7 +20,7 @@ const CourseJourney: React.FC = () => {
     {
       id: 2,
       title: 'Create Your Vision',
-      description: 'Define your future and set clear goals',
+      description: 'Develop a clear picture of what you want your life to look like',
       isCompleted: false,
       isUnlocked: true,
       progress: 0
@@ -28,7 +28,7 @@ const CourseJourney: React.FC = () => {
     {
       id: 3,
       title: 'Develop Your Travel Plan',
-      description: 'Create a roadmap to achieve your vision',
+      description: 'Create a strategic plan to turn your vision into reality',
       isCompleted: false,
       isUnlocked: true,
       progress: 0
@@ -36,7 +36,7 @@ const CourseJourney: React.FC = () => {
     {
       id: 4,
       title: 'Master the Rules of the Road',
-      description: 'Learn the principles that guide success',
+      description: 'Establish the principles and standards that will guide your decisions',
       isCompleted: false,
       isUnlocked: false,
       progress: 0
@@ -44,7 +44,7 @@ const CourseJourney: React.FC = () => {
     {
       id: 5,
       title: 'Step Into The Outer Limits',
-      description: 'Push beyond your comfort zone',
+      description: 'Move beyond your comfort zone to achieve breakthrough results',
       isCompleted: false,
       isUnlocked: false,
       progress: 0
@@ -52,7 +52,7 @@ const CourseJourney: React.FC = () => {
     {
       id: 6,
       title: 'Pilot the Seasons of Change',
-      description: 'Navigate life transitions with confidence',
+      description: 'Learn to adapt and thrive through life\'s inevitable changes',
       isCompleted: false,
       isUnlocked: false,
       progress: 0
@@ -60,7 +60,7 @@ const CourseJourney: React.FC = () => {
     {
       id: 7,
       title: 'Build Your Dream Team',
-      description: 'Surround yourself with the right people',
+      description: 'Assemble the support network you need to achieve your goals',
       isCompleted: false,
       isUnlocked: false,
       progress: 0
@@ -68,7 +68,7 @@ const CourseJourney: React.FC = () => {
     {
       id: 8,
       title: 'Win by a Decision',
-      description: 'Make choices that align with your identity',
+      description: 'Make decisions based on your authentic identity and values',
       isCompleted: false,
       isUnlocked: false,
       progress: 0
@@ -76,7 +76,7 @@ const CourseJourney: React.FC = () => {
     {
       id: 9,
       title: 'Commit to Your Vision',
-      description: 'Stay dedicated to your long-term goals',
+      description: 'Make the commitment necessary to achieve your vision',
       isCompleted: false,
       isUnlocked: false,
       progress: 0
@@ -147,10 +147,10 @@ const CourseJourney: React.FC = () => {
       <div className="bg-gradient-to-b from-blue-900/50 to-transparent pt-12 pb-6 px-4">
         <div className="max-w-xl mx-auto text-center">
           <h1 className="text-2xl font-bold text-white mb-4">
-            Your Identity Leadership Journey
+            The 9-Step Success Process
           </h1>
           <p className="text-white/60">
-            Follow the 9-step process to discover your authentic identity and unlock your potential as an athlete.
+            Follow Stedman Graham's proven 9-step process to discover your authentic identity and create the life you want.
           </p>
         </div>
       </div>
@@ -257,7 +257,7 @@ const CourseJourney: React.FC = () => {
             {completedSteps === 0 
               ? "Welcome to your identity leadership journey! Start with Step 1 to begin your transformation."
               : completedSteps === 9
-                ? "Congratulations! You've completed your entire Identity Leadership journey!"
+                ? "Congratulations! You've completed the 9-Step Success Process!"
                 : "You're making great progress! Complete each step to unlock the next part of your journey."
             }
           </p>

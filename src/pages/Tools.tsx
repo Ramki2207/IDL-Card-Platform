@@ -7,42 +7,42 @@ const Tools = () => {
     {
       id: 1,
       title: 'My Story',
-      description: 'Learn about Stedman Graham\'s journey and experiences',
+      description: 'Discover Stedman Graham\'s journey to developing the 9-Step Process',
       image: '/Placeholder.png',
       category: 'story'
     },
     {
       id: 2,
-      title: '9 Steps for Success',
-      description: 'Comprehensive guide to the 9-Step Success Process',
+      title: 'The 9-Step Process',
+      description: 'Complete guide to Stedman Graham\'s proven success methodology',
       image: '/Placeholder.png',
       category: 'guide'
     },
     {
       id: 3,
       title: 'Workshops',
-      description: 'Access recorded workshops and training sessions',
+      description: 'Recorded workshops on identity development and success principles',
       image: '/Placeholder.png',
       category: 'workshops'
     },
     {
       id: 4,
-      title: 'Video Insights',
-      description: 'Watch exclusive video content and insights',
+      title: 'Success Insights',
+      description: 'Exclusive video content on personal development and success',
       image: '/Placeholder.png',
       category: 'video'
     },
     {
       id: 5,
       title: 'Interactive Exercises',
-      description: 'Engage with interactive learning materials',
+      description: 'Hands-on exercises to apply the 9-Step Process to your life',
       image: '/Placeholder.png',
       category: 'exercises'
     },
     {
       id: 6,
       title: 'Shop',
-      description: 'Browse and purchase Identity Leadership materials',
+      description: 'Books, resources, and materials for continued growth',
       image: '/Placeholder.png',
       category: 'shop'
     }
@@ -53,12 +53,11 @@ const Tools = () => {
       <div className="bg-gradient-to-b from-blue-900/50 to-transparent pt-12 pb-6 px-4">
         <div className="max-w-xl mx-auto text-center">
           <h1 className="text-2xl font-bold text-white mb-4">
-            Welcome to Your Identity Toolkit
+            Your Success Toolkit
           </h1>
           <p className="text-white/60">
-            Growth happens when knowledge turns into action. This page is your go-to resource for
-            worksheets, documents, and presentations that bring Stedman Graham's 9-Steps Process to life.
-            Use these tools to reflect, plan, and build the future you want.
+            Transform knowledge into action with these powerful tools. Access worksheets, guides, and resources 
+            that bring Stedman Graham's 9-Step Success Process to life and help you create the future you want.
           </p>
         </div>
       </div>

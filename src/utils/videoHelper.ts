@@ -12,56 +12,56 @@ export interface VideoMetadata {
 export const courseVideos: VideoMetadata[] = [
   {
     id: 'v1-1',
-    title: 'Your Athletic Identity vs. Personal Identity',
-    description: 'Stedman Graham explains the critical difference between your worth as a person and your performance as an athlete.',
+    title: 'Understanding Your True Identity',
+    description: 'Stedman Graham explains the difference between who you really are and the roles you play in life.',
     duration: '45 sec',
-    filename: 'stedman-athletic-identity.mp4',
+    filename: 'stedman-identity-foundation.mp4',
     stepId: 1
   },
   {
     id: 'v2-1',
-    title: 'Visioning for Athletic Success',
-    description: 'Stedman Graham shares the power of creating compelling visions that integrate athletic achievement with life purpose.',
+    title: 'The Power of Vision',
+    description: 'Stedman Graham shares how to create a compelling vision that drives you toward your goals.',
     duration: '1 min',
-    filename: 'stedman-athletic-vision.mp4',
+    filename: 'stedman-vision-creation.mp4',
     stepId: 2
   },
   {
     id: 'v3-1',
-    title: 'Goal Setting for Peak Performance',
-    description: 'Stedman Graham reveals the essentials of setting and achieving both short-term and long-term athletic goals.',
+    title: 'Strategic Planning for Success',
+    description: 'Stedman Graham reveals the essentials of creating a strategic plan to achieve your vision.',
     duration: '50 sec',
-    filename: 'stedman-goal-setting.mp4',
+    filename: 'stedman-strategic-planning.mp4',
     stepId: 3
   },
   {
     id: 'v4-1',
-    title: 'The Athlete\'s Code: Non-Negotiable Standards',
-    description: 'Stedman Graham discusses developing personal standards that maintain your integrity in all situations.',
+    title: 'Your Personal Code: Non-Negotiable Standards',
+    description: 'Stedman Graham discusses developing personal standards that guide your decisions and maintain your integrity.',
     duration: '55 sec',
-    filename: 'stedman-athlete-code.mp4',
+    filename: 'stedman-personal-code.mp4',
     stepId: 4
   },
   {
     id: 'v5-1',
-    title: 'The Psychology of Peak Performance',
-    description: 'Stedman Graham explores the mental aspects of achieving your absolute best in competition.',
+    title: 'Breaking Through Your Limits',
+    description: 'Stedman Graham explores how to break through the mental barriers that limit your potential.',
     duration: '1 min',
-    filename: 'stedman-peak-performance.mp4',
+    filename: 'stedman-breakthrough.mp4',
     stepId: 5
   },
   {
     id: 'v6-1',
-    title: 'The Athletic Career Lifecycle',
-    description: 'Stedman Graham guides you through the different phases of an athletic career and how to navigate each one.',
+    title: 'Mastering Life Transitions',
+    description: 'Stedman Graham guides you through how to navigate and thrive through life\'s transitions.',
     duration: '1 min',
-    filename: 'stedman-career-lifecycle.mp4',
+    filename: 'stedman-life-transitions.mp4',
     stepId: 6
   },
   {
     id: 'v7-1',
-    title: 'The Power of Athletic Mentorship',
-    description: 'Stedman Graham explains how to find and work with mentors who can accelerate your development.',
+    title: 'The Power of Mentorship',
+    description: 'Stedman Graham explains how to find and work with mentors who can accelerate your success.',
     duration: '45 sec',
     filename: 'stedman-mentorship.mp4',
     stepId: 7
@@ -69,17 +69,17 @@ export const courseVideos: VideoMetadata[] = [
   {
     id: 'v8-1',
     title: 'Identity-Based Decision Making',
-    description: 'Stedman Graham teaches how to make decisions based on who you are, not just what you want.',
+    description: 'Stedman Graham teaches how to make decisions based on your authentic identity and values.',
     duration: '50 sec',
     filename: 'stedman-decision-making.mp4',
     stepId: 8
   },
   {
     id: 'v9-1',
-    title: 'The Championship Mindset: Sustained Excellence',
-    description: 'Stedman Graham shares the mental approach needed for long-term success in athletics and life.',
+    title: 'The Commitment to Excellence',
+    description: 'Stedman Graham shares the mindset needed for long-term success and fulfillment.',
     duration: '1 min',
-    filename: 'stedman-championship-mindset.mp4',
+    filename: 'stedman-commitment.mp4',
     stepId: 9
   }
 ];

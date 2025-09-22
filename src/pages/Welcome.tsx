@@ -32,7 +32,7 @@ const Welcome = () => {
             </div>
             
             <p className="text-xl text-white/80 mb-8 leading-relaxed">
-              Your exclusive gateway to identity empowerment. Access Stedman Graham's transformational resources available only through your Identity Card.
+              Your exclusive gateway to discovering your authentic identity and purpose. Access Stedman Graham's proven 9-step process for personal transformation and success.
             </p>
           </div>
         </motion.div>
@@ -51,7 +51,7 @@ const Welcome = () => {
               </div>
               <h3 className="text-xl font-semibold mb-3">Secure Access</h3>
               <p className="text-white/60 leading-relaxed">
-                Use your Identity Card with NFC technology for seamless, secure authentication.
+                Access exclusive content with your Identity Card and begin your journey to self-discovery.
               </p>
             </div>
 
@@ -61,7 +61,7 @@ const Welcome = () => {
               </div>
               <h3 className="text-xl font-semibold mb-3">Premium Content</h3>
               <p className="text-white/60 leading-relaxed">
-                Access exclusive resources, workshops, and insights not available anywhere else.
+                Discover Stedman Graham's proven methodology for building your identity and achieving your goals.
               </p>
             </div>
 
@@ -71,7 +71,7 @@ const Welcome = () => {
               </div>
               <h3 className="text-xl font-semibold mb-3">Community</h3>
               <p className="text-white/60 leading-relaxed">
-                Connect with fellow Identity Leaders and build valuable relationships.
+                Connect with other young leaders on their journey to discovering their authentic identity.
               </p>
             </div>
           </motion.div>

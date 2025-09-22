@@ -16,12 +16,11 @@ const Community = () => {
       <div className="bg-gradient-to-b from-blue-900/50 to-transparent pt-12 pb-6 px-4">
         <div className="max-w-xl mx-auto text-center">
           <h1 className="text-2xl font-bold text-white mb-4">
-            Connect with a Community of Like-Minded Individuals
+            Join the Identity Leadership Community
           </h1>
           <p className="text-white/60">
-            Join a supportive community to discuss ideas, share insights, and grow together.
-            Participate in live Q&A sessions, community discussions, and gain inspiration
-            from others on the same path.
+            Connect with other young leaders who are discovering their authentic identity and creating 
+            the life they want. Share insights, get support, and grow together on your journey.
           </p>
         </div>
       </div>
@@ -39,9 +38,9 @@ const Community = () => {
             </div>
             <div>
               <h2 className="text-xl font-semibold text-white">
-                Identity Leadership Community
+                Young Leaders Community
               </h2>
-              <p className="text-white/60">450,000 members</p>
+              <p className="text-white/60">25,000+ young leaders</p>
             </div>
           </div>
         </div>
@@ -64,7 +63,7 @@ const Community = () => {
                 <span className="text-white/40 text-sm">Today</span>
               </div>
               <p className="bg-white/10 rounded-2xl rounded-tl-none p-4 text-white/80">
-                Can someone here tell me about the "Building your identity" course?
+                Just started Step 3 - the travel plan is really helping me organize my goals!
               </p>
             </div>
           </motion.div>
@@ -80,7 +79,7 @@ const Community = () => {
                 <span className="text-white/40 text-sm">Today</span>
               </div>
               <p className="bg-blue-500/20 text-blue-100 rounded-2xl rounded-tr-none p-4">
-                Sure! Just finished it. What do you want to know about it?
+                That's awesome! Step 3 was a game-changer for me too. The timeline exercise really clarified my path.
               </p>
             </div>
             <img
