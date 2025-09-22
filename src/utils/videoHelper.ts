@@ -68,8 +68,8 @@ export const courseVideos: VideoMetadata[] = [
   },
   {
     id: 'v8-1',
-    title: 'Identity-Based Decision Making',
-    description: 'Stedman Graham teaches how to make decisions based on your authentic identity and values.',
+    title: 'Win by a Decision',
+    description: 'Mr. Graham introduces Step Eight – Win by a Decision and explains how good decisions shape who you become.',
     duration: '50 sec',
     filename: 'stedman-decision-making.mp4',
     stepId: 8

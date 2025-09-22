@@ -68,7 +68,7 @@ const CourseJourney: React.FC = () => {
     {
       id: 8,
       title: 'Win by a Decision',
-      description: 'Make decisions based on your authentic identity and values',
+      description: 'Once you decide who you want to be, you must decide what you need to do to make it happen. Good decisions shape who you become.',
       isCompleted: false,
       isUnlocked: false,
       progress: 0

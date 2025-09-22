@@ -484,50 +484,50 @@ const StepDetails: React.FC = () => {
     },
     '8': {
       title: 'Win by a Decision',
-      subtitle: 'Identity-Based Decision Making',
-      description: 'Master the art of making decisions that align with your authentic identity and values.',
+      subtitle: 'Make Good Choices',
+      description: 'Once you decide who you want to be, you must then decide what you need to do to make it happen. Who you are in this world is largely the result of the decisions you make.',
       duration: '25 minutes',
       videos: [
         {
           id: 'v8-1',
-          title: 'Identity-Based Decision Making',
+          title: 'Win by a Decision',
           duration: '50 sec',
-          description: 'Stedman Graham teaches how to make decisions based on your authentic identity and values.',
+          description: 'Mr. Graham introduces Step Eight – Win by a Decision and explains how good decisions shape who you become.',
           src: '/videos/stedman-decision-making.mp4'
         }
       ],
       assignments: [
         {
           id: 'a8-1',
-          title: 'Decision-Making Framework',
-          description: 'Create a personal framework for making important life decisions.',
-          type: 'framework'
+          title: 'Good vs Bad Decisions Analysis',
+          description: 'Analyze the characteristics of good and bad decisions using the IDL framework to understand how decisions shape your life.',
+          type: 'assessment'
         },
         {
           id: 'a8-2',
-          title: 'Strategic Life Plan',
-          description: 'Develop strategic approaches for your next major life goals or challenges.',
-          type: 'strategy'
+          title: 'Evaluating Past Decisions',
+          description: 'List three of the biggest decisions you have made over the last five years and analyze what made them significant.',
+          type: 'worksheet'
         },
         {
           id: 'a8-3',
-          title: 'Values-Based Choice Audit',
-          description: 'Review recent decisions and assess how well they align with your authentic identity.',
-          type: 'assessment'
+          title: 'Future Decision Planning',
+          description: 'Apply the good decision characteristics to plan upcoming important decisions in your life.',
+          type: 'planning'
         }
       ],
       resources: [
         {
           id: 'r8-1',
-          title: 'Decision Matrix Template',
+          title: 'Identity Leadership - Chapter 16',
           type: 'pdf',
-          description: 'Template for making complex decisions using a matrix approach'
+          description: 'Chapter 16: Win By Decision - Reading material on making good choices and decision-making principles'
         },
         {
           id: 'r8-2',
-          title: 'Strategic Planning Workbook',
+          title: 'Identity Leadership Planner 2024 - Pages 48-51',
           type: 'pdf',
-          description: 'Workbook for strategic life planning and decision making'
+          description: 'Planner pages for evaluating decisions and analyzing what makes decisions significant'
         }
       ]
     },
