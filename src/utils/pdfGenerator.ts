@@ -897,12 +897,12 @@ export const generatePDF = (resourceId: string): void => {
       downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024-48-51.pdf', 'Identity_Leadership_Planner_2024_pages_48-51.pdf');
       break;
     case 'r9-1':
-      generator.generateCommitmentPlanningGuide();
-      generator.download('Vision_Commitment_Guide.pdf');
+      // Download the actual PDF file with proper handling
+      downloadPDFFile('/pdfs/Identity_Leadership_-_Chapter_17.pdf', 'Identity_Leadership_Chapter_17.pdf');
       break;
     case 'r9-2':
-      generator.generateLegacyBuildingWorkbook();
-      generator.download('Impact_Legacy_Workbook.pdf');
+      // Download the actual PDF file with proper handling
+      downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024-_53-59.pdf', 'Identity_Leadership_Planner_2024_pages_53-59.pdf');
       break;
     default:
       console.error('Unknown resource ID:', resourceId);

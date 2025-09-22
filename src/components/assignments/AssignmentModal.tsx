@@ -1307,6 +1307,192 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
           );
         }
         
+        if (assignment.id === 'a9-1') {
+          return (
+            <div className="space-y-6">
+              <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
+                <h4 className="font-semibold text-green-400 mb-2">Staying Focused on the Commitment</h4>
+                <p className="text-white/80 text-sm">
+                  Write down commitments you have made, analyze positive results, and make new small commitments to build your power to keep commitments.
+                </p>
+              </div>
+              
+              <div className="space-y-6">
+                <div className="space-y-4">
+                  <h5 className="text-white font-semibold">Step One: Current Commitments</h5>
+                  <div>
+                    <label className="block text-white font-medium mb-2">I have committed to:</label>
+                    <textarea
+                      value={assignmentData.currentCommitments || ''}
+                      onChange={(e) => setAssignmentData({...assignmentData, currentCommitments: e.target.value})}
+                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 resize-none"
+                      rows={4}
+                      placeholder="List commitments you have made to family, friends, relationships, social causes, career path..."
+                    />
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <h5 className="text-white font-semibold">Step Two: Positive Results</h5>
+                  <div>
+                    <label className="block text-white font-medium mb-2">For each commitment kept, what positive results have occurred?</label>
+                    <textarea
+                      value={assignmentData.positiveResults || ''}
+                      onChange={(e) => setAssignmentData({...assignmentData, positiveResults: e.target.value})}
+                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 resize-none"
+                      rows={4}
+                      placeholder="Describe the positive outcomes from keeping your commitments..."
+                    />
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <h5 className="text-white font-semibold">Step Three: New Small Commitments</h5>
+                  <div>
+                    <label className="block text-white font-medium mb-2">In the next week, I commit to three actions that will move me closer to my vision:</label>
+                    <textarea
+                      value={assignmentData.newCommitments || ''}
+                      onChange={(e) => setAssignmentData({...assignmentData, newCommitments: e.target.value})}
+                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 resize-none"
+                      rows={4}
+                      placeholder="1. [Action 1]&#10;2. [Action 2]&#10;3. [Action 3]"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
+        if (assignment.id === 'a9-2') {
+          return (
+            <div className="space-y-6">
+              <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+                <h4 className="font-semibold text-blue-400 mb-2">Committing to Excellence</h4>
+                <p className="text-white/80 text-sm">
+                  Success is found through the pursuit of excellence. Answer questions to help you make a commitment to excellence.
+                </p>
+              </div>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">How can you commit to helping others pursue a better life? Be as specific as possible—if you'd like, name a particular person you could help.</label>
+                  <textarea
+                    value={assignmentData.helpingOthers || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, helpingOthers: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    rows={5}
+                    placeholder="Describe specific ways you can help others pursue a better life. Name specific people if possible..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">What does committing to excellence mean to you personally?</label>
+                  <textarea
+                    value={assignmentData.excellenceCommitment || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, excellenceCommitment: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    rows={4}
+                    placeholder="Define what excellence means to you and how you will pursue it..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">How will you maintain this commitment to excellence in your daily life?</label>
+                  <textarea
+                    value={assignmentData.dailyExcellence || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, dailyExcellence: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500"
+                    rows={3}
+                    placeholder="Describe daily practices and habits that will help you maintain excellence..."
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
+        if (assignment.id === 'a9-3') {
+          return (
+            <div className="space-y-6">
+              <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4">
+                <h4 className="font-semibold text-purple-400 mb-2">The Five Essential Commitments</h4>
+                <p className="text-white/80 text-sm">
+                  Make these five commitments that will help you begin your journey to sustained success.
+                </p>
+              </div>
+              
+              <div className="bg-white/5 border border-white/10 rounded-lg p-4">
+                <h5 className="text-white font-semibold mb-3">The Five Commitments:</h5>
+                <ul className="space-y-2 text-white/80 text-sm">
+                  <li>✅ Commit to celebrating your successes</li>
+                  <li>✅ Commit to continuous spiritual, intellectual, and emotional learning</li>
+                  <li>✅ Commit to helping others pursue a better life</li>
+                  <li>✅ Commit to growth as a lifelong process</li>
+                  <li>✅ Commit to implementing a Success Process in your life</li>
+                </ul>
+              </div>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">1. How will you commit to celebrating your successes?</label>
+                  <textarea
+                    value={assignmentData.celebratingSuccesses || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, celebratingSuccesses: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-purple-500 resize-none"
+                    rows={3}
+                    placeholder="Describe how you will acknowledge and celebrate your achievements..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">2. How will you commit to continuous learning (spiritual, intellectual, emotional)?</label>
+                  <textarea
+                    value={assignmentData.continuousLearning || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, continuousLearning: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-purple-500 resize-none"
+                    rows={3}
+                    placeholder="Describe your plan for ongoing spiritual, intellectual, and emotional growth..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">3. How will you commit to helping others pursue a better life?</label>
+                  <textarea
+                    value={assignmentData.helpingOthersCommitment || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, helpingOthersCommitment: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-purple-500 resize-none"
+                    rows={3}
+                    placeholder="Describe specific ways you will help others in their journey..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">4. How will you commit to growth as a lifelong process?</label>
+                  <textarea
+                    value={assignmentData.lifelongGrowth || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, lifelongGrowth: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-purple-500 resize-none"
+                    rows={3}
+                    placeholder="Describe your commitment to never stop growing and improving..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">5. How will you commit to implementing the Success Process in your life?</label>
+                  <textarea
+                    value={assignmentData.successProcessCommitment || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, successProcessCommitment: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-purple-500 resize-none"
+                    rows={3}
+                    placeholder="Describe how you will continue using the 9-Step Success Process..."
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
         return (
           <div className="space-y-6">
             <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-4">
