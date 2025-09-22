@@ -42,404 +42,393 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
     onComplete(assignment.id, assignmentData);
     setIsSaving(false);
   };
-
-  // Check if assignment has enough content to be considered complete
-  const hasContent = () => {
-    const values = Object.values(assignmentData);
-    return values.some(value => value && String(value).trim().length > 0);
-  };
-
-  const getAssignmentIcon = (type: string) => {
-    switch (type) {
-      case 'worksheet': return <FileText className="w-5 h-5" />;
-      case 'assessment': return <Target className="w-5 h-5" />;
-      case 'journal': return <PenTool className="w-5 h-5" />;
-      case 'creative': return <Lightbulb className="w-5 h-5" />;
-      case 'planning': return <Calendar className="w-5 h-5" />;
-      case 'simulation': return <Users className="w-5 h-5" />;
-      case 'challenge': return <Award className="w-5 h-5" />;
-      case 'strategy': return <Brain className="w-5 h-5" />;
-      case 'framework': return <Target className="w-5 h-5" />;
-      case 'contract': return <Handshake className="w-5 h-5" />;
-      case 'vision': return <Eye className="w-5 h-5" />;
-      default: return <FileText className="w-5 h-5" />;
-    }
-  };
-
-  const renderAssignmentContent = () => {
-    switch (assignment.type) {
-      case 'worksheet':
-        if (assignment.id === 'a1-1') {
-          return (
-            <div className="space-y-6">
-              <div className="bg-red-500/10 border border-red-500/20 rounded-lg p-4">
-                <h4 className="font-semibold text-red-400 mb-2">Love List Exercise</h4>
-                <p className="text-white/80 text-sm">
-                  Set a timer for 1 minute and write down all the things you love in this world. Then reflect on your top 3 and group them into categories.
-                </p>
-              </div>
-              
-              <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-3 mb-4">
-                <p className="text-yellow-300 text-sm">⏱️ Set a timer for 1 minute before starting!</p>
-              </div>
-              
+    switch (assignment.id) {
+      // Step 1 Assignments
+      case 'a5-1':
+        return (
+          <div className="space-y-6">
+            <div className="bg-red-500/10 border border-red-500/20 rounded-lg p-4">
+              <h4 className="font-semibold text-red-400 mb-2">Love List Exercise</h4>
+              <p className="text-white/80 text-sm mb-4">
+                Set a timer for 1 minute and write down all the things you love in this world. Then reflect on your top 3 and group them into categories.
+              </p>
               <div className="space-y-4">
                 <div>
                   <label className="block text-white font-medium mb-2">Part 1: Love List (1 Minute Timer)</label>
                   <textarea
-                    value={assignmentData.loveList || ''}
-                    onChange={(e) => setAssignmentData({...assignmentData, loveList: e.target.value})}
-                    placeholder="Write down ALL the things you love in this world (people, activities, experiences, values, etc.)..."
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-red-500 resize-none"
-                    rows={6}
+                    placeholder="Write down ALL the things you love in this world..."
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-red-500 h-32"
+                    value={formData.loveList || ''}
+                    onChange={(e) => handleInputChange('loveList', e.target.value)}
                   />
                 </div>
-                
                 <div>
-                  <label className="block text-white font-medium mb-2">Part 2: Top 3 Things That Mean Most to You</label>
-                  <textarea
-                    value={assignmentData.topThree || ''}
-                    onChange={(e) => setAssignmentData({...assignmentData, topThree: e.target.value})}
-                    placeholder="Select the top 3 words/things from your list that mean the most to you..."
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-red-500 resize-none"
-                    rows={3}
+                  <label className="block text-white font-medium mb-2">Top 3 Most Important</label>
+                  <input
+                    type="text"
+                    placeholder="Select your top 3 words/things..."
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-red-500"
+                    value={formData.top3 || ''}
+                    onChange={(e) => handleInputChange('top3', e.target.value)}
                   />
                 </div>
-                
                 <div>
-                  <label className="block text-white font-medium mb-2">Part 3: Group Into Categories</label>
+                  <label className="block text-white font-medium mb-2">Group into Categories & Explain Why</label>
                   <textarea
-                    value={assignmentData.categories || ''}
-                    onChange={(e) => setAssignmentData({...assignmentData, categories: e.target.value})}
-                    placeholder="Group your top 3 into categories and explain why they're important to you..."
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-red-500 resize-none"
-                    rows={4}
+                    placeholder="Group your top 3 into categories and explain why they're important..."
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-red-500 h-24"
+                    value={formData.categories || ''}
+                    onChange={(e) => handleInputChange('categories', e.target.value)}
                   />
                 </div>
-              </div>
-            </div>
-          );
-        }
-        
-        return (
-          <div className="space-y-6">
-            <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
-              <h4 className="font-semibold text-blue-400 mb-2">Instructions</h4>
-              <p className="text-white/80 text-sm">
-                Complete the Love List exercise and reflection. This will help you understand what truly matters to you and discover your authentic self.
-              </p>
-            </div>
-            
-            <div className="space-y-4">
-              <div>
-                <label className="block text-white font-medium mb-2">1. Love List (Set timer for 1 minute)</label>
-                <textarea
-                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
-                  placeholder="Write down ALL the things you love in this world (people, activities, experiences, values, etc.)..."
-                  value={assignmentData.loveList || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, loveList: e.target.value})}
-                />
-              </div>
-              
-              <div>
-                <label className="block text-white font-medium mb-2">2. Top 3 Things You Love Most</label>
-                <textarea
-                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
-                  placeholder="Select the top 3 words/things that mean the most to you from your list..."
-                  value={assignmentData.topThree || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, topThree: e.target.value})}
-                />
-              </div>
-              
-              <div>
-                <label className="block text-white font-medium mb-2">3. Group Into Categories</label>
-                <textarea
-                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
-                  placeholder="Group your top 3 into categories (relationships, activities, values, etc.) and explain why..."
-                  value={assignmentData.categories || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, categories: e.target.value})}
-                />
-              </div>
-              
-              <div>
-                <label className="block text-white font-medium mb-2">4. Prioritize Categories</label>
-                <textarea
-                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
-                  placeholder="Rank your categories in order of importance and explain your reasoning..."
-                  value={assignmentData.priorities || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, priorities: e.target.value})}
-                />
               </div>
             </div>
           </div>
         );
 
-      case 'assessment':
-        if (assignment.id === 'a1-2') {
-          return (
-            <div className="space-y-6">
-              <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4">
-                <h4 className="font-semibold text-purple-400 mb-2">Loving Your Strengths Assessment</h4>
-                <p className="text-white/80 text-sm">
-                  Rate your belief in each strength from 1-10. Remember: everyone has talents. A talent is what you do well and enjoy doing.
-                </p>
-              </div>
-              
-              <div className="space-y-3">
-                {[
-                  'My Talents', 'My Creativity', 'My Problem-Solving', 'My Communication', 'My Empathy',
-                  'My Resilience', 'My Vision', 'My Leadership', 'My Authenticity', 'My Potential'
-                ].map((strength) => (
-                  <div key={strength} className="bg-white/5 rounded-lg p-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-white font-medium text-sm">{strength}</span>
-                      <div className="flex items-center space-x-2">
-                        <div className="flex space-x-1">
-                          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((rating) => (
-                            <button
-                              key={rating}
-                              onClick={() => setAssignmentData({...assignmentData, [strength.replace(/\s+/g, '').toLowerCase()]: rating})}
-                              className={`w-5 h-5 rounded text-xs font-bold transition-colors ${
-                                (assignmentData[strength.replace(/\s+/g, '').toLowerCase()] || 0) >= rating
-                                  ? 'bg-purple-500 text-white'
-                                  : 'bg-white/10 text-white/40 hover:bg-white/20'
-                              }`}
-                            >
-                              {rating}
-                            </button>
-                          ))}
-                        </div>
-                        <span className="text-purple-400 font-bold text-sm min-w-[30px]">
-                          {assignmentData[strength.replace(/\s+/g, '').toLowerCase()] || 0}/10
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-white font-medium mb-2">Top 5 Strengths Based on Your Ratings</label>
-                  <textarea
-                    value={assignmentData.topStrengths || ''}
-                    onChange={(e) => setAssignmentData({...assignmentData, topStrengths: e.target.value})}
-                    placeholder="List your top 5 strengths and provide evidence/examples for each..."
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-purple-500 resize-none"
-                    rows={4}
-                  />
-                </div>
-                
-                <div>
-                  <label className="block text-white font-medium mb-2">How Can You Believe in These Strengths More?</label>
-                  <textarea
-                    value={assignmentData.believeMore || ''}
-                    onChange={(e) => setAssignmentData({...assignmentData, believeMore: e.target.value})}
-                    placeholder="What can you do to believe in and value your strengths more?"
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-purple-500 resize-none"
-                    rows={3}
-                  />
-                </div>
-              </div>
-            </div>
-          );
-        }
-        
+      case 'a1-2':
         return (
           <div className="space-y-6">
             <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4">
               <h4 className="font-semibold text-purple-400 mb-2">Loving Your Strengths Assessment</h4>
-              <p className="text-white/80 text-sm">
-                The value you give yourself is directly related to the value the world provides you. Rate your belief in these strengths from 1-10.
+              <p className="text-white/80 text-sm mb-4">
+                Rate your belief in each strength from 1-10. Remember: everyone has talents. A talent is what you do well and enjoy doing.
               </p>
-            </div>
-            
-            {[
-              'My Talents', 'My Creativity', 'My Problem-Solving', 'My Communication', 'My Empathy',
-              'My Resilience', 'My Vision', 'My Leadership', 'My Authenticity', 'My Potential'
-            ].map((value, index) => (
-              <div key={value} className="p-3 bg-white/5 rounded-lg">
-                <div className="flex flex-col space-y-3">
-                  <span className="text-white font-medium">{value}</span>
-                  <div className="flex flex-wrap gap-2">
-                    {[1,2,3,4,5,6,7,8,9,10].map(num => (
-                      <button
-                        key={num}
-                        onClick={() => setAssignmentData({
-                          ...assignmentData,
-                          [`value_${value.toLowerCase()}`]: num
-                        })}
-                        className={`w-8 h-8 rounded-full text-sm font-medium transition-colors ${
-                          assignmentData[`strength_${value.toLowerCase().replace(/\s+/g, '_')}`] === num
-                            ? 'bg-purple-500 text-white'
-                            : 'bg-white/10 text-white/60 hover:bg-white/20'
-                        }`}
-                      >
-                        {num}
-                      </button>
-                    ))}
+              <div className="space-y-3">
+                {['My Talents', 'My Creativity', 'My Problem-Solving', 'My Communication', 'My Empathy', 
+                  'My Resilience', 'My Vision', 'My Leadership', 'My Authenticity', 'My Potential'].map((strength, index) => (
+                  <div key={index} className="flex items-center justify-between">
+                    <span className="text-white/80">{strength}</span>
+                    <div className="flex space-x-1">
+                      {[1,2,3,4,5,6,7,8,9,10].map(num => (
+                        <button
+                          key={num}
+                          onClick={() => handleInputChange(`strength_${index}`, num)}
+                          className={`w-8 h-8 rounded text-sm font-medium transition-colors ${
+                            formData[`strength_${index}`] === num
+                              ? 'bg-purple-500 text-white'
+                              : 'bg-white/10 text-white/60 hover:bg-white/20'
+                          }`}
+                        >
+                          {num}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                ))}
               </div>
-            ))}
-            
-            <div>
-              <label className="block text-white font-medium mb-2">Strengths & Talents Reflection</label>
-              <textarea
-                className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-purple-500 h-24 resize-none"
-                placeholder="Based on your ratings, identify your top strengths and talents. How can you believe in these more? What proof does life provide when you value yourself?"
-                value={assignmentData.reflection || ''}
-                onChange={(e) => setAssignmentData({...assignmentData, reflection: e.target.value})}
-              />
             </div>
           </div>
         );
 
-      case 'journal':
-        if (assignment.id === 'a1-3') {
-          return (
-            <div className="space-y-6">
-              <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
-                <h4 className="font-semibold text-blue-400 mb-2">Self-Actualization Journey Reflection</h4>
-                <p className="text-white/80 text-sm">
-                  Reflect on your journey to self-actualization, meaningful relationships, and how you make a positive impact.
-                </p>
-              </div>
-              
+      case 'a1-3':
+        return (
+          <div className="space-y-6">
+            <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+              <h4 className="font-semibold text-blue-400 mb-2">Self-Actualization Journey Reflection</h4>
+              <p className="text-white/80 text-sm mb-4">
+                Reflect on your journey to self-actualization, meaningful relationships, and how you make a positive impact.
+              </p>
               <div className="space-y-4">
                 <div>
-                  <label className="block text-white font-medium mb-2">My Journey to Self-Actualization</label>
+                  <label className="block text-white font-medium mb-2">What does self-actualization mean to you?</label>
                   <textarea
-                    value={assignmentData.selfActualization || ''}
-                    onChange={(e) => setAssignmentData({...assignmentData, selfActualization: e.target.value})}
-                    placeholder="Describe your journey toward becoming your authentic self and reaching your potential..."
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
-                    rows={4}
+                    placeholder="Describe your understanding of self-actualization..."
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={formData.selfActualization || ''}
+                    onChange={(e) => handleInputChange('selfActualization', e.target.value)}
                   />
                 </div>
-                
                 <div>
-                  <label className="block text-white font-medium mb-2">Meaningful Relationships in My Life</label>
+                  <label className="block text-white font-medium mb-2">How do you create meaningful relationships?</label>
                   <textarea
-                    value={assignmentData.relationships || ''}
-                    onChange={(e) => setAssignmentData({...assignmentData, relationships: e.target.value})}
-                    placeholder="Describe the meaningful relationships in your life and how they contribute to your growth..."
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
-                    rows={4}
+                    placeholder="Describe how you build and maintain meaningful relationships..."
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={formData.relationships || ''}
+                    onChange={(e) => handleInputChange('relationships', e.target.value)}
                   />
                 </div>
-                
                 <div>
-                  <label className="block text-white font-medium mb-2">How I Make a Positive Impact</label>
+                  <label className="block text-white font-medium mb-2">How do you make a positive impact?</label>
                   <textarea
-                    value={assignmentData.positiveImpact || ''}
-                    onChange={(e) => setAssignmentData({...assignmentData, positiveImpact: e.target.value})}
-                    placeholder="How do you make a positive impact on others and your community?"
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
-                    rows={4}
-                  />
-                </div>
-                
-                <div>
-                  <label className="block text-white font-medium mb-2">Three Words That Describe My Authentic Self</label>
-                  <input
-                    type="text"
-                    value={assignmentData.authenticWords || ''}
-                    onChange={(e) => setAssignmentData({...assignmentData, authenticWords: e.target.value})}
-                    placeholder="e.g., Loving, Creative, Purposeful"
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500"
+                    placeholder="Describe how you contribute positively to others and your community..."
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={formData.impact || ''}
+                    onChange={(e) => handleInputChange('impact', e.target.value)}
                   />
                 </div>
               </div>
             </div>
-          );
-        }
-        
+          </div>
+        );
+      // Step 2 Assignments
+      case 'a6-3':
         return (
           <div className="space-y-6">
             <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
-              <h4 className="font-semibold text-green-400 mb-2">Self-Actualization Journey Reflection</h4>
-              <p className="text-white/80 text-sm">
-                Reflect on your journey to self-actualization, meaningful relationships, and making a positive impact. Remember that self-actualization is a journey, not a destination.
+              <h4 className="font-semibold text-green-400 mb-2">Creating Your Vision - Future Life Planning</h4>
+              <p className="text-white/80 text-sm mb-4">
+                Envision your future 3, 5, 10, and 20 years from now. Consider both personal and professional aspects of your life.
               </p>
-            </div>
-            
-            <div className="space-y-4">
-              <div>
-                <label className="block text-white font-medium mb-2">My journey to self-actualization means...</label>
-                <textarea
-                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-32 resize-none"
-                  placeholder="Understanding who you are and acting according to your values, ethics, and beliefs. What does this journey look like for you?"
-                  value={assignmentData.selfActualization || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, selfActualization: e.target.value})}
-                />
-              </div>
-              
-              <div>
-                <label className="block text-white font-medium mb-2">My meaningful, positive, and authentic relationships (5-10 people)...</label>
-                <textarea
-                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-24 resize-none"
-                  placeholder="Who are the 5-10 people who matter most? What makes these relationships meaningful and authentic?"
-                  value={assignmentData.relationships || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, relationships: e.target.value})}
-                />
-              </div>
-              
-              <div>
-                <label className="block text-white font-medium mb-2">How I make a positive impact in people's lives...</label>
-                <textarea
-                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-24 resize-none"
-                  placeholder="How do you help others achieve their potential? What positive impact do you have on those around you?"
-                  value={assignmentData.positiveImpact || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, positiveImpact: e.target.value})}
-                />
-              </div>
-              
-              <div>
-                <label className="block text-white font-medium mb-2">Living with appreciation and gratitude...</label>
-                <textarea
-                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-24 resize-none"
-                  placeholder="How do you live with appreciation and gratitude for life itself? What are you grateful for? How do you remind yourself that life is a gift?"
-                  value={assignmentData.gratitude || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, gratitude: e.target.value})}
-                />
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">3 Years from Now</label>
+                  <textarea
+                    placeholder="Where do you see yourself in 3 years? What will you have accomplished?"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-20"
+                    value={formData.threeYears || ''}
+                    onChange={(e) => handleInputChange('threeYears', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="block text-white font-medium mb-2">5 Years from Now</label>
+                  <textarea
+                    placeholder="Describe your life and achievements in 5 years..."
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-20"
+                    value={formData.fiveYears || ''}
+                    onChange={(e) => handleInputChange('fiveYears', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="block text-white font-medium mb-2">10 Years from Now</label>
+                  <textarea
+                    placeholder="What will your life look like in 10 years?"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-20"
+                    value={formData.tenYears || ''}
+                    onChange={(e) => handleInputChange('tenYears', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="block text-white font-medium mb-2">20 Years from Now</label>
+                  <textarea
+                    placeholder="Envision your ultimate life vision 20 years from now..."
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-20"
+                    value={formData.twentyYears || ''}
+                    onChange={(e) => handleInputChange('twentyYears', e.target.value)}
+                  />
+                </div>
               </div>
             </div>
           </div>
         );
 
-      case 'creative':
-        if (assignment.id === 'a2-1') {
-          // Step 2 Assignment 1: Creating Your Vision - Future Life Planning
-          return (
-            <div className="space-y-6">
-              <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
-                <h4 className="font-semibold text-blue-400 mb-2">Creating Your Vision - Future Life Planning</h4>
-                <p className="text-white/80 text-sm">
-                  Envision your future 3, 5, 10, and 20 years from now. Consider both personal and professional aspects of your life.
-                </p>
-              </div>
-              
+      case 'a2-2':
+        return (
+          <div className="space-y-6">
+            <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+              <h4 className="font-semibold text-blue-400 mb-2">Vision Goal Setting</h4>
+              <p className="text-white/80 text-sm mb-4">
+                Set specific goals that will serve as stepping stones toward fulfillment of your vision.
+              </p>
               <div className="space-y-4">
                 <div>
-                  <label className="block text-white font-medium mb-2">3 Years From Now</label>
+                  <label className="block text-white font-medium mb-2">Short-term Goals (3-6 months)</label>
                   <textarea
-                    value={assignmentData.threeYears || ''}
-                    onChange={(e) => setAssignmentData({...assignmentData, threeYears: e.target.value})}
-                    placeholder="Where do you see yourself in 3 years? (Career, relationships, personal growth, lifestyle)..."
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
-                    rows={4}
+                    placeholder="List 3-5 goals you want to achieve in the next 3-6 months..."
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={formData.shortTermGoals || ''}
+                    onChange={(e) => handleInputChange('shortTermGoals', e.target.value)}
                   />
                 </div>
-                
                 <div>
-                  <label className="block text-white font-medium mb-2">5 Years From Now</label>
+                  <label className="block text-white font-medium mb-2">Medium-term Goals (1-2 years)</label>
                   <textarea
-                    value={assignmentData.fiveYears || ''}
-                    onChange={(e) => setAssignmentData({...assignmentData, fiveYears: e.target.value})}
-                    placeholder="What will your life look like in 5 years? Be specific about your achievements and lifestyle..."
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
-                    rows={4}
+                    placeholder="What do you want to accomplish in 1-2 years?"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={formData.mediumTermGoals || ''}
+                    onChange={(e) => handleInputChange('mediumTermGoals', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="block text-white font-medium mb-2">Long-term Goals (3-5 years)</label>
+                  <textarea
+                    placeholder="Describe your major long-term goals..."
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    value={formData.longTermGoals || ''}
+                    onChange={(e) => handleInputChange('longTermGoals', e.target.value)}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'a2-3':
+        return (
+          <div className="space-y-6">
+            <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4">
+              <h4 className="font-semibold text-purple-400 mb-2">Vision Board Creation</h4>
+              <p className="text-white/80 text-sm mb-4">
+                Draw out your vision or use a vision board app to visualize your notes and future aspirations.
+              </p>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">Visual Elements for Your Vision Board</label>
+                  <textarea
+                    placeholder="Describe the images, colors, and visual elements that represent your vision..."
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-purple-500 h-24"
+                    value={formData.visualElements || ''}
+                    onChange={(e) => handleInputChange('visualElements', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="block text-white font-medium mb-2">Key Themes and Categories</label>
+                  <textarea
+                    placeholder="What are the main themes of your vision? (Career, relationships, health, etc.)"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-purple-500 h-24"
+                    value={formData.themes || ''}
+                    onChange={(e) => handleInputChange('themes', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="block text-white font-medium mb-2">Inspirational Words and Phrases</label>
+                  <textarea
+                    placeholder="List powerful words and phrases that inspire and motivate you..."
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-purple-500 h-24"
+                    value={formData.inspirationalWords || ''}
+                    onChange={(e) => handleInputChange('inspirationalWords', e.target.value)}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      // Step 3 Assignments
+      case 'a9-3':
+        return (
+          <div className="space-y-6">
+            <div className="bg-orange-500/10 border border-orange-500/20 rounded-lg p-4">
+              <h4 className="font-semibold text-orange-400 mb-2">Goal Setting Framework</h4>
+              <p className="text-white/80 text-sm mb-4">
+                Set realistic, meaningful, well-defined goals that excite and motivate you. Goals must follow natural progression and require positive action.
+              </p>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">Goal 1: Most Important Goal</label>
+                  <input
+                    type="text"
+                    placeholder="What is your most important goal right now?"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-orange-500 mb-2"
+                    value={formData.goal1 || ''}
+                    onChange={(e) => handleInputChange('goal1', e.target.value)}
+                  />
+                  <textarea
+                    placeholder="Why is this goal meaningful to you? How will it move you toward your vision?"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-orange-500 h-20"
+                    value={formData.goal1Why || ''}
+                    onChange={(e) => handleInputChange('goal1Why', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="block text-white font-medium mb-2">Goal 2: Secondary Priority</label>
+                  <input
+                    type="text"
+                    placeholder="What is your second most important goal?"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-orange-500 mb-2"
+                    value={formData.goal2 || ''}
+                    onChange={(e) => handleInputChange('goal2', e.target.value)}
+                  />
+                  <textarea
+                    placeholder="How does this goal support your overall vision?"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-orange-500 h-20"
+                    value={formData.goal2Why || ''}
+                    onChange={(e) => handleInputChange('goal2Why', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="block text-white font-medium mb-2">Goal 3: Supporting Goal</label>
+                  <input
+                    type="text"
+                    placeholder="What is your third goal?"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-orange-500 mb-2"
+                    value={formData.goal3 || ''}
+                    onChange={(e) => handleInputChange('goal3', e.target.value)}
+                  />
+                  <textarea
+                    placeholder="How does this goal complement your other goals?"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-orange-500 h-20"
+                    value={formData.goal3Why || ''}
+                    onChange={(e) => handleInputChange('goal3Why', e.target.value)}
+                  />
+                </div>
+              </div>
+            </div>
+        );
+
+      case 'a6-1':
+        return (
+          <div className="space-y-6">
+            <div className="bg-teal-500/10 border border-teal-500/20 rounded-lg p-4">
+              <h4 className="font-semibold text-teal-400 mb-2">7-Day Time Audit</h4>
+              <p className="text-white/80 text-sm mb-4">
+                Track how you spend your 24 hours over 7 days. Audit at least 3 days (2 working days and 1 weekend day) to understand your time patterns.
+              </p>
+              <div className="space-y-4">
+                {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((day, index) => (
+                  <div key={day}>
+                    <label className="block text-white font-medium mb-2">{day}</label>
+                    <textarea
+                      placeholder={`How did you spend your time on ${day}? Include work, personal time, sleep, etc.`}
+                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-teal-500 h-16"
+                      value={formData[`day${index + 1}`] || ''}
+                      onChange={(e) => handleInputChange(`day${index + 1}`, e.target.value)}
+                    />
+                  </div>
+                ))}
+                <div>
+                  <label className="block text-white font-medium mb-2">Time Audit Reflection</label>
+                  <textarea
+                    placeholder="What patterns do you notice? Where is your time being wasted? What changes need to be made?"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-teal-500 h-24"
+                    value={formData.reflection || ''}
+                    onChange={(e) => handleInputChange('reflection', e.target.value)}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'a3-3':
+        return (
+          <div className="space-y-6">
+            <div className="bg-cyan-500/10 border border-cyan-500/20 rounded-lg p-4">
+              <h4 className="font-semibold text-cyan-400 mb-2">Weekly Schedule Planning</h4>
+              <p className="text-white/80 text-sm mb-4">
+                Create a specific weekly schedule that reflects your action plan and relates directly to your vision. Plan your days to meet your goals.
+              </p>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">Ideal Weekly Schedule</label>
+                  <textarea
+                    placeholder="Design your ideal weekly schedule. Include time blocks for goals, work, personal development, relationships, etc."
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-cyan-500 h-32"
+                    value={formData.weeklySchedule || ''}
+                    onChange={(e) => handleInputChange('weeklySchedule', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="block text-white font-medium mb-2">Daily Goal-Related Activities</label>
+                  <textarea
+                    placeholder="What specific activities will you do each day to move toward your goals?"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-cyan-500 h-24"
+                    value={formData.dailyActivities || ''}
+                    onChange={(e) => handleInputChange('dailyActivities', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="block text-white font-medium mb-2">Time Management Strategies</label>
+                  <textarea
+                    placeholder="How will you manage your time more effectively? What systems will you use?"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-cyan-500 h-24"
+                    value={formData.timeManagement || ''}
+                    onChange={(e) => handleInputChange('timeManagement', e.target.value)}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        );
                   />
                 </div>
                 
@@ -1595,11 +1584,9 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
                     placeholder="Describe how you will continue using the 9-Step Success Process..."
                   />
                 </div>
-              </div>
             </div>
-          );
         }
-        
+      case 'a9-1':
         return (
           <div className="space-y-6">
             <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-4">
@@ -2007,11 +1994,11 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-gray-500 h-20 resize-none"
                   placeholder="What actions will you take based on this assignment?"
-                  value={assignmentData.actionSteps || ''}
                   onChange={(e) => setAssignmentData({...assignmentData, actionSteps: e.target.value})}
-                />
-              </div>
-            </div>
+      default:
+        return (
+          <div className="text-center py-8">
+            <p className="text-white/60">Assignment content not found.</p>
           </div>
         );
     }
