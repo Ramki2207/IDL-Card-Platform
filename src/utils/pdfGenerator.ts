@@ -881,12 +881,12 @@ export const generatePDF = (resourceId: string): void => {
       downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024_39-44.pdf', 'Identity_Leadership_Planner_2024_pages_39-44.pdf');
       break;
     case 'r7-1':
-      generator.generateTeamBuildingTemplate();
-      generator.download('Team_Building_Template.pdf');
+      // Download the actual PDF file with proper handling
+      downloadPDFFile('/pdfs/Identity_Leadership_-_Chapters_15.pdf', 'Identity_Leadership_Chapter_15.pdf');
       break;
     case 'r7-2':
-      generator.generateMentorshipGuide();
-      generator.download('Mentorship_Guide.pdf');
+      // Download the actual PDF file with proper handling
+      downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024-pages_45-47.pdf', 'Identity_Leadership_Planner_2024_pages_45-47.pdf');
       break;
     case 'r8-1':
       generator.generateDecisionMatrixTemplate();

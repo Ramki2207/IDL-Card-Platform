@@ -935,6 +935,154 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
           );
         }
         
+        if (assignment.id === 'a7-1') {
+          return (
+            <div className="space-y-6">
+              <h3 className="text-xl font-semibold text-white mb-4">Name Your Team</h3>
+              <p className="text-white/60 mb-6">
+                "We need to remember that we are created creative and can invent new sceneries as frequently as they are required." - Maya Angelou
+              </p>
+              <p className="text-white/60 mb-6">
+                Make a list of the people on your team who care about you and believe in your goals. Consider people in different areas of your life.
+              </p>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">Family & Personal Support</label>
+                  <textarea
+                    value={assignmentData.family_support || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, family_support: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    placeholder="List family members and close friends who support your goals..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Professional & Career Support</label>
+                  <textarea
+                    value={assignmentData.professional_support || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, professional_support: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    placeholder="List mentors, colleagues, coaches, or advisors who support your career goals..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Community & Spiritual Support</label>
+                  <textarea
+                    value={assignmentData.community_support || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, community_support: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    placeholder="List community members, spiritual advisors, or group members who support your growth..."
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
+        if (assignment.id === 'a7-2') {
+          return (
+            <div className="space-y-6">
+              <h3 className="text-xl font-semibold text-white mb-4">10 Trust-Building Behaviors</h3>
+              <p className="text-white/60 mb-6">
+                Successful relationships are based upon trust and a shared sense that you can depend on each other. Practice these 10 traits and behaviors with your team.
+              </p>
+              
+              <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 mb-6">
+                <h4 className="text-blue-400 font-semibold mb-3">The 10 Trust-Building Behaviors:</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-white/80">
+                  <div>• Do what you say you will do</div>
+                  <div>• Listen without judgment</div>
+                  <div>• Be there</div>
+                  <div>• Pay what you owe when it is due</div>
+                  <div>• Act honorably even in face of temptation</div>
+                  <div>• Tell the truth about yourself and others</div>
+                  <div>• Be a source of strength</div>
+                  <div>• Acknowledge your mistakes</div>
+                  <div>• Share your blessings without looking for praise</div>
+                  <div>• Put the welfare of others before your own</div>
+                </div>
+              </div>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">Which behaviors do you practice well?</label>
+                  <textarea
+                    value={assignmentData.strong_behaviors || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, strong_behaviors: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    placeholder="Identify the trust-building behaviors you already practice consistently..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Which behaviors need improvement?</label>
+                  <textarea
+                    value={assignmentData.improvement_behaviors || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, improvement_behaviors: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    placeholder="Identify behaviors you need to work on to build stronger trust with your team..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Action plan for improvement</label>
+                  <textarea
+                    value={assignmentData.improvement_plan || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, improvement_plan: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    placeholder="Create a specific plan for practicing and improving these trust-building behaviors..."
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
+        if (assignment.id === 'a7-3') {
+          return (
+            <div className="space-y-6">
+              <h3 className="text-xl font-semibold text-white mb-4">Supportive Relationship Assessment</h3>
+              <p className="text-white/60 mb-6">
+                Evaluate your current relationships and identify areas for strengthening your support network. Remember: forming and maintaining supportive, positive relationships is essential to your success.
+              </p>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">Relationships that strengthen you</label>
+                  <textarea
+                    value={assignmentData.strengthening_relationships || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, strengthening_relationships: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    placeholder="List relationships that give you strength, support your goals, and believe in your vision..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Relationships that need strengthening</label>
+                  <textarea
+                    value={assignmentData.needs_strengthening || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, needs_strengthening: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    placeholder="Identify relationships that could be more supportive with better communication and trust..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Building new supportive relationships</label>
+                  <textarea
+                    value={assignmentData.new_relationships || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, new_relationships: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                    placeholder="What types of new relationships do you need? Where might you find people who share your vision for a better life?"
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
         return (
           <div className="space-y-6">
             <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-4">
@@ -1169,252 +1317,4 @@ Evening: Personal time..."
               <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
                 <h4 className="font-semibold text-blue-400 mb-2">Vision Goal Setting</h4>
                 <p className="text-white/80 text-sm">
-                  Once you have developed a vision for your life, set goals that will serve as stepping stones toward fulfillment of your vision.
-                </p>
-              </div>
-              
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-white font-medium mb-2">Short-term Goals (1-2 years)</label>
-                  <textarea
-                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
-                    placeholder="List 3-5 specific goals you want to achieve in the next 1-2 years..."
-                    value={assignmentData.shortTermGoals || ''}
-                    onChange={(e) => setAssignmentData({...assignmentData, shortTermGoals: e.target.value})}
-                  />
-                </div>
-                
-                <div>
-                  <label className="block text-white font-medium mb-2">Medium-term Goals (3-5 years)</label>
-                  <textarea
-                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
-                    placeholder="List 3-5 goals for your 3-5 year vision..."
-                    value={assignmentData.mediumTermGoals || ''}
-                    onChange={(e) => setAssignmentData({...assignmentData, mediumTermGoals: e.target.value})}
-                  />
-                </div>
-                
-                <div>
-                  <label className="block text-white font-medium mb-2">Long-term Goals (10+ years)</label>
-                  <textarea
-                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
-                    placeholder="List your major long-term life objectives..."
-                    value={assignmentData.longTermGoals || ''}
-                    onChange={(e) => setAssignmentData({...assignmentData, longTermGoals: e.target.value})}
-                  />
-                </div>
-                
-                <div>
-                  <label className="block text-white font-medium mb-2">Action Steps for Each Goal</label>
-                  <textarea
-                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-32 resize-none"
-                    placeholder="For each goal above, list specific action steps you need to take..."
-                    value={assignmentData.actionSteps || ''}
-                    onChange={(e) => setAssignmentData({...assignmentData, actionSteps: e.target.value})}
-                  />
-                </div>
-                
-                <div>
-                  <label className="block text-white font-medium mb-2">Timeline and Milestones</label>
-                  <textarea
-                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
-                    placeholder="Create a timeline with key milestones for achieving your goals..."
-                    value={assignmentData.timeline || ''}
-                    onChange={(e) => setAssignmentData({...assignmentData, timeline: e.target.value})}
-                  />
-                </div>
-              </div>
-            </div>
-          );
-        }
-        
-        return (
-          <div className="space-y-6">
-            <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
-              <h4 className="font-semibold text-blue-400 mb-2">Strategic Planning</h4>
-              <p className="text-white/80 text-sm">
-                Create a detailed roadmap for achieving your vision and goals.
-              </p>
-            </div>
-            
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-white font-medium mb-2">Short-term Goals (Next 3-6 months)</label>
-                <textarea
-                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
-                  placeholder="List 3-5 specific goals..."
-                  value={assignmentData.shortTermGoals || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, shortTermGoals: e.target.value})}
-                />
-              </div>
-              
-              <div>
-                <label className="block text-white font-medium mb-2">Long-term Goals (Next 1-3 years)</label>
-                <textarea
-                  className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
-                  placeholder="List 3-5 major objectives..."
-                  value={assignmentData.longTermGoals || ''}
-                  onChange={(e) => setAssignmentData({...assignmentData, longTermGoals: e.target.value})}
-                />
-              </div>
-            </div>
-            
-            <div>
-              <label className="block text-white font-medium mb-2">Ideal Weekly Schedule</label>
-              <div className="overflow-x-auto">
-                <div className="min-w-full">
-                  <div className="grid grid-cols-7 gap-2 mb-2">
-                    {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => (
-                      <div key={day} className="text-center text-white/60 font-medium text-sm">{day}</div>
-                    ))}
-                  </div>
-                  <div className="grid grid-cols-7 gap-2">
-                    {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => (
-                      <textarea
-                        key={day}
-                        className="bg-white/5 border border-white/10 rounded p-2 text-white text-xs placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none min-w-0"
-                        placeholder="Work, study, personal time..."
-                        value={assignmentData[`schedule_${day.toLowerCase()}`] || ''}
-                        onChange={(e) => setAssignmentData({...assignmentData, [`schedule_${day.toLowerCase()}`]: e.target.value})}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div>
-              <label className="block text-white font-medium mb-2">Potential Obstacles & Solutions</label>
-              <textarea
-                className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
-                placeholder="What challenges might you face in achieving your goals and how will you overcome them?"
-                value={assignmentData.obstacles || ''}
-                onChange={(e) => setAssignmentData({...assignmentData, obstacles: e.target.value})}
-              />
-            </div>
-          </div>
-        );
-
-      default:
-        return (
-          <div className="space-y-4">
-            <div className="bg-white/5 border border-white/10 rounded-lg p-4">
-              <h4 className="font-semibold text-white mb-2">Complete Your Assignment</h4>
-              <p className="text-white/60 text-sm mb-4">{assignment.description}</p>
-              <textarea
-                className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-32 resize-none"
-                placeholder="Enter your response here..."
-                value={assignmentData.response || ''}
-                onChange={(e) => setAssignmentData({...assignmentData, response: e.target.value})}
-              />
-            </div>
-          </div>
-        );
-    }
-  };
-
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={onClose}
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="bg-[#000033] border border-white/20 rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Header */}
-            <div className="bg-gradient-to-r from-blue-500/10 to-purple-500/10 border-b border-white/10 p-4 sm:p-6 flex-shrink-0">
-              <div className="flex items-start justify-between">
-                <div className="flex items-start flex-1 mr-4">
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0 ${
-                    isCompleted ? 'bg-green-500/20 text-green-400' : 'bg-purple-500/20 text-purple-400'
-                  }`}>
-                    {isCompleted ? <CheckCircle size={20} /> : getAssignmentIcon(assignment.type)}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h2 className="text-lg sm:text-xl font-semibold text-white break-words">{assignment.title}</h2>
-                    <p className="text-white/60 text-sm mt-1 break-words">{assignment.description}</p>
-                  </div>
-                </div>
-                <button
-                  onClick={onClose}
-                  className="text-white/60 hover:text-white transition-colors p-2 flex-shrink-0"
-                >
-                  <X size={24} />
-                </button>
-              </div>
-            </div>
-
-            {/* Content */}
-            <div className="p-4 sm:p-6 overflow-y-auto flex-1">
-              {renderAssignmentContent()}
-            </div>
-
-            {/* Footer - Fixed at bottom */}
-            <div className="bg-white/5 border-t border-white/10 p-4 sm:p-6 flex-shrink-0">
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className={`px-3 py-1 rounded-full text-xs font-medium capitalize ${
-                    isCompleted 
-                      ? 'bg-green-500/20 text-green-300'
-                      : 'bg-purple-500/20 text-purple-300'
-                  }`}>
-                    {assignment.type}
-                  </span>
-                  {isCompleted && (
-                    <span className="text-green-400 text-sm flex items-center">
-                      <CheckCircle size={16} className="mr-1" />
-                      Completed
-                    </span>
-                  )}
-                </div>
-                
-                <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-                  <button
-                    onClick={onClose}
-                    className="px-4 py-2 text-white/60 hover:text-white transition-colors text-center order-last sm:order-first"
-                  >
-                    Cancel
-                  </button>
-                  {isCompleted && (
-                    <button className="bg-green-500/20 hover:bg-green-500/30 text-green-400 px-4 py-2 rounded-lg transition-colors flex items-center justify-center">
-                      <Download size={16} className="mr-2" />
-                      Export
-                    </button>
-                  )}
-                  <button
-                    onClick={handleSave}
-                    disabled={isSaving || !hasContent()}
-                    className="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-6 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
-                  >
-                    {isSaving ? (
-                      <>
-                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                        Saving...
-                      </>
-                    ) : (
-                      <>
-                        <Save size={16} className="mr-2" />
-                        {isCompleted ? 'Update' : 'Complete Assignment'}
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
-
-export default AssignmentModal;
+                  Once you have develope
