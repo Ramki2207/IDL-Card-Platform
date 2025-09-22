@@ -850,11 +850,11 @@ export const generatePDF = (resourceId: string): void => {
       break;
     case 'r3-1':
       // Download the actual PDF file with proper handling
-      downloadPDFFile('/pdfs/IDL_Planner_pages_19-25.pdf', 'IDL_Planner_pages_19-25_Time_Audit.pdf');
+      downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024_pages_19-25.pdf', 'Identity_Leadership_Planner_2024_pages_19-25.pdf');
       break;
     case 'r3-2':
       // Download the actual PDF file with proper handling
-      downloadPDFFile('/pdfs/Chapter_11_Develop_Your_Travel_Plan.pdf', 'Chapter_11_Develop_Your_Travel_Plan.pdf');
+      downloadPDFFile('/pdfs/Identity_Leadership_-_Chapters_11.pdf', 'Identity_Leadership_Chapter_11.pdf');
       break;
     case 'r4-1':
       generator.generateAthleteCodeTemplate();

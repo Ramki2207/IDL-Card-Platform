@@ -274,15 +274,15 @@ const StepDetails: React.FC = () => {
       resources: [
         {
           id: 'r3-1',
-          title: 'IDL Planner Pages 19-25 - Time Audit',
+          title: 'Identity Leadership Planner 2024 - Pages 19-25',
           type: 'pdf',
-          description: 'Official IDL planner pages for tracking your time and planning your days to meet your goals'
+          description: 'Time audit pages for tracking how you spend your 24 hours and planning your days to meet your goals'
         },
         {
           id: 'r3-2',
-          title: 'Chapter 11: Develop Your Travel Plan',
+          title: 'Identity Leadership - Chapter 11',
           type: 'pdf',
-          description: 'Reading material from Identity Leadership book on goal setting and strategic planning'
+          description: 'Chapter 11: Develop Your Travel Plan - Reading material on goal setting and strategic planning'
         }
       ]
     },
