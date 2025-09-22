@@ -69,6 +69,83 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
   const renderAssignmentContent = () => {
     switch (assignment.type) {
       case 'worksheet':
+        if (assignment.id === 'a3-2') {
+          // Step 3 Assignment 2: 7-Day Time Audit
+          return (
+            <div className="space-y-6">
+              <div className="bg-orange-500/10 border border-orange-500/20 rounded-lg p-4">
+                <h4 className="font-semibold text-orange-400 mb-2">7-Day Time Audit</h4>
+                <p className="text-white/80 text-sm">
+                  How you spend your time reflects a lot on your character. Track your 24 hours over 7 days to understand your patterns and make better decisions about your time.
+                </p>
+              </div>
+              
+              <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+                <h5 className="font-semibold text-blue-400 mb-2">Instructions</h5>
+                <div className="text-white/80 text-sm space-y-1">
+                  <p>1. Track your time for 7 days (aim for at least 3 days)</p>
+                  <p>2. Include 2 working days and 1 weekend day ideally</p>
+                  <p>3. Consider all your needs and activities</p>
+                  <p>4. Look for patterns and revelations</p>
+                  <p>5. Note how activities make you feel mentally and physically</p>
+                </div>
+              </div>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">Day 1 - Time Breakdown</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-orange-500 h-24 resize-none"
+                    placeholder="Track your activities hour by hour (e.g., 6:00 AM - Wake up, exercise; 8:00 AM - Breakfast, etc.)..."
+                    value={assignmentData.day1 || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, day1: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Day 2 - Time Breakdown</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-orange-500 h-24 resize-none"
+                    placeholder="Track your second day activities..."
+                    value={assignmentData.day2 || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, day2: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Day 3 - Time Breakdown</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-orange-500 h-24 resize-none"
+                    placeholder="Track your third day activities..."
+                    value={assignmentData.day3 || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, day3: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Time Audit Revelations</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-orange-500 h-24 resize-none"
+                    placeholder="What revelations came up during this audit that you might not have realized? How do they make you feel mentally and physically?"
+                    value={assignmentData.revelations || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, revelations: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Time Optimization Plan</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-orange-500 h-20 resize-none"
+                    placeholder="Based on your audit, how can you better spend your time to align with your goals and vision?"
+                    value={assignmentData.optimization || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, optimization: e.target.value})}
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
         return (
           <div className="space-y-6">
             <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
