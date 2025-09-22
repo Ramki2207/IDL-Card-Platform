@@ -849,12 +849,12 @@ export const generatePDF = (resourceId: string): void => {
       downloadPDFFile('/pdfs/Chapter_10_Create_Your_Vision.pdf', 'Chapter_10_Create_Your_Vision.pdf');
       break;
     case 'r3-1':
-      generator.generateGoalSettingWorkbook();
-      generator.download('Strategic_Life_Planning_Template.pdf');
+      // Download the actual PDF file with proper handling
+      downloadPDFFile('/pdfs/IDL_Planner_pages_19-25.pdf', 'IDL_Planner_pages_19-25_Time_Audit.pdf');
       break;
     case 'r3-2':
-      generator.generateMentalTrainingExercises();
-      generator.download('Goal_Achievement_Strategies.pdf');
+      // Download the actual PDF file with proper handling
+      downloadPDFFile('/pdfs/Chapter_11_Develop_Your_Travel_Plan.pdf', 'Chapter_11_Develop_Your_Travel_Plan.pdf');
       break;
     case 'r4-1':
       generator.generateAthleteCodeTemplate();
