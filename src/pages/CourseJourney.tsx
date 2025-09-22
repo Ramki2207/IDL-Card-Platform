@@ -36,7 +36,7 @@ const CourseJourney: React.FC = () => {
     {
       id: 4,
       title: 'Master the Rules of the Road',
-      description: 'Establish the principles and standards that will guide your decisions',
+      description: 'Create your own personal Rules of the Road - guidelines to keep you on track in pursuit of a better life',
       isCompleted: false,
       isUnlocked: false,
       progress: 0

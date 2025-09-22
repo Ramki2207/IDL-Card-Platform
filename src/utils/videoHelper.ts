@@ -36,8 +36,8 @@ export const courseVideos: VideoMetadata[] = [
   },
   {
     id: 'v4-1',
-    title: 'Your Personal Code: Non-Negotiable Standards',
-    description: 'Stedman Graham discusses developing personal standards that guide your decisions and maintain your integrity.',
+    title: 'Rules of the Road',
+    description: 'Mr. Graham talks about the Rules of the Road and how they serve as guiding principles for life decisions.',
     duration: '55 sec',
     filename: 'stedman-personal-code.mp4',
     stepId: 4

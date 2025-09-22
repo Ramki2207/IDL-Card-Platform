@@ -288,50 +288,50 @@ const StepDetails: React.FC = () => {
     },
     '4': {
       title: 'Master the Rules of the Road',
-      subtitle: 'Principles & Standards for Success',
-      description: 'Establish the fundamental principles and standards that will guide your decisions and actions.',
+      subtitle: 'Creating Your Personal Guiding Principles',
+      description: 'Before putting your plans into action, create your own personal Rules of the Road - guidelines that will keep you on track in pursuit of a better life.',
       duration: '22 minutes',
       videos: [
         {
           id: 'v4-1',
-          title: 'Your Personal Code: Non-Negotiable Standards',
+          title: 'Rules of the Road',
           duration: '55 sec',
-          description: 'Stedman Graham discusses developing personal standards that maintain your integrity in all situations.',
+          description: 'Mr. Graham talks about the Rules of the Road and how they serve as guiding principles.',
           src: '/videos/stedman-personal-code.mp4'
         }
       ],
       assignments: [
         {
           id: 'a4-1',
-          title: 'Personal Code of Conduct',
-          description: 'Create your own code of conduct that governs your behavior in all areas of life.',
+          title: 'Creating Your Personal Rules of the Road',
+          description: 'Write your personal rules of the road to help guide the way you live. Consider what principles are most important to you.',
           type: 'worksheet'
         },
         {
           id: 'a4-2',
-          title: 'Values-Based Decision Scenarios',
-          description: 'Practice decision-making through various challenging life scenarios.',
-          type: 'simulation'
+          title: 'Managing Distractions & Taking Risks',
+          description: 'List distractions you need to manage and identify one risk that would move you toward your vision.',
+          type: 'planning'
         },
         {
           id: 'a4-3',
-          title: 'Discipline Tracking System',
-          description: 'Design a system to track and maintain discipline in pursuing your goals.',
+          title: 'Community Reflection & Sharing',
+          description: 'Share a quote or guiding principle that resonates with you in the IDL Community.',
           type: 'planning'
         }
       ],
       resources: [
         {
           id: 'r4-1',
-          title: 'Personal Code Template',
+          title: 'Identity Leadership - Chapter 12',
           type: 'pdf',
-          description: 'Template for creating your personal code of conduct'
+          description: 'Chapter 12: Master the Rules of the Road - Reading material on creating guiding principles'
         },
         {
           id: 'r4-2',
-          title: 'Decision-Making Framework',
+          title: 'Identity Leadership Planner 2024 - Pages 27-32',
           type: 'pdf',
-          description: 'Framework for making identity-based decisions'
+          description: 'Planner pages for creating your personal Rules of the Road and reflection exercises'
         }
       ]
     },
