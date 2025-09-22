@@ -889,12 +889,12 @@ export const generatePDF = (resourceId: string): void => {
       downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024-pages_45-47.pdf', 'Identity_Leadership_Planner_2024_pages_45-47.pdf');
       break;
     case 'r8-1':
-      generator.generateDecisionMatrixTemplate();
-      generator.download('Decision_Matrix_Template.pdf');
+      // Download the actual PDF file with proper handling
+      downloadPDFFile('/pdfs/Identity_Leadership_-_Chapters_16.pdf', 'Identity_Leadership_Chapter_16.pdf');
       break;
     case 'r8-2':
-      generator.generateStrategicPlanningWorkbook();
-      generator.download('Strategic_Planning_Workbook.pdf');
+      // Download the actual PDF file with proper handling
+      downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024-48-51.pdf', 'Identity_Leadership_Planner_2024_pages_48-51.pdf');
       break;
     case 'r9-1':
       generator.generateCommitmentPlanningGuide();

@@ -1083,6 +1083,230 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
           );
         }
         
+        if (assignment.id === 'a8-1') {
+          return (
+            <div className="space-y-6">
+              <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4">
+                <h4 className="font-semibold text-purple-400 mb-2">Good vs Bad Decisions Analysis</h4>
+                <p className="text-white/80 text-sm">
+                  Analyze the characteristics of good and bad decisions to understand how your choices shape your life.
+                </p>
+              </div>
+              
+              <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
+                <h5 className="font-semibold text-green-400 mb-3">Characteristics of Good Decisions</h5>
+                <ul className="text-white/80 text-sm space-y-1">
+                  <li>• Good decisions open opportunities</li>
+                  <li>• Good decisions make you feel good about yourself</li>
+                  <li>• Good decisions allow you to express your talents, skills, and knowledge</li>
+                  <li>• Good decisions move you closer to your goals</li>
+                  <li>• Good decisions cause you to always look to the future</li>
+                  <li>• Good decisions increase your potential</li>
+                </ul>
+              </div>
+              
+              <div className="bg-red-500/10 border border-red-500/20 rounded-lg p-4">
+                <h5 className="font-semibold text-red-400 mb-3">Characteristics of Bad Decisions</h5>
+                <ul className="text-white/80 text-sm space-y-1">
+                  <li>• Bad decisions put you on a dead-end street</li>
+                  <li>• Bad decisions result in second thoughts</li>
+                  <li>• Bad decisions inspire feelings of regret</li>
+                  <li>• Bad decisions are a lure for critics</li>
+                  <li>• Bad decisions bring cynicism</li>
+                  <li>• Bad decisions are a lure for misfortune</li>
+                </ul>
+              </div>
+              
+              <div className="space-y-4">
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Recent Good Decision Analysis</label>
+                  <textarea
+                    value={assignmentData.goodDecision || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, goodDecision: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    rows={4}
+                    placeholder="Describe a recent good decision you made and which characteristics it demonstrated..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Learning from Bad Decisions</label>
+                  <textarea
+                    value={assignmentData.badDecision || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, badDecision: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    rows={4}
+                    placeholder="Describe a past bad decision and what you learned from it..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Future Decision Strategy</label>
+                  <textarea
+                    value={assignmentData.strategy || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, strategy: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    rows={3}
+                    placeholder="How will you use these characteristics to make better decisions in the future?"
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
+        if (assignment.id === 'a8-2') {
+          return (
+            <div className="space-y-6">
+              <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+                <h4 className="font-semibold text-blue-400 mb-2">Evaluating Past Decisions</h4>
+                <p className="text-white/80 text-sm">
+                  Think back and list three of the biggest decisions you have made over the last five years. Analyze what made each decision significant.
+                </p>
+              </div>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">Decision #1</label>
+                  <textarea
+                    value={assignmentData.decision1 || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, decision1: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    rows={2}
+                    placeholder="Describe the first big decision..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">What made Decision #1 significant?</label>
+                  <textarea
+                    value={assignmentData.factors1 || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, factors1: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    rows={2}
+                    placeholder="The expense? Time consumed? Lifestyle changes? Risks involved?"
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Decision #2</label>
+                  <textarea
+                    value={assignmentData.decision2 || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, decision2: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    rows={2}
+                    placeholder="Describe the second big decision..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">What made Decision #2 significant?</label>
+                  <textarea
+                    value={assignmentData.factors2 || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, factors2: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    rows={2}
+                    placeholder="The expense? Time consumed? Lifestyle changes? Risks involved?"
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Decision #3</label>
+                  <textarea
+                    value={assignmentData.decision3 || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, decision3: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    rows={2}
+                    placeholder="Describe the third big decision..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">What made Decision #3 significant?</label>
+                  <textarea
+                    value={assignmentData.factors3 || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, factors3: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    rows={2}
+                    placeholder="The expense? Time consumed? Lifestyle changes? Risks involved?"
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
+        if (assignment.id === 'a8-3') {
+          return (
+            <div className="space-y-6">
+              <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
+                <h4 className="font-semibold text-green-400 mb-2">Future Decision Planning</h4>
+                <p className="text-white/80 text-sm">
+                  Apply the good decision characteristics to plan upcoming important decisions in your life.
+                </p>
+              </div>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">Upcoming Important Decision</label>
+                  <textarea
+                    value={assignmentData.upcomingDecision || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, upcomingDecision: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    rows={3}
+                    placeholder="Describe an important decision you need to make soon..."
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">How will this decision open opportunities?</label>
+                  <textarea
+                    value={assignmentData.opportunities || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, opportunities: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    rows={3}
+                    placeholder="What opportunities could this decision create for you?"
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">How will this decision move you closer to your goals?</label>
+                  <textarea
+                    value={assignmentData.goals || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, goals: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    rows={3}
+                    placeholder="How does this decision align with and advance your goals?"
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">How will this decision allow you to express your talents?</label>
+                  <textarea
+                    value={assignmentData.talents || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, talents: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    rows={3}
+                    placeholder="How will this decision let you use your skills, talents, and knowledge?"
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Decision Action Plan</label>
+                  <textarea
+                    value={assignmentData.actionPlan || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, actionPlan: e.target.value})}
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 resize-none"
+                    rows={4}
+                    placeholder="What steps will you take to ensure this is a good decision that increases your potential?"
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
         return (
           <div className="space-y-6">
             <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-4">
