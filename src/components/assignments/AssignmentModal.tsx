@@ -42,6 +42,32 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
     onComplete(assignment.id, assignmentData);
     setIsSaving(false);
   };
+
+  const getAssignmentIcon = (type: string) => {
+    switch (type) {
+      case 'reflection': return <Brain className="w-5 h-5 text-blue-400" />;
+      case 'planning': return <Target className="w-5 h-5 text-green-400" />;
+      case 'writing': return <PenTool className="w-5 h-5 text-purple-400" />;
+      case 'assessment': return <CheckCircle className="w-5 h-5 text-orange-400" />;
+      case 'vision': return <Eye className="w-5 h-5 text-cyan-400" />;
+      default: return <FileText className="w-5 h-5 text-gray-400" />;
+    }
+  };
+
+  const hasContent = () => {
+    return Object.values(assignmentData).some(value => 
+      typeof value === 'string' && value.trim().length > 0
+    );
+  };
+
+  const handleInputChange = (field: string, value: any) => {
+    setAssignmentData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const renderAssignmentContent = () => {
     switch (assignment.id) {
       // Step 1 Assignments
       case 'a5-1':
@@ -189,15 +215,17 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
                     onChange={(e) => handleInputChange('fiveYears', e.target.value)}
                   />
                 </div>
-                <div>
-                  <label className="block text-white font-medium mb-2">10 Years from Now</label>
-                  <textarea
-                    placeholder="What will your life look like in 10 years?"
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-20"
-                    value={formData.tenYears || ''}
-                    onChange={(e) => handleInputChange('tenYears', e.target.value)}
-                  />
-                </div>
+                <>
+                  <div>
+                    <label className="block text-white font-medium mb-2">10 Years from Now</label>
+                    <textarea
+                      placeholder="What will your life look like in 10 years?"
+                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-20"
+                      value={formData.tenYears || ''}
+                      onChange={(e) => handleInputChange('tenYears', e.target.value)}
+                    />
+                  </div>
+                </>
                 <div>
                   <label className="block text-white font-medium mb-2">20 Years from Now</label>
                   <textarea
@@ -1994,11 +2022,11 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
                 <textarea
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-gray-500 h-20 resize-none"
                   placeholder="What actions will you take based on this assignment?"
+                  value={assignmentData.actionSteps || ''}
                   onChange={(e) => setAssignmentData({...assignmentData, actionSteps: e.target.value})}
-      default:
-        return (
-          <div className="text-center py-8">
-            <p className="text-white/60">Assignment content not found.</p>
+                />
+              </div>
+            </div>
           </div>
         );
     }
