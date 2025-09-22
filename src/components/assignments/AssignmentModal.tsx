@@ -1317,4 +1317,5 @@ Evening: Personal time..."
               <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
                 <h4 className="font-semibold text-blue-400 mb-2">Vision Goal Setting</h4>
                 <p className="text-white/80 text-sm">
-                  Once you have develope
+                  Once you have developed your vision, set specific goals that will serve as stepping stones toward fulfillment of your vision.
+                </p>
