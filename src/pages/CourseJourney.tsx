@@ -109,9 +109,8 @@ const CourseJourney: React.FC = () => {
           const progress = userProgress?.progress_percentage || 0;
           const isCompleted = progress === 100;
           
-          // Step 1 is always unlocked, subsequent steps unlock when previous is completed
-          const isUnlocked = step.id === 1 || 
-            (index > 0 && (progressData?.find(p => p.step_id === step.id - 1)?.progress_percentage || 0) === 100);
+          // TEMPORARY: All steps unlocked for content review
+          const isUnlocked = true;
           
           return {
             ...step,
