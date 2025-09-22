@@ -792,12 +792,12 @@ export const generatePDF = (resourceId: string): void => {
   
   switch (resourceId) {
     case 'r1-1':
-      generator.generateAthleticIdentityWorksheet();
-      generator.download('Identity_Foundation_Worksheet.pdf');
+      generator.generateLoveListWorksheet();
+      generator.download('IDL_Love_List_Exercise.pdf');
       break;
     case 'r1-2':
-      generator.generateCoreValuesAssessment();
-      generator.download('Core_Values_Assessment_Tool.pdf');
+      generator.generateLovingStrengthsAssessment();
+      generator.download('Loving_Your_Strengths_Assessment.pdf');
       break;
     case 'r2-1':
       generator.generateVisionPlanningTemplate();
