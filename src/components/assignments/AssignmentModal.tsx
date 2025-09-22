@@ -411,6 +411,155 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
           );
         }
         
+        if (assignment.id === 'a4-1') {
+          return (
+            <div className="space-y-6">
+              <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4">
+                <h4 className="text-purple-300 font-semibold mb-2">Zig Ziglar Quote</h4>
+                <p className="text-white/80 text-sm italic">
+                  "You are free to choose, but the choices you make today will determine what you will have, be, and do in the tomorrow of your life."
+                </p>
+              </div>
+              
+              <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+                <h4 className="text-blue-300 font-semibold mb-2">Sample Rules of the Road</h4>
+                <div className="text-white/80 text-sm space-y-2">
+                  <p>💗 Be as honest as possible. You have no value to other people if they cannot believe what you say.</p>
+                  <p>⚒️ Do the work that is required. What you put into any project is reflected in how it turns out.</p>
+                  <p>➕ Maintain a positive attitude. Being positive begins with eliminating the negative.</p>
+                  <p>💭 Take the time to think things through. Those who think and plan get the greatest benefit.</p>
+                  <p>🖼️ Look at the big picture. This perspective offers leadership and opens greater opportunities.</p>
+                </div>
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">My Personal Rules of the Road</label>
+                <textarea
+                  name="personalRules"
+                  placeholder="Write your personal rules of the road to help guide the way you live. Write as many as you think are pertinent to you..."
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-purple-500 h-32"
+                  value={assignmentData.personalRules || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, personalRules: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">Why These Rules Matter to Me</label>
+                <textarea
+                  name="rulesImportance"
+                  placeholder="Explain why these rules are important and how they will help guide your decisions..."
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-purple-500 h-24"
+                  value={assignmentData.rulesImportance || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, rulesImportance: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">How I Will Review and Apply These Rules</label>
+                <textarea
+                  name="reviewPlan"
+                  placeholder="Describe how you will review these rules often to help you stay on track..."
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-purple-500 h-24"
+                  value={assignmentData.reviewPlan || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, reviewPlan: e.target.value})}
+                />
+              </div>
+            </div>
+          );
+        }
+        
+        if (assignment.id === 'a4-2') {
+          return (
+            <div className="space-y-6">
+              <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
+                <h4 className="text-green-300 font-semibold mb-2">Managing Distractions & Taking Strategic Risks</h4>
+                <p className="text-white/80 text-sm">
+                  Identify what distractions you need to manage and what strategic risk could move you toward your vision.
+                </p>
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">Distractions I Need to Manage</label>
+                <textarea
+                  name="distractions"
+                  placeholder="List the distractions that could prevent you from following your Rules of the Road and achieving your goals..."
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-24"
+                  value={assignmentData.distractions || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, distractions: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">One Strategic Risk I Could Take Today</label>
+                <textarea
+                  name="strategicRisk"
+                  placeholder="What is the one risk you could take today that would move you most efficiently and effectively toward fulfilling your vision and goal?"
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-24"
+                  value={assignmentData.strategicRisk || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, strategicRisk: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">How This Risk Aligns with My Rules</label>
+                <textarea
+                  name="riskAlignment"
+                  placeholder="Explain how taking this risk aligns with your personal Rules of the Road..."
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-green-500 h-24"
+                  value={assignmentData.riskAlignment || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, riskAlignment: e.target.value})}
+                />
+              </div>
+            </div>
+          );
+        }
+        
+        if (assignment.id === 'a4-3') {
+          return (
+            <div className="space-y-6">
+              <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+                <h4 className="text-blue-300 font-semibold mb-2">Community Reflection & Sharing</h4>
+                <p className="text-white/80 text-sm">
+                  After considering your values, reflect on a quote or guiding principle that resonates with you to share with the IDL Community.
+                </p>
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">Favorite Quote or Guiding Principle</label>
+                <textarea
+                  name="favoriteQuote"
+                  placeholder="Share a quote or guiding principle that resonates with you and explains why it's meaningful..."
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                  value={assignmentData.favoriteQuote || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, favoriteQuote: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">How This Principle Guides My Decisions</label>
+                <textarea
+                  name="principleApplication"
+                  placeholder="Explain how this principle helps guide your decisions and actions in daily life..."
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                  value={assignmentData.principleApplication || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, principleApplication: e.target.value})}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-white font-medium mb-2">Community Sharing Plan</label>
+                <textarea
+                  name="sharingPlan"
+                  placeholder="How do you plan to engage with and support others in the IDL Community?"
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24"
+                  value={assignmentData.sharingPlan || ''}
+                  onChange={(e) => setAssignmentData({...assignmentData, sharingPlan: e.target.value})}
+                />
+              </div>
+            </div>
+          );
+        }
+        
         return (
           <div className="space-y-6">
             <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-4">
