@@ -20,8 +20,8 @@ export const courseVideos: VideoMetadata[] = [
   },
   {
     id: 'v2-1',
-    title: 'The Power of Vision',
-    description: 'Stedman Graham shares how to create a compelling vision that drives you toward your goals.',
+    title: 'Setting a Vision and Course for Your Life',
+    description: 'Mr. Graham shares how to set a vision and course for your life, providing direction and purpose for your journey.',
     duration: '1 min',
     filename: 'stedman-vision-creation.mp4',
     stepId: 2

@@ -228,6 +228,189 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
         );
 
       case 'creative':
+        if (assignment.id === 'a2-1') {
+          // Step 2 Assignment 1: Creating Your Vision - Future Life Planning
+          return (
+            <div className="space-y-6">
+              <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+                <h4 className="font-semibold text-blue-400 mb-2">Creating Your Vision</h4>
+                <p className="text-white/80 text-sm">
+                  "A goal without a plan is just a wish." - Antoine De Saint-Exupéry. Take time to envision your future and create a mental picture that will guide your actions.
+                </p>
+              </div>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">1. How do you envision your future?</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    placeholder="Describe your overall vision for your future life..."
+                    value={assignmentData.futureVision || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, futureVision: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">2. What will your life look like in 3 years?</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
+                    placeholder="Personal and professional vision for 3 years from now..."
+                    value={assignmentData.threeYears || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, threeYears: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">3. What will your life look like in 5 years?</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
+                    placeholder="Your 5-year vision for personal and professional life..."
+                    value={assignmentData.fiveYears || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, fiveYears: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">4. What will your life look like in 10 years?</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
+                    placeholder="Your 10-year vision and long-term aspirations..."
+                    value={assignmentData.tenYears || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, tenYears: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">5. What will your life look like in 20 years?</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
+                    placeholder="Your long-term legacy and life vision..."
+                    value={assignmentData.twentyYears || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, twentyYears: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">6. What do you want to accomplish in your life?</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    placeholder="List your major life accomplishments and achievements you want to reach..."
+                    value={assignmentData.accomplishments || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, accomplishments: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">7. Who can you become in the future?</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
+                    placeholder="Describe the person you want to become and your future identity..."
+                    value={assignmentData.futureIdentity || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, futureIdentity: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">8. Why do you want to achieve your vision?</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
+                    placeholder="What motivates you and drives your desire to achieve this vision?"
+                    value={assignmentData.motivation || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, motivation: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">9. What goals do you have to set to achieve your vision?</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    placeholder="List specific goals that will serve as stepping stones to your vision..."
+                    value={assignmentData.goals || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, goals: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">10. What would you want as your legacy?</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-20 resize-none"
+                    placeholder="How do you want to be remembered? What impact do you want to leave?"
+                    value={assignmentData.legacy || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, legacy: e.target.value})}
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
+        if (assignment.id === 'a2-3') {
+          // Step 2 Assignment 3: Vision Board Creation
+          return (
+            <div className="space-y-6">
+              <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-4">
+                <h4 className="font-semibold text-yellow-400 mb-2">Vision Board Creation</h4>
+                <p className="text-white/80 text-sm">
+                  Draw out your vision or use a vision board app to visualize your notes. Create a visual representation of your future that inspires and motivates you.
+                </p>
+              </div>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">Vision Board Elements</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-yellow-500 h-24 resize-none"
+                    placeholder="Describe the images, words, and symbols you would include on your vision board..."
+                    value={assignmentData.visionElements || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, visionElements: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Personal Life Vision</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-yellow-500 h-20 resize-none"
+                    placeholder="Visual elements representing your personal life goals and relationships..."
+                    value={assignmentData.personalVision || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, personalVision: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Professional Life Vision</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-yellow-500 h-20 resize-none"
+                    placeholder="Visual elements representing your career and professional aspirations..."
+                    value={assignmentData.professionalVision || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, professionalVision: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Values That Guide Your Vision</label>
+                  <input
+                    type="text"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-yellow-500"
+                    placeholder="List the core values that will guide your vision..."
+                    value={assignmentData.guidingValues || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, guidingValues: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Daily Actions to Achieve Your Vision</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-yellow-500 h-20 resize-none"
+                    placeholder="What specific daily actions will move you toward your vision?"
+                    value={assignmentData.dailyActions || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, dailyActions: e.target.value})}
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
         return (
           <div className="space-y-6">
             <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-4">
@@ -293,6 +476,72 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
         );
 
       case 'planning':
+        if (assignment.id === 'a2-2') {
+          // Step 2 Assignment 2: Vision Goal Setting
+          return (
+            <div className="space-y-6">
+              <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+                <h4 className="font-semibold text-blue-400 mb-2">Vision Goal Setting</h4>
+                <p className="text-white/80 text-sm">
+                  Once you have developed a vision for your life, set goals that will serve as stepping stones toward fulfillment of your vision.
+                </p>
+              </div>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-white font-medium mb-2">Short-term Goals (1-2 years)</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    placeholder="List 3-5 specific goals you want to achieve in the next 1-2 years..."
+                    value={assignmentData.shortTermGoals || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, shortTermGoals: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Medium-term Goals (3-5 years)</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    placeholder="List 3-5 goals for your 3-5 year vision..."
+                    value={assignmentData.mediumTermGoals || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, mediumTermGoals: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Long-term Goals (10+ years)</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    placeholder="List your major long-term life objectives..."
+                    value={assignmentData.longTermGoals || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, longTermGoals: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Action Steps for Each Goal</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-32 resize-none"
+                    placeholder="For each goal above, list specific action steps you need to take..."
+                    value={assignmentData.actionSteps || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, actionSteps: e.target.value})}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-white font-medium mb-2">Timeline and Milestones</label>
+                  <textarea
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white placeholder:text-white/40 focus:outline-none focus:border-blue-500 h-24 resize-none"
+                    placeholder="Create a timeline with key milestones for achieving your goals..."
+                    value={assignmentData.timeline || ''}
+                    onChange={(e) => setAssignmentData({...assignmentData, timeline: e.target.value})}
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+        
         return (
           <div className="space-y-6">
             <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">

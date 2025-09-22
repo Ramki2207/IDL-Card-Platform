@@ -841,13 +841,12 @@ export const generatePDF = (resourceId: string): void => {
       downloadPDFFile('/pdfs/Identity_Leadership_Plan_10-11 (1).pdf', 'Identity_Leadership_Plan_10-11.pdf');
       break;
     case 'r2-1':
-      const generator = new PDFGenerator();
-      generator.generateVisionPlanningTemplate();
-      generator.download('Life_Vision_Planning_Template.pdf');
+      // Download the actual PDF file with proper handling
+      downloadPDFFile('/pdfs/IDL_Planner_pages_13-17.pdf', 'IDL_Planner_pages_13-17_Creating_Your_Vision.pdf');
       break;
     case 'r2-2':
-      generator.generateTransitionPlanningWorkbook();
-      generator.download('Goal_Setting_Guide.pdf');
+      // Download the actual PDF file with proper handling
+      downloadPDFFile('/pdfs/Chapter_10_Create_Your_Vision.pdf', 'Chapter_10_Create_Your_Vision.pdf');
       break;
     case 'r3-1':
       generator.generateGoalSettingWorkbook();

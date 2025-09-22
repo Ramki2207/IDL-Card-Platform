@@ -20,7 +20,7 @@ const CourseJourney: React.FC = () => {
     {
       id: 2,
       title: 'Create Your Vision',
-      description: 'Develop a clear picture of what you want your life to look like',
+      description: 'Use the power of imagination to create a mental picture that directs your actions and provides purpose',
       isCompleted: false,
       isUnlocked: true,
       progress: 0

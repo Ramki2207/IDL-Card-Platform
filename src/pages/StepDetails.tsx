@@ -190,50 +190,50 @@ const StepDetails: React.FC = () => {
     },
     '2': {
       title: 'Create Your Vision',
-      subtitle: 'Design Your Future',
-      description: 'Develop a clear, compelling vision of what you want your life to look like and what you want to achieve.',
+      subtitle: 'Beginning with the End in Mind',
+      description: 'Vision is the act or power of imagination. When you apply vision to the future, you can create a mental picture that directs your actions and provides purpose.',
       duration: '20 minutes',
       videos: [
         {
           id: 'v2-1',
-          title: 'The Power of Vision',
+          title: 'Setting a Vision and Course for Your Life',
           duration: '1 min',
-          description: 'Stedman Graham shares how to create a compelling vision that drives you toward your goals.',
+          description: 'Mr. Graham shares how to set a vision and course for your life, providing direction and purpose for your journey.',
           src: '/videos/stedman-vision-creation.mp4'
         }
       ],
       assignments: [
         {
           id: 'a2-1',
-          title: 'Life Vision Board',
-          description: 'Create a vision board that represents your ideal future across all areas of life.',
+          title: 'Creating Your Vision - Future Life Planning',
+          description: 'Envision your future 3, 5, 10, and 20 years from now. Consider both personal and professional aspects of your life.',
           type: 'creative'
         },
         {
           id: 'a2-2',
-          title: 'Letter from Future Self',
-          description: 'Write a letter from your future self who has achieved the vision you\'re creating.',
-          type: 'journal'
+          title: 'Vision Goal Setting',
+          description: 'Set specific goals that will serve as stepping stones toward fulfillment of your vision.',
+          type: 'planning'
         },
         {
           id: 'a2-3',
-          title: 'Personal Purpose Statement',
-          description: 'Craft a personal mission statement that captures your purpose and direction in life.',
-          type: 'worksheet'
+          title: 'Vision Board Creation',
+          description: 'Draw out your vision or use a vision board app to visualize your notes and future aspirations.',
+          type: 'creative'
         }
       ],
       resources: [
         {
           id: 'r2-1',
-          title: 'Vision Planning Template',
+          title: 'IDL Planner Pages 13-17 - Creating Your Vision',
           type: 'pdf',
-          description: 'Step-by-step template for creating your comprehensive life vision'
+          description: 'Official IDL planner pages for vision creation exercises and future planning activities'
         },
         {
           id: 'r2-2',
-          title: 'Goal Setting Guide',
+          title: 'Chapter 10: Create Your Vision',
           type: 'pdf',
-          description: 'Guide for setting and achieving meaningful goals'
+          description: 'Reading material from Identity Leadership book on vision development and goal setting'
         }
       ]
     },
