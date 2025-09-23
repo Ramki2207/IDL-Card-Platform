@@ -31,9 +31,61 @@ const Welcome = () => {
               />
             </div>
             
-            <p className="text-xl text-white/80 mb-8 leading-relaxed">
-              Your exclusive gateway to discovering your authentic identity and purpose. Access Stedman Graham's proven 9-step process for personal transformation and success.
-            </p>
+            <div className="text-white/80 mb-8 leading-relaxed space-y-6">
+              <p className="text-xl">
+                Welcome to this exciting journey, where you will learn to develop the confidence, enthusiasm, and passion to craft your best life!
+              </p>
+              
+              <p className="text-lg">
+                The Identity Leadership Program, by Stedman Graham, is based on a systematic 9 Step Success Process that helps you create your future and define what is important to you based on your talents, skills, and abilities. It is the foundation for your development, regardless of your background or circumstances.
+              </p>
+              
+              <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4">
+                <p className="text-blue-300 font-medium">
+                  💡 Identity Leadership is based on a simple philosophy: the more you have, the more you can give.
+                </p>
+              </div>
+              
+              <p className="text-lg font-medium text-blue-200">
+                Are you ready to join a community of practice where you can share, connect, learn, and grow?
+              </p>
+              
+              <p>
+                With Identity Leadership, we're all about helping YOU find success on your terms. That's why we have been talking to thousands of people worldwide - ambitious, hardworking, and driven individuals (that's you!) - to tell us about your most significant career aspirations and success challenges.
+              </p>
+              
+              <p>
+                We believe understanding — and learning from those who are also learning leadership— is at the heart of our learning engagement.
+              </p>
+              
+              <p>
+                In this program, Mr. Graham taps into the same future-oriented, resilience-building tactics he used to navigate his own personal and professional journey. He also unlocks solid leadership methods from his work with hundreds of thousands of leaders worldwide —all backed by honest conversations with community members about their most pressing and exciting leadership thoughts.
+              </p>
+              
+              <div className="bg-purple-500/10 border border-purple-500/20 rounded-xl p-4">
+                <p className="text-purple-300 font-medium">
+                  💡 What have we learned about leadership on this journey? In a nutshell, some of you know exactly where you're headed, and others are completely stuck.
+                </p>
+              </div>
+              
+              <p>
+                Maybe you've lost your learning or career mojo, and your work doesn't feel like a satisfying extension of the rest of your life. Or maybe you are flying high on your plan now but want to prepare for the next big adventure. We set out to provide new perspectives, help our community get unstuck, and push toward a new future.
+              </p>
+              
+              <div className="bg-green-500/10 border border-green-500/20 rounded-xl p-4">
+                <p className="text-green-300 font-medium">
+                  💡 We're not here to tell you how leadership works or to check off a to-do item.
+                </p>
+              </div>
+              
+              <p>
+                We're going deeper—way deeper—to unlock your true source of joy and truly know who you are so you can navigate the rest of your education or career with true self-worth and self-awareness.
+              </p>
+              
+              <p className="text-lg font-medium text-blue-200">
+                Think of us and Mr. Graham as your accountability partners, sounding board, failure-friendly guides, and conduit for revealing hard but valuable truths.
+              </p>
+            </div>
           </div>
         </motion.div>
 
