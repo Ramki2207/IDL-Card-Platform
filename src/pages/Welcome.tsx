@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Shield, BookOpen, Users, ArrowRight, Heart, Target, Compass } from 'lucide-react';
+import { ArrowRight, Heart, Target, Compass } from 'lucide-react';
 
 const Welcome = () => {
   return (
@@ -132,51 +132,12 @@ const Welcome = () => {
           </p>
         </motion.div>
 
-        {/* Bottom Features */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2 }}
-          className="max-w-6xl mx-auto px-4 mb-20"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
-              <div className="w-12 h-12 bg-gradient-to-br from-blue-500/20 to-blue-500/10 rounded-xl flex items-center justify-center mb-4">
-                <Shield className="w-6 h-6 text-blue-400" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Secure Access</h3>
-              <p className="text-white/60 text-sm leading-relaxed">
-                Access exclusive content with your Identity Card and begin your transformation.
-              </p>
-            </div>
-
-            <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
-              <div className="w-12 h-12 bg-gradient-to-br from-purple-500/20 to-purple-500/10 rounded-xl flex items-center justify-center mb-4">
-                <BookOpen className="w-6 h-6 text-purple-400" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Proven Methods</h3>
-              <p className="text-white/60 text-sm leading-relaxed">
-                Learn from Stedman Graham's work with hundreds of thousands of leaders worldwide.
-              </p>
-            </div>
-
-            <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
-              <div className="w-12 h-12 bg-gradient-to-br from-green-500/20 to-green-500/10 rounded-xl flex items-center justify-center mb-4">
-                <Users className="w-6 h-6 text-green-400" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Global Community</h3>
-              <p className="text-white/60 text-sm leading-relaxed">
-                Connect with thousands of ambitious individuals on their leadership journey.
-              </p>
-            </div>
-          </div>
-        </motion.div>
 
         {/* Auth Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.4 }}
+          transition={{ delay: 1.2 }}
           className="fixed bottom-0 left-0 right-0 bg-gradient-to-t from-[#000033] via-[#000033]/95 to-transparent pt-8 pb-8"
         >
           <div className="max-w-sm mx-auto px-4 space-y-4">
