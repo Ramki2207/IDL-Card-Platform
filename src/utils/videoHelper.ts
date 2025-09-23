@@ -39,6 +39,8 @@ export const courseVideos: VideoMetadata[] = [
     duration: '1 min',
     filename: 'stedman-strategic-planning.mp4',
     stepId: 3
+    vimeoId: '924460344',
+    vimeoHash: '0861868b3e'
   },
   {
     id: 'v4-1',
