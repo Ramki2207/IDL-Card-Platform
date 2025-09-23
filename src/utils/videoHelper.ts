@@ -38,7 +38,7 @@ export const courseVideos: VideoMetadata[] = [
     description: 'Mr. Graham explains goals and how to set proper goals that will propel you forward.',
     duration: '1 min',
     filename: 'stedman-strategic-planning.mp4',
-    stepId: 3
+    stepId: 3,
     vimeoId: '924460344',
     vimeoHash: '0861868b3e'
   },
