@@ -29,6 +29,8 @@ export const courseVideos: VideoMetadata[] = [
     duration: '1 min',
     filename: 'stedman-vision-creation.mp4',
     stepId: 2
+    vimeoId: '924445303',
+    vimeoHash: '03184cc0f0'
   },
   {
     id: 'v3-1',
