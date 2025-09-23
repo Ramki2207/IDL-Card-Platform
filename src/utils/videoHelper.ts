@@ -28,7 +28,7 @@ export const courseVideos: VideoMetadata[] = [
     description: 'Mr. Graham shares how to set a vision and course for your life, providing direction and purpose for your journey.',
     duration: '1 min',
     filename: 'stedman-vision-creation.mp4',
-    stepId: 2
+    stepId: 2,
     vimeoId: '924445303',
     vimeoHash: '03184cc0f0'
   },
