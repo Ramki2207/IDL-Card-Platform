@@ -272,12 +272,10 @@ export default function VideoPlayer({ src, title, className = '', stepId, videoI
           <iframe
             ref={iframeRef}
             title="vimeo-player"
-            src={`https://player.vimeo.com/video/${vimeoId}?h=${vimeoHash}&autoplay=0&title=0&byline=0&portrait=0`}
+            src={`https://player.vimeo.com/video/${vimeoId}?autoplay=0&title=0&byline=0&portrait=0`}
             width="100%"
             height="100%"
-            frameBorder="0"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+            frameBorder={0}
             allowFullScreen
             className="w-full h-full"
             onLoad={() => {
