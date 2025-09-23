@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Heart, Target, Compass } from 'lucide-react';
+import { ArrowRight, Heart, Target, Compass, Users } from 'lucide-react';
 
 const Welcome = () => {
   return (
