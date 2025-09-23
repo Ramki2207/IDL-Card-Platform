@@ -7,6 +7,8 @@ export interface VideoMetadata {
   duration: string;
   filename: string;
   stepId: number;
+  vimeoId?: string;
+  vimeoHash?: string;
 }
 
 export const courseVideos: VideoMetadata[] = [
@@ -16,7 +18,9 @@ export const courseVideos: VideoMetadata[] = [
     description: 'Stedman Graham explains how loving yourself becomes the catalyst for personal growth and leadership development.',
     duration: '2 min',
     filename: 'stedman-identity-foundation.mp4',
-    stepId: 1
+    stepId: 1,
+    vimeoId: '924822699',
+    vimeoHash: 'ce61b3a552'
   },
   {
     id: 'v2-1',

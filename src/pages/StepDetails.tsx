@@ -6,6 +6,7 @@ import { ArrowLeft, Play, FileText, Download, CheckCircle, Clock, Users } from '
 import VideoPlayer from '../components/common/VideoPlayer';
 import AssignmentModal from '../components/assignments/AssignmentModal';
 import { generatePDF } from '../utils/pdfGenerator';
+import { courseVideos } from '../utils/videoHelper';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabase';
 
@@ -678,12 +679,19 @@ const StepDetails: React.FC = () => {
             <div className="space-y-4">
               {currentStep.videos.map((video, index) => (
                 <div key={video.id} className="bg-white/5 border border-white/10 rounded-xl p-6">
-                  <VideoPlayer
-                    src={video.src}
-                    title={video.title}
-                    stepId={parseInt(stepId!)}
-                    videoId={video.id}
-                  />
+                  {(() => {
+                    const videoMetadata = courseVideos.find(v => v.id === video.id);
+                    return (
+                      <VideoPlayer
+                        src={video.src}
+                        title={video.title}
+                        stepId={parseInt(stepId!)}
+                        videoId={video.id}
+                        vimeoId={videoMetadata?.vimeoId}
+                        vimeoHash={videoMetadata?.vimeoHash}
+                      />
+                    );
+                  })()}
                   <div className="mt-4">
                     <p className="text-white/60 text-sm">{video.description}</p>
                     <div className="flex items-center mt-3">

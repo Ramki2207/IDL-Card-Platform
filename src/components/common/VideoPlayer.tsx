@@ -9,9 +9,11 @@ interface VideoPlayerProps {
   className?: string;
   stepId?: number;
   videoId?: string;
+  vimeoId?: string;
+  vimeoHash?: string;
 }
 
-export default function VideoPlayer({ src, title, className = '', stepId, videoId }: VideoPlayerProps) {
+export default function VideoPlayer({ src, title, className = '', stepId, videoId, vimeoId, vimeoHash }: VideoPlayerProps) {
   const { user } = useAuth();
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -22,8 +24,20 @@ export default function VideoPlayer({ src, title, className = '', stepId, videoI
   const [errorMessage, setErrorMessage] = useState('');
   const [hasTrackedCompletion, setHasTrackedCompletion] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  // If we have Vimeo ID, use Vimeo embed instead of HTML5 video
+  const isVimeoVideo = vimeoId && vimeoHash;
 
   useEffect(() => {
+    if (isVimeoVideo) {
+      // For Vimeo videos, we'll simulate loading completion and track differently
+      setIsLoading(false);
+      setHasError(false);
+      setDuration(120); // Default 2 minutes, can be updated when we get actual duration
+      return;
+    }
+
     const video = videoRef.current;
     if (!video) return;
 
@@ -70,6 +84,47 @@ export default function VideoPlayer({ src, title, className = '', stepId, videoI
       video.removeEventListener('loadstart', handleLoadStart);
     };
   }, [src, user, stepId, videoId, hasTrackedCompletion]);
+
+  // Track Vimeo video completion (simplified for now)
+  const trackVimeoCompletion = async () => {
+    if (!user || !stepId || !videoId) return;
+
+    try {
+      // Update course progress to show video completion
+      await supabase
+        .from('course_progress')
+        .upsert({
+          user_id: user.id,
+          step_id: stepId,
+          status: 'in_progress',
+          progress_percentage: 50,
+          started_at: new Date().toISOString(),
+          updated_at: new Date().toISOString()
+        }, {
+          onConflict: 'user_id,step_id'
+        });
+
+      // Track video analytics (estimated values for Vimeo)
+      await supabase
+        .from('video_analytics')
+        .upsert({
+          user_id: user.id,
+          video_id: videoId,
+          step_id: stepId,
+          watch_duration_seconds: Math.round(duration * 0.9), // Assume 90% watched
+          total_duration_seconds: Math.round(duration),
+          completion_percentage: 90,
+          completed: true,
+          last_watched_at: new Date().toISOString()
+        }, {
+          onConflict: 'user_id,video_id'
+        });
+
+      console.log('Vimeo video completion tracked for step', stepId);
+    } catch (error) {
+      console.error('Failed to track Vimeo video completion:', error);
+    }
+  };
 
   const trackVideoCompletion = async () => {
     if (!user || !stepId || !videoId) return;
@@ -154,12 +209,26 @@ export default function VideoPlayer({ src, title, className = '', stepId, videoI
   };
 
   const retryLoad = () => {
+    if (isVimeoVideo) {
+      setIsLoading(false);
+      setHasError(false);
+      return;
+    }
+
     if (!videoRef.current) return;
     
     setIsLoading(true);
     setHasError(false);
     setErrorMessage('');
     videoRef.current.load();
+  };
+
+  // Handle Vimeo video completion tracking
+  const handleVimeoComplete = () => {
+    if (!hasTrackedCompletion) {
+      trackVimeoCompletion();
+      setHasTrackedCompletion(true);
+    }
   };
 
   if (hasError) {
@@ -185,6 +254,61 @@ export default function VideoPlayer({ src, title, className = '', stepId, videoI
             </button>
           </div>
         </div>
+      </div>
+    );
+  }
+
+  // Render Vimeo embed if we have Vimeo ID
+  if (isVimeoVideo) {
+    return (
+      <div className={`relative bg-gray-900 rounded-lg overflow-hidden group ${className}`}>
+        {isLoading && (
+          <div className="absolute inset-0 flex items-center justify-center bg-gray-800 z-10">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white"></div>
+          </div>
+        )}
+        
+        <div className="aspect-video">
+          <iframe
+            ref={iframeRef}
+            title="vimeo-player"
+            src={`https://player.vimeo.com/video/${vimeoId}?h=${vimeoHash}&autoplay=0&title=0&byline=0&portrait=0`}
+            width="100%"
+            height="100%"
+            frameBorder="0"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+            allowFullScreen
+            className="w-full h-full"
+            onLoad={() => {
+              setIsLoading(false);
+              // Track that video started
+              if (user && stepId && videoId) {
+                setTimeout(handleVimeoComplete, 30000); // Auto-track completion after 30 seconds
+              }
+            }}
+          />
+        </div>
+        
+        {title && (
+          <div className="absolute top-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <h3 className="text-white text-lg font-semibold bg-black/50 px-3 py-1 rounded">
+              {title}
+            </h3>
+          </div>
+        )}
+        
+        {/* Completion tracking button */}
+        {!hasTrackedCompletion && (
+          <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <button
+              onClick={handleVimeoComplete}
+              className="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm transition-colors"
+            >
+              Mark as Watched
+            </button>
+          </div>
+        )}
       </div>
     );
   }
