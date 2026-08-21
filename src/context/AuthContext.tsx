@@ -103,10 +103,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const { data: authData, error: authError } = await supabase.auth.signUp({
         email: userData.email!,
         password: userData.password,
+        options: {
+          data: {
+            first_name: userData.firstName,
+            last_name: userData.lastName,
+          }
+        }
       });
       
       if (authError) {
-        setAuthState(prev => ({ ...prev, error: authError.message }));
+        let message = authError.message;
+        if (message === 'Failed to fetch' || message.includes('fetch')) {
+          message = 'Unable to connect to the server. Please check your internet connection and try again.';
+        } else if (message.includes('already registered')) {
+          message = 'This email is already registered. Please log in instead.';
+        }
+        setAuthState(prev => ({ ...prev, error: message }));
         setLoading(false);
         return false;
       }
@@ -208,7 +220,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (authError) {
         let errorMessage = 'Invalid email or password. Please check your credentials and try again.';
         
-        if (authError.message.includes('email_not_confirmed')) {
+        if (authError.message === 'Failed to fetch' || authError.message.includes('fetch')) {
+          errorMessage = 'Unable to connect to the server. Please check your internet connection and try again.';
+        } else if (authError.message.includes('email_not_confirmed')) {
           errorMessage = 'Please check your email and click the confirmation link before logging in.';
         } else if (authError.message.includes('invalid_credentials')) {
           errorMessage = 'Invalid email or password. Please check your credentials and try again.';
