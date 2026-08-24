@@ -1,8 +1,5 @@
 import jsPDF from 'jspdf';
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const PDF_STORAGE_BASE = `${SUPABASE_URL}/storage/v1/object/public/pdfs`;
-
 // Helper function to properly download PDF files
 const downloadPDFFile = async (url: string, filename: string): Promise<void> => {
   try {
@@ -837,75 +834,75 @@ export const generatePDF = (resourceId: string): void => {
   switch (resourceId) {
     case 'r1-1':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/IDL_Planner_pages_7-10 (1).pdf`, 'IDL_Planner_pages_7-10.pdf');
+      downloadPDFFile('/pdfs/IDL_Planner_pages_7-10 (1).pdf', 'IDL_Planner_pages_7-10.pdf');
       break;
     case 'r1-2':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/Identity_Leadership_Plan_10-11 (1).pdf`, 'Identity_Leadership_Plan_10-11.pdf');
+      downloadPDFFile('/pdfs/Identity_Leadership_Plan_10-11 (1).pdf', 'Identity_Leadership_Plan_10-11.pdf');
       break;
     case 'r2-1':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/IDL_Planner_pages_13-17.pdf`, 'IDL_Planner_pages_13-17_Creating_Your_Vision.pdf');
+      downloadPDFFile('/pdfs/IDL_Planner_pages_13-17.pdf', 'IDL_Planner_pages_13-17_Creating_Your_Vision.pdf');
       break;
     case 'r2-2':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/Chapter_10_Create_Your_Vision.pdf`, 'Chapter_10_Create_Your_Vision.pdf');
+      downloadPDFFile('/pdfs/Chapter_10_Create_Your_Vision.pdf', 'Chapter_10_Create_Your_Vision.pdf');
       break;
     case 'r3-1':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/Identity_Leadership_Planner_2024_pages_19-25.pdf`, 'Identity_Leadership_Planner_2024_pages_19-25.pdf');
+      downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024_pages_19-25.pdf', 'Identity_Leadership_Planner_2024_pages_19-25.pdf');
       break;
     case 'r3-2':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/Identity_Leadership_-_Chapters_11.pdf`, 'Identity_Leadership_Chapter_11.pdf');
+      downloadPDFFile('/pdfs/Identity_Leadership_-_Chapters_11.pdf', 'Identity_Leadership_Chapter_11.pdf');
       break;
     case 'r4-1':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/Identity_Leadership_-_Chapters_12.pdf`, 'Identity_Leadership_Chapter_12.pdf');
+      downloadPDFFile('/pdfs/Identity_Leadership_-_Chapters_12.pdf', 'Identity_Leadership_Chapter_12.pdf');
       break;
     case 'r4-2':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/Identity_Leadership_Planner_2024_pages_27-32.pdf`, 'Identity_Leadership_Planner_2024_pages_27-32.pdf');
+      downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024_pages_27-32.pdf', 'Identity_Leadership_Planner_2024_pages_27-32.pdf');
       break;
     case 'r5-1':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/Identity_Leadership_-_Chapters_13.pdf`, 'Identity_Leadership_Chapter_13.pdf');
+      downloadPDFFile('/pdfs/Identity_Leadership_-_Chapters_13.pdf', 'Identity_Leadership_Chapter_13.pdf');
       break;
     case 'r5-2':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/Identity_Leadership_Planner_2024_pages_33-38.pdf`, 'Identity_Leadership_Planner_2024_pages_33-38.pdf');
+      downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024_pages_33-38.pdf', 'Identity_Leadership_Planner_2024_pages_33-38.pdf');
       break;
     case 'r6-1':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/Identity_Leadership_-_Chapters_14.pdf`, 'Identity_Leadership_Chapter_14.pdf');
+      downloadPDFFile('/pdfs/Identity_Leadership_-_Chapters_14.pdf', 'Identity_Leadership_Chapter_14.pdf');
       break;
     case 'r6-2':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/Identity_Leadership_Planner_2024_39-44.pdf`, 'Identity_Leadership_Planner_2024_pages_39-44.pdf');
+      downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024_39-44.pdf', 'Identity_Leadership_Planner_2024_pages_39-44.pdf');
       break;
     case 'r7-1':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/Identity_Leadership_-_Chapters_15.pdf`, 'Identity_Leadership_Chapter_15.pdf');
+      downloadPDFFile('/pdfs/Identity_Leadership_-_Chapters_15.pdf', 'Identity_Leadership_Chapter_15.pdf');
       break;
     case 'r7-2':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/Identity_Leadership_Planner_2024-pages_45-47.pdf`, 'Identity_Leadership_Planner_2024_pages_45-47.pdf');
+      downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024-pages_45-47.pdf', 'Identity_Leadership_Planner_2024_pages_45-47.pdf');
       break;
     case 'r8-1':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/Identity_Leadership_-_Chapters_16.pdf`, 'Identity_Leadership_Chapter_16.pdf');
+      downloadPDFFile('/pdfs/Identity_Leadership_-_Chapters_16.pdf', 'Identity_Leadership_Chapter_16.pdf');
       break;
     case 'r8-2':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/Identity_Leadership_Planner_2024-48-51.pdf`, 'Identity_Leadership_Planner_2024_pages_48-51.pdf');
+      downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024-48-51.pdf', 'Identity_Leadership_Planner_2024_pages_48-51.pdf');
       break;
     case 'r9-1':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/Identity_Leadership_-_Chapter_17.pdf`, 'Identity_Leadership_Chapter_17.pdf');
+      downloadPDFFile('/pdfs/Identity_Leadership_-_Chapter_17.pdf', 'Identity_Leadership_Chapter_17.pdf');
       break;
     case 'r9-2':
       // Download the actual PDF file with proper handling
-      downloadPDFFile(`${PDF_STORAGE_BASE}/Identity_Leadership_Planner_2024-_53-59.pdf`, 'Identity_Leadership_Planner_2024_pages_53-59.pdf');
+      downloadPDFFile('/pdfs/Identity_Leadership_Planner_2024-_53-59.pdf', 'Identity_Leadership_Planner_2024_pages_53-59.pdf');
       break;
     default:
       console.error('Unknown resource ID:', resourceId);
