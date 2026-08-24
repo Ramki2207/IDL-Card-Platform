@@ -151,6 +151,14 @@ const CourseJourney: React.FC = () => {
           <p className="text-white/60">
             Follow Stedman Graham's proven 9-step process to discover your authentic identity and create the life you want.
           </p>
+          <div className="flex items-center justify-center gap-3 mt-4 pt-4 border-t border-white/5">
+            <span className="text-white/30 text-xs uppercase tracking-wider">Powered by</span>
+            <img 
+              src="/New_Facilities.png" 
+              alt="The Bridge - Leadership Strategy & Development" 
+              className="h-8 object-contain opacity-60"
+            />
+          </div>
         </div>
       </div>
 

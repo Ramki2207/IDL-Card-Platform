@@ -136,6 +136,14 @@ const Dashboard = () => {
         <p className="text-center text-white/60 max-w-md mx-auto">
           Track your progress through Stedman Graham's proven 9-step process for discovering your authentic identity and purpose.
         </p>
+        <div className="flex items-center justify-center gap-3 mt-4 pt-4 border-t border-white/5">
+          <span className="text-white/30 text-xs uppercase tracking-wider">Powered by</span>
+          <img 
+            src="/New_Facilities.png" 
+            alt="The Bridge - Leadership Strategy & Development" 
+            className="h-8 object-contain opacity-60"
+          />
+        </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-8">

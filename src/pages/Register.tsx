@@ -254,6 +254,15 @@ const Register = () => {
             >
               {isLoading ? 'Processing...' : 'Next'}
             </button>
+
+            <div className="mt-8 pt-6 border-t border-white/10 flex flex-col items-center gap-2">
+              <span className="text-white/30 text-xs uppercase tracking-wider">In partnership with</span>
+              <img 
+                src="/New_Facilities.png" 
+                alt="The Bridge - Leadership Strategy & Development" 
+                className="h-10 object-contain opacity-70"
+              />
+            </div>
           </form>
         </motion.div>
       </div>

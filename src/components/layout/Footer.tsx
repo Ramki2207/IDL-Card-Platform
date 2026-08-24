@@ -121,8 +121,16 @@ const Footer: React.FC = () => {
           </div>
         </div>
         
-        <div className="border-t border-primary-700 mt-8 pt-8 text-center text-sm text-neutral-400">
-          <p>&copy; {new Date().getFullYear()} Stedman Graham Identity Leadership. All rights reserved.</p>
+        <div className="border-t border-primary-700 mt-8 pt-8">
+          <div className="flex flex-col items-center gap-4 mb-6">
+            <span className="text-neutral-500 text-xs uppercase tracking-widest">In partnership with</span>
+            <img 
+              src="/New_Facilities.png" 
+              alt="The Bridge - Leadership Strategy & Development" 
+              className="h-10 object-contain opacity-80 hover:opacity-100 transition-opacity"
+            />
+          </div>
+          <p className="text-center text-sm text-neutral-400">&copy; {new Date().getFullYear()} Stedman Graham Identity Leadership. All rights reserved.</p>
         </div>
       </div>
     </footer>

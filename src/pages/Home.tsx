@@ -73,6 +73,25 @@ const Home: React.FC = () => {
         </div>
       </section>
       
+      {/* Partnership Banner */}
+      <section className="py-8 bg-primary-900/80 border-y border-white/5">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.6 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8"
+          >
+            <span className="text-neutral-400 text-sm uppercase tracking-widest">In partnership with</span>
+            <img 
+              src="/New_Facilities.png" 
+              alt="The Bridge - Leadership Strategy & Development" 
+              className="h-14 md:h-16 object-contain"
+            />
+          </motion.div>
+        </div>
+      </section>
+
       {/* Features Section */}
       <section className="py-16 bg-primary-800">
         <div className="container mx-auto px-4">
