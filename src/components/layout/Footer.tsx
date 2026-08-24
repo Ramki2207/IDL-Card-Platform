@@ -127,7 +127,7 @@ const Footer: React.FC = () => {
             <img 
               src="/New_Facilities.png" 
               alt="The Bridge - Leadership Strategy & Development" 
-              className="h-10 object-contain opacity-80 hover:opacity-100 transition-opacity"
+              className="h-16 object-contain opacity-80 hover:opacity-100 transition-opacity"
             />
           </div>
           <p className="text-center text-sm text-neutral-400">&copy; {new Date().getFullYear()} Stedman Graham Identity Leadership. All rights reserved.</p>

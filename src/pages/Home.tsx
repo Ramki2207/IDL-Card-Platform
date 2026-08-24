@@ -86,7 +86,7 @@ const Home: React.FC = () => {
             <img 
               src="/New_Facilities.png" 
               alt="The Bridge - Leadership Strategy & Development" 
-              className="h-14 md:h-16 object-contain"
+              className="h-20 md:h-24 object-contain"
             />
           </motion.div>
         </div>

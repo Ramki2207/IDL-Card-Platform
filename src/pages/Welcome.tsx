@@ -23,7 +23,7 @@ const Welcome = () => {
         >
           <div className="max-w-4xl mx-auto text-center">
             {/* Logo */}
-            <div className="w-80 h-48 mx-auto mb-12 relative">
+            <div className="w-80 h-48 mx-auto mb-8 relative">
               <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-2xl blur-xl" />
               <img 
                 src="/card2.png" 
@@ -31,6 +31,21 @@ const Welcome = () => {
                 className="relative w-full h-full object-contain"
               />
             </div>
+
+            {/* Partner Logo */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.1 }}
+              className="flex flex-col items-center gap-3 mb-10"
+            >
+              <span className="text-white/40 text-sm uppercase tracking-widest">Powered by</span>
+              <img 
+                src="/New_Facilities.png" 
+                alt="The Bridge - Leadership Strategy & Development" 
+                className="h-20 md:h-24 object-contain"
+              />
+            </motion.div>
             
             {/* Main Headline */}
             <motion.h1 

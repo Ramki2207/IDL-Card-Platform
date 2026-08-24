@@ -260,7 +260,7 @@ const Register = () => {
               <img 
                 src="/New_Facilities.png" 
                 alt="The Bridge - Leadership Strategy & Development" 
-                className="h-10 object-contain opacity-70"
+                className="h-16 object-contain opacity-70"
               />
             </div>
           </form>

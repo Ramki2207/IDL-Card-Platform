@@ -141,7 +141,7 @@ const Dashboard = () => {
           <img 
             src="/New_Facilities.png" 
             alt="The Bridge - Leadership Strategy & Development" 
-            className="h-8 object-contain opacity-60"
+            className="h-14 object-contain opacity-60"
           />
         </div>
       </div>
