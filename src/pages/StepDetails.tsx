@@ -17,6 +17,7 @@ const StepDetails: React.FC = () => {
   const [selectedAssignment, setSelectedAssignment] = useState<any>(null);
   const [isAssignmentModalOpen, setIsAssignmentModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [savedAnswers, setSavedAnswers] = useState<Record<string, Record<string, unknown>>>({});
 
   useEffect(() => {
     if (user && stepId) {
@@ -31,7 +32,7 @@ const StepDetails: React.FC = () => {
       // Load completed assignments for this step
       const { data: assignments } = await supabase
         .from('assignment_submissions')
-        .select('assignment_id')
+        .select('assignment_id, submission_data')
         .eq('user_id', user.id)
         .eq('step_id', parseInt(stepId));
 
@@ -44,6 +45,9 @@ const StepDetails: React.FC = () => {
         .eq('completed', true);
 
       const completedAssignmentIds = assignments?.map(a => a.assignment_id) || [];
+      setSavedAnswers(
+        Object.fromEntries((assignments || []).map(a => [a.assignment_id, a.submission_data || {}]))
+      );
       const completedVideoIds = videos?.map(v => v.video_id) || [];
       
       setCompletedItems([...completedAssignmentIds, ...completedVideoIds]);
@@ -54,49 +58,38 @@ const StepDetails: React.FC = () => {
     }
   };
   
-  const toggleCompletion = (itemId: string) => {
-    setCompletedItems(prev => 
-      prev.includes(itemId) 
-        ? prev.filter(id => id !== itemId)
-        : [...prev, itemId]
-    );
-  };
-
   const handleAssignmentClick = (assignment: any) => {
     setSelectedAssignment(assignment);
     setIsAssignmentModalOpen(true);
   };
 
-  const handleAssignmentComplete = (assignmentId: string, data: any) => {
-    saveAssignmentCompletion(assignmentId, data);
-  };
-
-  const saveAssignmentCompletion = async (assignmentId: string, data: any) => {
-    if (!user || !stepId) return;
-
-    try {
-      // Save assignment submission
-      await supabase
-        .from('assignment_submissions')
-        .upsert({
-          user_id: user.id,
-          assignment_id: assignmentId,
-          step_id: parseInt(stepId),
-          assignment_type: 'interactive',
-          submission_data: data,
-          submitted_at: new Date().toISOString()
-        }, {
-          onConflict: 'user_id,assignment_id'
-        });
-
-      // Update completed items
-      toggleCompletion(assignmentId);
-      
-      // Update overall step progress
-      await updateStepProgress();
-    } catch (error) {
-      console.error('Failed to save assignment:', error);
+  const handleAssignmentComplete = async (assignmentId: string, data: Record<string, unknown>) => {
+    if (!user || !stepId) {
+      throw new Error('Please sign in again to save your answers.');
     }
+
+    const now = new Date().toISOString();
+    const { error } = await supabase
+      .from('assignment_submissions')
+      .upsert({
+        user_id: user.id,
+        assignment_id: assignmentId,
+        step_id: parseInt(stepId),
+        assignment_type: 'interactive',
+        submission_data: data,
+        submitted_at: now,
+        updated_at: now
+      }, {
+        onConflict: 'user_id,assignment_id'
+      });
+
+    if (error) {
+      console.error('Failed to save assignment:', error);
+      throw new Error('Your answers could not be saved. Please check your connection and try again.');
+    }
+
+    setSavedAnswers(prev => ({ ...prev, [assignmentId]: data }));
+    setCompletedItems(prev => (prev.includes(assignmentId) ? prev : [...prev, assignmentId]));
     setIsAssignmentModalOpen(false);
   };
 
@@ -854,6 +847,7 @@ const StepDetails: React.FC = () => {
         isOpen={isAssignmentModalOpen}
         onClose={() => setIsAssignmentModalOpen(false)}
         onComplete={handleAssignmentComplete}
+        initialData={selectedAssignment ? savedAnswers[selectedAssignment.id] : undefined}
         isCompleted={selectedAssignment ? completedItems.includes(selectedAssignment.id) : false}
       />
     </div>

@@ -13,8 +13,9 @@ interface AssignmentModalProps {
   assignment: Assignment | null;
   isOpen: boolean;
   onClose: () => void;
-  onComplete: (assignmentId: string, data: any) => void;
+  onComplete: (assignmentId: string, data: Record<string, unknown>) => Promise<void>;
   isCompleted: boolean;
+  initialData?: Record<string, unknown>;
 }
 
 const AssignmentModal: React.FC<AssignmentModalProps> = ({
@@ -22,25 +23,33 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
   isOpen,
   onClose,
   onComplete,
-  isCompleted
+  isCompleted,
+  initialData
 }) => {
   const [assignmentData, setAssignmentData] = useState<any>({});
   const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
-  // Reset data when assignment changes
   useEffect(() => {
-    if (assignment) {
-      setAssignmentData({});
+    if (assignment && isOpen) {
+      setAssignmentData(initialData ?? {});
+      setSaveError(null);
     }
-  }, [assignment]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [assignment, isOpen]);
 
   if (!assignment) return null;
 
   const handleSave = async () => {
     setIsSaving(true);
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    onComplete(assignment.id, assignmentData);
-    setIsSaving(false);
+    setSaveError(null);
+    try {
+      await onComplete(assignment.id, assignmentData);
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : 'Your answers could not be saved. Please try again.');
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const getAssignmentIcon = (type: string) => {
@@ -1810,6 +1819,12 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
             <div className="flex-1 min-h-0 p-4 sm:p-6 overflow-y-auto overscroll-contain">
               {renderAssignmentContent()}
             </div>
+
+            {saveError && (
+              <div role="alert" className="shrink-0 mx-4 sm:mx-6 mt-3 px-4 py-3 rounded-lg bg-red-500/15 border border-red-500/30 text-red-300 text-sm">
+                {saveError}
+              </div>
+            )}
 
             {/* Footer */}
             <div className="shrink-0 flex items-center justify-between gap-3 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 border-t border-white/10 bg-gray-900">
