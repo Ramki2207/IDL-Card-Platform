@@ -1769,30 +1769,30 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4"
           onClick={onClose}
         >
           <motion.div
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
-            className="bg-gray-900 rounded-xl border border-white/10 w-full max-w-4xl max-h-[90vh] overflow-hidden"
+            className="bg-gray-900 rounded-t-2xl sm:rounded-xl border border-white/10 w-full max-w-4xl h-[100dvh] sm:h-auto sm:max-h-[90dvh] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-center justify-between p-6 border-b border-white/10">
-              <div className="flex items-center space-x-3">
+            <div className="shrink-0 flex items-start sm:items-center justify-between gap-3 p-4 sm:p-6 border-b border-white/10">
+              <div className="flex items-center space-x-3 min-w-0">
                 <div className="p-2 bg-white/10 rounded-lg">
                   {getAssignmentIcon(assignment.type)}
                 </div>
-                <div>
-                  <h2 className="text-xl font-semibold text-white">{assignment.title}</h2>
-                  <p className="text-white/60 text-sm">{assignment.description}</p>
+                <div className="min-w-0">
+                  <h2 className="text-lg sm:text-xl font-semibold text-white">{assignment.title}</h2>
+                  <p className="text-white/60 text-sm line-clamp-2 sm:line-clamp-none">{assignment.description}</p>
                 </div>
               </div>
-              <div className="flex items-center space-x-2">
+              <div className="shrink-0 flex items-center space-x-2">
                 {isCompleted && (
-                  <div className="flex items-center space-x-2 px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-sm">
+                  <div className="hidden sm:flex items-center space-x-2 px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-sm">
                     <CheckCircle className="w-4 h-4" />
                     <span>Completed</span>
                   </div>
@@ -1807,26 +1807,26 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
             </div>
 
             {/* Content */}
-            <div className="p-6 overflow-y-auto max-h-[calc(90vh-200px)]">
+            <div className="flex-1 min-h-0 p-4 sm:p-6 overflow-y-auto overscroll-contain">
               {renderAssignmentContent()}
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between p-6 border-t border-white/10 bg-gray-900/50">
-              <div className="text-sm text-white/60">
+            <div className="shrink-0 flex items-center justify-between gap-3 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 border-t border-white/10 bg-gray-900">
+              <div className="hidden sm:block text-sm text-white/60">
                 {hasContent() ? 'Ready to save your progress' : 'Start working on this assignment'}
               </div>
-              <div className="flex items-center space-x-3">
+              <div className="flex items-center gap-3 w-full sm:w-auto">
                 <button
                   onClick={onClose}
-                  className="px-4 py-2 text-white/60 hover:text-white transition-colors"
+                  className="flex-1 sm:flex-none px-4 py-3 sm:py-2 rounded-lg border border-white/10 sm:border-0 text-white/60 hover:text-white transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSave}
                   disabled={!hasContent() || isSaving}
-                  className="flex items-center space-x-2 px-6 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white rounded-lg transition-colors"
+                  className="flex-[2] sm:flex-none flex items-center justify-center space-x-2 px-6 py-3 sm:py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white rounded-lg transition-colors"
                 >
                   {isSaving ? (
                     <>
