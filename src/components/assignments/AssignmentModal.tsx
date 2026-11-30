@@ -63,9 +63,13 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
   };
 
   const hasContent = () => {
-    return Object.values(assignmentData).some(value => 
-      typeof value === 'string' && value.trim().length > 0
-    );
+    return Object.values(assignmentData).some(value => {
+      if (typeof value === 'string') return value.trim().length > 0;
+      if (typeof value === 'number') return true;
+      if (typeof value === 'boolean') return value;
+      if (Array.isArray(value)) return value.length > 0;
+      return false;
+    });
   };
 
   const handleInputChange = (field: string, value: any) => {
@@ -125,17 +129,24 @@ const AssignmentModal: React.FC<AssignmentModalProps> = ({
               <p className="text-white/80 text-sm mb-4">
                 Rate your belief in each strength from 1-10. Remember: everyone has talents. A talent is what you do well and enjoy doing.
               </p>
-              <div className="space-y-3">
+              <div className="space-y-5 sm:space-y-3">
                 {['My Talents', 'My Creativity', 'My Problem-Solving', 'My Communication', 'My Empathy', 
                   'My Resilience', 'My Vision', 'My Leadership', 'My Authenticity', 'My Potential'].map((strength, index) => (
-                  <div key={index} className="flex items-center justify-between">
-                    <span className="text-white/80">{strength}</span>
-                    <div className="flex space-x-1">
+                  <div key={index} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex items-center justify-between sm:block">
+                      <span className="text-white/80">{strength}</span>
+                      <span className="sm:hidden text-sm font-medium text-purple-300">
+                        {assignmentData[`strength_${index}`] ? `${assignmentData[`strength_${index}`]}/10` : 'Not rated'}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-10 gap-1 w-full sm:w-auto sm:flex sm:space-x-1 sm:gap-0">
                       {[1,2,3,4,5,6,7,8,9,10].map(num => (
                         <button
                           key={num}
+                          type="button"
+                          aria-label={`${strength}: ${num}`}
                           onClick={() => handleInputChange(`strength_${index}`, num)}
-                          className={`w-8 h-8 rounded text-sm font-medium transition-colors ${
+                          className={`h-9 sm:w-8 sm:h-8 min-w-0 rounded text-xs sm:text-sm font-medium tabular-nums transition-colors ${
                             assignmentData[`strength_${index}`] === num
                               ? 'bg-purple-500 text-white'
                               : 'bg-white/10 text-white/60 hover:bg-white/20'
